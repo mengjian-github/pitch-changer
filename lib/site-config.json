@@ -1222,8 +1222,13 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-GHJ6SJYDFB",
-    "gtm": "GTM-P3V2M5V7"
+    "gtm": "GTM-P3V2M5V7",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "pitch-changer.app"
+    }
   }
 }
