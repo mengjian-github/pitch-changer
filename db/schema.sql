@@ -1,0 +1,54 @@
+-- Tables the Worker writes. QA's tool-smoke applies this file to its D1
+-- (it does not run migrations/), so every table an /api route inserts into
+-- has to be here as well as under migrations/.
+
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+  id TEXT PRIMARY KEY,
+  path TEXT,
+  payload TEXT,
+  created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS export_claims (
+  claim_id TEXT PRIMARY KEY,
+  owner_kind TEXT NOT NULL,
+  owner_id TEXT NOT NULL,
+  utc_month TEXT NOT NULL,
+  source TEXT NOT NULL,
+  format TEXT NOT NULL,
+  tier TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  response_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_export_claims_owner_month ON export_claims (owner_kind, owner_id, utc_month);
+
+CREATE TABLE IF NOT EXISTS export_pack_grants (
+  order_id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  exports INTEGER NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS export_subscriptions (
+  account_id TEXT PRIMARY KEY,
+  plan_code TEXT NOT NULL,
+  tier TEXT NOT NULL,
+  status TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS shipsite_events (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  path TEXT,
+  props TEXT,
+  occurred_at TEXT NOT NULL,
+  sid TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred ON shipsite_events (occurred_at);
+CREATE INDEX IF NOT EXISTS idx_shipsite_events_name ON shipsite_events (name, occurred_at);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL
+);
