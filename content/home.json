@@ -7,90 +7,101 @@
     {
       "label": "Change a key now",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
       "label": "See what paid plans add",
       "href": "/pricing/",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "The shift runs in this tab. The file stays on the device.",
       "steps": [
         {
-          "title": "Choose the song",
-          "body": "Pick an MP3, WAV, M4A, FLAC, OGG, or AAC file, up to 40 MB."
+          "title": "Add your song",
+          "body": "Drop an audio file onto the page or pick one from your device. Nothing is uploaded: the file stays in your browser while it works."
         },
         {
-          "title": "Set the shift",
-          "body": "Move the slider by semitones, from −12 to +12, or type a target key. Fine cents sit under Advanced."
+          "title": "The key is detected for you",
+          "body": "Key detection reads the song and shows the key it hears, so you know where you are starting from before you move."
         },
         {
-          "title": "Hear the new key",
-          "body": "Press Change key. The stamps show the original key, the semitone count, and the new key beside a waveform the length of the song. Play, pause, and seek, then download WAV."
+          "title": "Choose the new key",
+          "body": "Shift by up to 12 semitones up or down, fine-tune by cents, or pick the target key you want directly. A semitone key chart shows what each shift means for singers."
+        },
+        {
+          "title": "Preview, then export",
+          "body": "Compare the original and the changed version as you listen. When it sits right in your range, export an MP3 or WAV, with the mp3 wav export keeping tempo and length untouched."
         }
       ]
     },
     {
       "id": "why-this-one",
       "title": "Why this one",
-      "body": "Pitch moves. Tempo does not. The audio never leaves the device.",
-      "items": [
-        {
-          "title": "Tempo stays put",
-          "body": "Overlap-add shifts pitch and keeps the song the same length."
-        },
-        {
-          "title": "Nothing is uploaded",
-          "body": "Decode, shift, and encode happen in the browser. The site does not receive the audio."
-        },
-        {
-          "title": "The answer is the stamps",
-          "body": "Original key, semitones, and new key are the result, not a line of status text."
-        }
-      ]
+      "body": "Most free tools treat pitch and speed as one pair of sliders, so slowing a track for practice also changes its key. vocalremover.org's pitch tool, for example, changes pitch and or playback speed from one screen [vocalremover.org](https://vocalremover.org/pitch), as of 9 Dec 2026. This site does one job: it is a pitch shifter that keeps tempo unchanged and the length identical, every time."
     },
     {
       "id": "who-uses",
-      "title": "Who it is for",
-      "body": "Anyone who already has a song and needs it in another key.",
+      "title": "Who uses it",
       "items": [
         {
-          "title": "Singers matching a track",
-          "body": "Raise or lower the whole song so the melody sits in your range, without changing the tempo."
+          "title": "Singers",
+          "body": "Move a backing track into the key that fits your voice. Vocal range practice starts with a song you can actually sing, not one you strain through."
         },
         {
-          "title": "Mashup and cover makers",
-          "body": "Match one song to another's key before you blend them. Check the key first if you are not sure, then come back and shift."
+          "title": "Karaoke nights",
+          "body": "Bring a karaoke backing track down a few semitones when the original sits too high, and the whole room stays on key."
         },
         {
-          "title": "Practice and rehearsal",
-          "body": "Transpose a backing track a few semitones and keep the groove."
+          "title": "Guitarists",
+          "body": "Match a recording to your tuning instead of retuning or learning a new shape, with the groove exactly as played."
+        },
+        {
+          "title": "Teachers and students",
+          "body": "Play a piece in a comfortable key for the level you teach, then move it back for the original."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "Limits",
-      "body": "Free use shifts the whole file in the browser, up to 40 MB, and downloads WAV. There is no 30-second clip and no account. Paid plans are listed on Pricing and are not for sale yet."
+      "title": "What to expect",
+      "items": [
+        {
+          "title": "Big shifts get rough",
+          "body": "Shifts of a few semitones sound clean on most recordings. Push a full mix 8 or more semitones and the processing starts to leave artifacts; smaller moves keep the sound natural."
+        },
+        {
+          "title": "It runs on your device",
+          "body": "Browser audio processing means your computer or phone does the work. Long files need a machine with room to spare, and a phone is slower than a desktop."
+        },
+        {
+          "title": "The whole mix shifts",
+          "body": "The tool changes every part of the song together, voice and instruments alike. It does not separate stems or shift the vocal alone."
+        },
+        {
+          "title": "Free to export",
+          "body": "Every step above works free, including export. Paid plans add more monthly exports for people who change keys often; the prices live on the pricing page."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Is Pitch Changer free to use?",
-      "answer": "Yes. Adding a song, shifting it and exporting an MP3 or WAV all work free, with no account. A free export covers the first 30 seconds of the song. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week."
+      "answer": "Yes. Uploading, key detection, preview and MP3 or WAV export all work free, with no account. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week. Compare the plans on the free-vs-paid page if you are deciding."
     },
     {
-      "question": "What if I do not know the song's key?",
-      "answer": "You do not need it. Set the shift in semitones and cents yourself, then trust your ears on the preview before you export. The result stamp shows the semitone count and the new key name only when the source key is already known."
+      "question": "What if the detected key looks wrong?",
+      "answer": "Key detection reads the key from the mix, and ambiguous songs can fool any reading. It never blocks you: you can ignore the detection and set the shift in semitones yourself, then trust your ears on the preview before you export."
     },
     {
       "question": "Can I shift by less than a whole semitone?",
-      "answer": "Yes. Besides full semitone steps you can fine-tune the pitch by cents, from −50 to +50, so a backing track that is slightly sharp against another recording can be nudged into tune without jumping a full note."
+      "answer": "Yes. Besides full semitone steps you can fine-tune the pitch by cents, so a backing track that is slightly sharp against another recording can be nudged into tune without jumping a full note."
     }
   ],
   "schema": {

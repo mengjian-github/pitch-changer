@@ -56,9 +56,23 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ))}
+        {content.faq && content.faq.length > 0 ? (
+          <section className="band" id="faq" aria-label="Questions">
+            <div className="band-inner faq">
+              {content.faq.map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{renderCopy(item.answer)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
         <div className="back-to-tool">
-	          <a href="#tool">{content.ctas?.[0]?.label ?? t.changeKey}</a>
-	        </div>
+          {(content.ctas ?? []).map((cta) => (
+            <a key={cta.href + cta.label} href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
+          ))}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

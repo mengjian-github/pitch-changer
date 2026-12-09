@@ -1,6 +1,6 @@
 import { PageShell } from "@/components/site/SiteChrome";
 import { NOTE_NAMES } from "@/lib/pitch/keys";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 
 const FLAT: Record<string, string> = {
   "C#": "Db",
