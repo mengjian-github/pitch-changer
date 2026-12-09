@@ -96,6 +96,10 @@ main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .compare { width: 100%; border-collapse: collapse; }
 .compare th, .compare td { text-align: left; padding: 10px 12px; background: var(--surface); }
 .compare th { font-family: var(--heading-font); font-size: 18px; }
+.chart-scroll { overflow-x: auto; max-width: 100%; }
+.key-chart { min-width: 520px; }
+.key-chart caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+.key-chart td, .key-chart th { border-bottom: 1px solid #5C1830; }
 .contact-form { display: grid; gap: 12px; max-width: 560px; background: var(--surface); border-radius: 12px; padding: 20px; }
 .contact-form label { display: grid; gap: 6px; font-weight: 600; }
 .contact-form input, .contact-form textarea, .tool select, .tool input[type="range"] {

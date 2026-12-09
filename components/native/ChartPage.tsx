@@ -1,0 +1,67 @@
+import { PageShell } from "@/components/site/SiteChrome";
+import { NOTE_NAMES } from "@/lib/pitch/keys";
+import type { NativeRouteProps } from "./registry";
+
+const FLAT: Record<string, string> = {
+  "C#": "Db",
+  "D#": "Eb",
+  "F#": "Gb",
+  "G#": "Ab",
+  "A#": "Bb",
+};
+
+function shiftFromC(index: number): number {
+  return index > 6 ? index - 12 : index;
+}
+
+export function ChartPage({ config, content }: NativeRouteProps) {
+  return (
+    <PageShell config={config} path="/semitone-key-chart/">
+      <section className="page-head">
+        <h1>{content.h1}</h1>
+        {content.heroText ? <p className="lede">{content.heroText}</p> : null}
+      </section>
+      <section id="how-to-read" className="prose-block">
+        <h2>How to read the chart</h2>
+        <p>A semitone is one step on this chart: C to C# is +1, C to B is −1. The same distance keeps the song&apos;s tempo and length, which is what the pitch changer does when you move the slider.</p>
+        <p>Major and minor share a pitch class. C major and C minor are the same row; only the mode changes. When a key has two names (F# and Gb), both are the same pitch, so either spelling is a valid target.</p>
+        <p>Count from the song&apos;s current key, not always from C. If the track is in G and the singer wants E, that is five semitones down, the same gap the table shows between those two rows.</p>
+      </section>
+      <section id="chart" className="prose-block">
+        <h2>The 12 keys</h2>
+        <p>Shift is the signed semitone distance from C. Positive is up, negative is down, and the pitch changer accepts any integer from −12 to +12.</p>
+        <div className="chart-scroll" role="region" aria-labelledby="chart-caption">
+          <table className="compare key-chart">
+            <caption id="chart-caption">Semitone key chart: major key, minor key, shift from C, and enharmonic spelling</caption>
+            <thead>
+              <tr>
+                <th scope="col">Major</th>
+                <th scope="col">Minor</th>
+                <th scope="col">From C</th>
+                <th scope="col">Also written</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NOTE_NAMES.map((name, index) => {
+                const shift = shiftFromC(index);
+                const label = shift > 0 ? `+${shift}` : String(shift);
+                return (
+                  <tr key={name}>
+                    <th scope="row">{name} major</th>
+                    <td>{name} minor</td>
+                    <td>{label}</td>
+                    <td>{FLAT[name] ? `${FLAT[name]} major / ${FLAT[name]} minor` : "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="use-it" className="prose-block">
+        <h2>Use it on a song</h2>
+        <p>Find the key you sing in, note the semitone shift from the song&apos;s key, and open the <a href="/">pitch changer</a>. Set that shift, keep the tempo, and export. The file is processed in the browser and is not uploaded.</p>
+      </section>
+    </PageShell>
+  );
+}

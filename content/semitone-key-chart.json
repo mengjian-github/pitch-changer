@@ -1,0 +1,24 @@
+{
+  "title": "Semitone and key chart for singers",
+  "description": "A semitone key chart of all 12 major and minor keys, with the shift from C and the enharmonic spelling, so a singer can pick the new key before changing a song.",
+  "h1": "Semitone and key chart for singers",
+  "heroText": "Every major and minor key, how many semitones it sits from C, and the other spelling of the same pitch. Pick the row, then change the song on the pitch changer.",
+  "primaryKeyword": "semitone key chart",
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How to read the chart",
+      "body": "A semitone is one step on this chart: C to C# is +1, C to B is −1. The same distance keeps the song's tempo and length, which is what the pitch changer does when you move the slider.\n\nMajor and minor share a pitch class. C major and C minor are the same row; only the mode changes. When a key has two names (F# and Gb), both are the same pitch, so either spelling is a valid target.\n\nCount from the song's current key, not always from C. If the track is in G and the singer wants E, that is five semitones down, the same gap the table shows between those two rows."
+    },
+    {
+      "id": "chart",
+      "title": "The 12 keys",
+      "body": "Shift is the signed semitone distance from C. Positive is up, negative is down, and the pitch changer accepts any integer from −12 to +12."
+    },
+    {
+      "id": "use-it",
+      "title": "Use it on a song",
+      "body": "Find the key you sing in, note the semitone shift from the song's key, and open the [pitch changer](/). Set that shift, keep the tempo, and export. The file is processed in the browser and is not uploaded."
+    }
+  ]
+}
