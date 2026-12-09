@@ -30,7 +30,7 @@ export function PricingPage({ config }: NativeRouteProps) {
             <ul>
               {tier.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
-            <a className="btn btn-primary" href={tier.href}>{tier.cta}</a>
+            {tier.id === "free" ? <a className="btn btn-primary" href={tier.href}>{tier.cta}</a> : <p className="soon">{tier.cta}</p>}
           </article>
         ))}
       </section>

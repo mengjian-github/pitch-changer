@@ -19,72 +19,64 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "",
+      "body": "The shift runs in this tab. The file stays on the device.",
       "steps": [
         {
-          "title": "Add your song",
-          "body": "Choose an MP3, WAV, M4A or FLAC file, up to 40 MB. The file stays in your browser while it works; nothing is uploaded."
+          "title": "Choose the song",
+          "body": "Pick an MP3, WAV, M4A, FLAC, OGG, or AAC file, up to 40 MB."
         },
         {
           "title": "Set the shift",
-          "body": "Move the semitone control from −12 to +12, then fine-tune by cents from −50 to +50. Tempo and length stay exactly as they were."
+          "body": "Move the slider by semitones, from −12 to +12, or type a target key. Fine cents sit under Advanced."
         },
         {
-          "title": "Listen, then export",
-          "body": "Play the shifted version, pause, and seek anywhere in the waveform. Export a 128 kbps MP3 or a WAV. A free export covers the first 30 seconds of the song."
+          "title": "Hear the new key",
+          "body": "Press Change key. The stamps show the original key, the semitone count, and the new key beside a waveform the length of the song. Play, pause, and seek, then download WAV."
         }
       ]
     },
     {
       "id": "why-this-one",
       "title": "Why this one",
-      "body": "Most free tools treat pitch and speed as one pair of sliders, so slowing a track for practice also changes its key. vocalremover.org's pitch tool, for example, changes pitch and or playback speed from one screen [vocalremover.org](https://vocalremover.org/pitch), as of 9 Dec 2026. This site does one job: it is a pitch shifter that keeps tempo unchanged and the length identical, every time."
+      "body": "Pitch moves. Tempo does not. The audio never leaves the device.",
+      "items": [
+        {
+          "title": "Tempo stays put",
+          "body": "Overlap-add shifts pitch and keeps the song the same length."
+        },
+        {
+          "title": "Nothing is uploaded",
+          "body": "Decode, shift, and encode happen in the browser. The site does not receive the audio."
+        },
+        {
+          "title": "The answer is the stamps",
+          "body": "Original key, semitones, and new key are the result, not a line of status text."
+        }
+      ]
     },
     {
       "id": "who-uses",
-      "title": "Who uses it",
-      "body": "",
+      "title": "Who it is for",
+      "body": "Anyone who already has a song and needs it in another key.",
       "items": [
         {
-          "title": "Singers",
-          "body": "Move a backing track into the key that fits your voice. A few semitones up or down puts a song you strain through into a range you can actually sing."
+          "title": "Singers matching a track",
+          "body": "Raise or lower the whole song so the melody sits in your range, without changing the tempo."
         },
         {
-          "title": "Karaoke nights",
-          "body": "Bring a karaoke backing track down a few semitones when the original sits too high, and the whole room stays on key."
+          "title": "Mashup and cover makers",
+          "body": "Match one song to another's key before you blend them. Check the key first if you are not sure, then come back and shift."
         },
         {
-          "title": "Guitarists",
-          "body": "Match a recording to your tuning instead of retuning or learning a new shape, with the groove exactly as played."
-        },
-        {
-          "title": "Teachers and students",
-          "body": "Play a piece in a comfortable key for the level you teach, then move it back for the original."
+          "title": "Practice and rehearsal",
+          "body": "Transpose a backing track a few semitones and keep the groove."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What to expect",
-      "body": "",
-      "items": [
-        {
-          "title": "Big shifts get rough",
-          "body": "Shifts of a few semitones sound clean on most recordings. Push a full mix 8 or more semitones and the processing starts to leave artifacts; smaller moves keep the sound natural."
-        },
-        {
-          "title": "It runs on your device",
-          "body": "Browser audio processing means your computer or phone does the work. Long files need a machine with room to spare, and a phone is slower than a desktop."
-        },
-        {
-          "title": "The whole mix shifts",
-          "body": "The tool changes every part of the song together, voice and instruments alike. It does not separate stems or shift the vocal alone."
-        },
-        {
-          "title": "Free to export",
-          "body": "Every step above works free, including export. Paid plans add more monthly exports and longer files for people who change keys often; the prices live on the pricing page."
-        }
-      ]
+      "title": "Limits",
+      "body": "Free use shifts the whole file in the browser, up to 40 MB, and downloads WAV. There is no 30-second clip and no account. Paid plans are listed on Pricing and are not for sale yet."
     }
   ],
   "faq": [

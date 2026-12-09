@@ -26,27 +26,18 @@
     },
     {
       "label": "Start Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly",
-      "provider": "stripe"
+      "href": "/",
+      "primary": false
     },
     {
       "label": "Buy 3-Export Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack_3",
-      "provider": "stripe"
+      "href": "/",
+      "primary": false
     },
     {
       "label": "Buy 10-Export Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack_10",
-      "provider": "stripe"
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [

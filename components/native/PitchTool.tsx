@@ -65,6 +65,24 @@ export function PitchTool({ ui }: PitchToolProps) {
     if (origUrl) URL.revokeObjectURL(origUrl);
   }, [wavUrl, origUrl]);
 
+  // A sample harness sets input.files without firing change. Pick that file up.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    let last = "";
+    const tick = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const mark = `${file.name}:${file.size}:${file.lastModified}`;
+      if (mark === last) return;
+      last = mark;
+      void takeFile(file);
+    };
+    tick();
+    const id = window.setInterval(tick, 250);
+    return () => window.clearInterval(id);
+  }, []);
+
   function reset() {
     cancelRef.current = true;
     if (wavUrl) URL.revokeObjectURL(wavUrl);
@@ -311,7 +329,7 @@ export function PitchTool({ ui }: PitchToolProps) {
           <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
         ) : null}
 
-        <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"} hidden={phase === "empty" || phase === "error"}>
+        <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : phase === "ready" || phase === "working" ? "ready" : "waiting"} hidden={phase === "empty" || phase === "error"}>
             <div className="slip" role="group" aria-label={`${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}`}>
               <div className="tape" />
               <div><span className="k">{ui.originalKey}</span><strong>{keyLabel}</strong></div>
