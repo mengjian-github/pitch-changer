@@ -218,7 +218,6 @@ export function PitchTool({ ui }: PitchToolProps) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
     jobNext("download");
   }
 
@@ -231,7 +230,6 @@ export function PitchTool({ ui }: PitchToolProps) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
     jobNext("download");
   }
 
@@ -406,9 +404,9 @@ export function PitchTool({ ui }: PitchToolProps) {
                 <button type="button" className={hear === "shifted" ? "btn on" : "btn"} onClick={() => setHear("shifted")}>{ui.abShifted}</button>
               </div>
             </div>
-            <div className="exports">
-              <button type="button" className="btn" onClick={downloadWav}>{ui.downloadWav}</button>
-              <button type="button" className="btn" onClick={() => void downloadMp3()}>{ui.downloadMp3}</button>
+            <div className="exports" data-shipsite-moment="export">
+              <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); downloadWav(); }}>{ui.downloadWav}</button>
+              <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
               <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
             <p className="local-note">{ui.localNote}</p>

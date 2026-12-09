@@ -79,11 +79,16 @@ function eventsOf(body) {
   return null;
 }
 
-async function insertEvent(env, name, path, props, prefix = "evt_") {
+function sidOf(item, props) {
+  const raw = typeof item?.sid === "string" ? item.sid : (props && typeof props.sid === "string" ? props.sid : "");
+  return /^[0-9a-f]{16}$/.test(raw) ? raw : null;
+}
+
+async function insertEvent(env, name, path, props, sid, prefix = "evt_") {
   const id = eventId(prefix);
   await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
-  ).bind(id, name, path, JSON.stringify(props), new Date().toISOString()).run();
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  ).bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid).run();
   return id;
 }
 
@@ -113,7 +118,7 @@ async function storeEvent(request, env) {
     const path = typeof item.path === "string" && item.path.length <= 200 ? item.path : "";
     const props = item.props && typeof item.props === "object" && !Array.isArray(item.props) ? { ...item.props } : {};
     props.visit = visit;
-    ids.push(await insertEvent(env, item.name, path, props));
+    ids.push(await insertEvent(env, item.name, path, props, sidOf(item, props)));
   }
   return json({ ok: true, id: ids[0], stored: ids.length });
 }

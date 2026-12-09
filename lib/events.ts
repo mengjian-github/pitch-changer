@@ -14,7 +14,7 @@ type ShipsiteWindow = Window & {
 };
 
 const PRODUCTION = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
-const SESSION_MODE = false;
+const SESSION_MODE = siteConfig.runtimePrivacy?.analytics === "session";
 
 const queue: { name: string; props: EventProps }[] = [];
 let flushTimer: number | undefined;
@@ -74,6 +74,11 @@ export function recordEvent(name: string, props: EventProps = {}) {
   w.__shipsiteEvents.push(entry);
   mirror(name, props);
   queue.push({ name, props });
+  if (name === "export") {
+    if (flushTimer !== undefined) window.clearTimeout(flushTimer);
+    flush();
+    return;
+  }
   if (flushTimer === undefined) flushTimer = window.setTimeout(flush, 0);
 }
 
