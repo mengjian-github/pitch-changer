@@ -5,6 +5,7 @@ import { shiftPitchKeepTempo } from "@/lib/pitch/engine";
 import { chromagram, detectKey, transposeLabel, semitonesBetween } from "@/lib/pitch/keys";
 import { encodeMp3, encodeWav } from "@/lib/pitch/encode";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { beginAttempt, currentAttempt, jobNext, recordEvent } from "@/lib/events";
 
 
 const MAX_BYTES = 40 * 1024 * 1024;
@@ -67,6 +68,12 @@ export function PitchTool({ ui }: PitchToolProps) {
   }, [wavUrl, origUrl]);
 
   // A sample harness sets input.files without firing change. Pick that file up.
+  useEffect(() => {
+    const onHide = () => jobNext("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, []);
+
   useEffect(() => {
     const input = inputRef.current;
     if (!input) return;
@@ -157,6 +164,7 @@ export function PitchTool({ ui }: PitchToolProps) {
     setPhase("working");
     setProgress(2);
     setError("");
+    const attempt = beginAttempt("pitch-shift", { fmt: format });
     const rate = source.sampleRate;
     const leftIn = source.getChannelData(0);
     const rightIn = source.numberOfChannels > 1 ? source.getChannelData(1) : leftIn;
@@ -176,10 +184,12 @@ export function PitchTool({ ui }: PitchToolProps) {
       setLimitHit(false);
       setPhase("done");
       setProgress(100);
+      recordEvent("task_complete", { tool: "pitch-shift", attempt_id: attempt });
     } catch {
       if (!cancelRef.current) {
         setPhase("error");
         setError(ui.shiftFailed);
+        recordEvent("task_error", { tool: "pitch-shift", attempt_id: attempt, reason: "shift_failed" });
       }
     }
   }
@@ -190,6 +200,7 @@ export function PitchTool({ ui }: PitchToolProps) {
     if (el.paused) {
       void el.play();
       setPlaying(true);
+      jobNext("play");
     } else {
       el.pause();
       setPlaying(false);
@@ -207,6 +218,8 @@ export function PitchTool({ ui }: PitchToolProps) {
     document.body.appendChild(a);
     a.click();
     a.remove();
+    recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
+    jobNext("download");
   }
 
   function downloadWav() {
@@ -218,6 +231,8 @@ export function PitchTool({ ui }: PitchToolProps) {
     document.body.appendChild(a);
     a.click();
     a.remove();
+    recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
+    jobNext("download");
   }
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
@@ -268,7 +283,7 @@ export function PitchTool({ ui }: PitchToolProps) {
             step={1}
             value={semitones}
             aria-valuetext={formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}
-            onChange={(e) => setSemitones(Number(e.target.value))}
+            onChange={(e) => { setSemitones(Number(e.target.value)); jobNext("adjust"); }}
           />
           <output htmlFor="semitones">{formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}</output>
         </div>
@@ -283,7 +298,7 @@ export function PitchTool({ ui }: PitchToolProps) {
             step={1}
             value={cents}
             aria-valuetext={`${cents} cents`}
-            onChange={(e) => setCents(Number(e.target.value))}
+            onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
           />
           <output htmlFor="cents">{cents}</output>
         </div>
@@ -394,7 +409,7 @@ export function PitchTool({ ui }: PitchToolProps) {
             <div className="exports">
               <button type="button" className="btn" onClick={downloadWav}>{ui.downloadWav}</button>
               <button type="button" className="btn" onClick={() => void downloadMp3()}>{ui.downloadMp3}</button>
-              <button type="button" className="quiet" onClick={reset}>{ui.startOver}</button>
+              <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
             <p className="local-note">{ui.localNote}</p>
             {limitHit ? <p className="limit-note">{ui.offerTitle}</p> : null}

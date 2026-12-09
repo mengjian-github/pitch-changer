@@ -1,4 +1,5 @@
 import { PageShell } from "@/components/site/SiteChrome";
+import { PriceView } from "./PriceView";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageContent } from "@/lib/content";
@@ -21,6 +22,7 @@ export function PricingPage({ config }: NativeRouteProps) {
         <h1>{page.h1}</h1>
         <p className="lede">{renderCopy(page.heroText)}</p>
       </section>
+      <PriceView where="pricing_page" />
       <section className="plans" aria-label={page.sections?.[0]?.title ?? "Plans"}>
         {TIERS.map((tier) => (
           <article key={tier.id} className={tier.recommended ? "tier recommended" : "tier"} data-shipsite-plan={tier.id}>

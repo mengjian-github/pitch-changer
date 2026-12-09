@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { recordPageView } from "@/lib/events";
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || "/";
   const path = currentPath || pathname;
+  useEffect(() => {
+    recordPageView();
+  }, [path]);
   const links = config.nav ?? [];
   return (
     <>
