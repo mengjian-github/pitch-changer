@@ -20,8 +20,8 @@ a { color: var(--secondary); }
 a:hover { color: var(--text); }
 .skip { position: absolute; left: 24px; top: 8px; transform: translateY(-160%); }
 .skip:focus { transform: none; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 9; }
-.site-header { position: relative; }
-.site-header .inner, .stage-inner, .band-inner, .page, .site-footer .inner, .foot-note, .back-to-tool { max-width: var(--content); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+.site-header { position: relative; width: min(var(--content), calc(100% - 48px)); margin-left: auto; margin-right: auto; }
+.site-header .inner, .stage-inner, .band-inner, .page, .site-footer .inner, .foot-note, .back-to-tool { width: min(var(--content), calc(100% - 48px)); margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; box-sizing: border-box; }
 .site-header .inner { height: 64px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-family: var(--heading-font); font-size: 22px; font-weight: 700; }
 .nav-links { display: flex; gap: 28px; }
@@ -29,7 +29,7 @@ a:hover { color: var(--text); }
 .nav-links a[aria-current="page"] { color: var(--accent); }
 .header-end { margin-left: auto; }
 .menu-btn { display: none; width: 44px; height: 44px; border: 2px solid var(--accent); background: transparent; color: var(--text); border-radius: 8px; margin-left: auto; flex: 0 0 44px; }
-.phone-menu { display: flex; flex-direction: column; padding: 8px 24px 16px; background: var(--surface); }
+.phone-menu { display: flex; flex-direction: column; width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: 8px 0 16px; background: var(--surface); }
 .phone-menu a { min-height: 44px; display: flex; align-items: center; color: var(--text); text-decoration: none; }
 .btn { min-height: 44px; padding: 0 20px; border-radius: 8px; border: 2px solid var(--secondary); font: 600 16px/1 var(--font); background: transparent; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .btn:hover { border-color: var(--text); background: #5C1830; }
@@ -81,6 +81,7 @@ a:hover { color: var(--text); }
 .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-top: 16px; }
 .controls label { display: grid; gap: 4px; font-size: 14px; }
 .result { margin-top: 16px; }
+.result-pending { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .stamp { background: #3A0E20; border-radius: 10px; padding: 12px; }
 .stamp strong { font-family: var(--heading-font); font-size: 28px; display: block; }

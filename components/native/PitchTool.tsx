@@ -213,7 +213,7 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   return (
     <>
-      <div className="tool" id="pitch-tool" data-capability="pitch-shift" data-operation="pitch-shift" data-tool="pitch-shift" data-tool-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"}>
+      <div className="tool" id="pitch-tool" data-capability="pitch-shift" data-operation="pitch-shift" data-tool="pitch-shift" data-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"} data-tool-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"}>
         <div
           className={over ? "drop is-over" : "drop"}
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
@@ -301,18 +301,21 @@ export function PitchTool({ ui }: PitchToolProps) {
           </select>
         </div>
 
-        <button
-          type="button"
-          className="btn btn-primary go"
-          data-tool-action="start"
-          aria-disabled={ready ? undefined : "true"}
-          onClick={() => {
-            if (!ready) inputRef.current?.focus();
-            else void shift();
-          }}
-        >
-          {primaryLabel}
-        </button>
+        <div className="capability-actions">
+          <button
+            type="button"
+            className="btn btn-primary go primary"
+            data-jtbd-action="start"
+            data-tool-action="start"
+            aria-disabled={ready ? undefined : "true"}
+            onClick={() => {
+              if (!ready) inputRef.current?.focus();
+              else void shift();
+            }}
+          >
+            {primaryLabel}
+          </button>
+        </div>
 
         {phase === "working" ? (
           <div className="working">
@@ -329,7 +332,7 @@ export function PitchTool({ ui }: PitchToolProps) {
           <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
         ) : null}
 
-        <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : phase === "ready" || phase === "working" ? "ready" : "waiting"} hidden={phase === "empty" || phase === "error"}>
+        <div className={"result" + (phase === "done" ? "" : " result-pending")} data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"}>
             <div className="slip" role="group" aria-label={`${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}`}>
               <div className="tape" />
               <div><span className="k">{ui.originalKey}</span><strong>{keyLabel}</strong></div>
