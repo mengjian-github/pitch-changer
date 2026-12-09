@@ -23,6 +23,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-09 · On /pricing/, state each price and file limit once, on the plan card where the visitor decides. The plans prose and the comparison table must not restate $4.99, 30 exports, 60 minutes, or 200 MB. — why: Post-launch QA flagged the same Pro sentence twice and those facts in the Free card, the plans list, and the comparison table. The card is the deciding place. (from run_5fd7c201-81b)
 - 2026-12-09 · On /pricing/, Pro is always “Pro costs $4.99 a month.” Studio is $12 a month. Do not write Studio’s price as Pro’s. — why: The live page said Pro costs $4.99 in one sentence and $12 in another. The fact sheet’s Pro phrase is the one both sentences use. (from run_2a7ac0c5-819)
 - 2026-12-09 · tool-smoke returns no_backend_in_build_check only when the Worker never starts. db/schema.sql must be tracked (git add -f) so the smoke Worker creates shipsite_events; an untracked schema file is not applied. A 500 on PO — why: The smoke Worker applies db/schema.sql, not migrations/. An untracked schema left the events table missing and the check reported a 500, then 404 when the Worker failed to start. (from run_5b4b838b-22f)
 - 2026-12-09 · 页眉不要用类名 bar：进度条如果也叫 bar，会把字标裁掉 20px。页眉用 site-header，进度条用 progress-track。播放态必须把可见文字改成 Pause，不能只加一个类。 — why: 首页首屏实测：.bar 同时套在页眉和进度条上，字标被裁切；playing 态按钮仍写 Play。 (from run_6c7120c1-802)
