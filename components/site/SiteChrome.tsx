@@ -13,8 +13,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const path = currentPath || pathname;
   const links = config.nav ?? [];
   return (
+    <a className="skip" href="#content">{t.skip}</a>
     <header className="site-header">
-      <a className="skip" href="#content">{t.skip}</a>
       <div className="inner">
         <Link href="/" className="brand" aria-label={config.brandName}>
           {config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : null}
