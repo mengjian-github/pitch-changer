@@ -31,17 +31,22 @@ export function encodeWav(left: Float32Array, right: Float32Array, sampleRate: n
 }
 
 type LameEncoder = {
-  encodeBuffer: (l: Int16Array, r: Int16Array) => Int8Array;
-  flush: () => Int8Array;
+  encodeBuffer: (l: Int16Array, r: Int16Array) => ArrayLike<number>;
+  flush: () => ArrayLike<number>;
 };
 
+function copyBytes(part: ArrayLike<number>): ArrayBuffer {
+  const copy = new Uint8Array(part.length);
+  for (let i = 0; i < part.length; i++) copy[i] = part[i] & 0xff;
+  return copy.buffer;
+}
+
 export async function encodeMp3(left: Float32Array, right: Float32Array, sampleRate: number, kbps = 192): Promise<Blob> {
-  const lame = (await import("lamejs")) as unknown as {
-    Mp3Encoder: new (ch: number, sr: number, kbps: number) => LameEncoder;
-  };
-  const encoder = new lame.Mp3Encoder(2, sampleRate, kbps);
+  const loaded = await import("@breezystack/lamejs");
+  const Mp3Encoder = (loaded as unknown as { Mp3Encoder: new (c: number, r: number, k: number) => LameEncoder }).Mp3Encoder;
+  const encoder = new Mp3Encoder(2, sampleRate, kbps);
   const block = 1152;
-  const chunks: Int8Array[] = [];
+  const chunks: BlobPart[] = [];
   const l16 = new Int16Array(block);
   const r16 = new Int16Array(block);
   for (let i = 0; i < left.length; i += block) {
@@ -56,10 +61,10 @@ export async function encodeMp3(left: Float32Array, right: Float32Array, sampleR
       l16.fill(0, len);
       r16.fill(0, len);
     }
-    const out = encoder.encodeBuffer(l16, r16);
-    if (out.length) chunks.push(out);
+    const out = encoder.encodeBuffer(l16.subarray(0, len), r16.subarray(0, len));
+    if (out && out.length) chunks.push(copyBytes(out));
   }
   const tail = encoder.flush();
-  if (tail.length) chunks.push(tail);
-  return new Blob(chunks as BlobPart[], { type: "audio/mpeg" });
+  if (tail && tail.length) chunks.push(copyBytes(tail));
+  return new Blob(chunks, { type: "audio/mpeg" });
 }

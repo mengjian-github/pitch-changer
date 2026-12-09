@@ -67,7 +67,7 @@ function ContactForm({ ui }: { ui: UiStrings }) {
     <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
       <label>
         {ui.contactName}
-        <input name="name" type="text" autoComplete="name" required />
+        <input name="name" type="text" autoComplete="name" />
       </label>
       <label>
         {ui.contactEmail}

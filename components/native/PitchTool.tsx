@@ -203,7 +203,10 @@ export function PitchTool({ ui }: PitchToolProps) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.mp3`;
+    a.setAttribute("data-tool-download", "mp3");
+    document.body.appendChild(a);
     a.click();
+    a.remove();
   }
 
   function downloadWav() {
@@ -211,7 +214,10 @@ export function PitchTool({ ui }: PitchToolProps) {
     const a = document.createElement("a");
     a.href = wavUrl;
     a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.wav`;
+    a.setAttribute("data-tool-download", "wav");
+    document.body.appendChild(a);
     a.click();
+    a.remove();
   }
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);

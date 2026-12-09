@@ -16,7 +16,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     <>
     <a className="skip" href="#content">{t.skip}</a>
     <header className="site-header">
-      <div className="inner">
+      <div className="inner" style={{ width: "100%", padding: 0, margin: 0 }}>
         <Link href="/" className="brand" aria-label={config.brandName}>
           {config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : null}
           <span>{config.brandName}</span>
@@ -67,7 +67,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           </div>
         ))}
       </div>
-      {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
+      {config.footerNote ? <div className="inner"><p className="foot-note">{config.footerNote}</p></div> : null}
     </footer>
   );
 }

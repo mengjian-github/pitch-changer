@@ -255,7 +255,7 @@ let lamePromise: Promise<LameModule> | null = null;
 
 async function loadLame(): Promise<LameModule> {
   if (!lamePromise) {
-    lamePromise = import("lamejs").then((m) => (m as unknown as { default?: LameModule }).default ?? (m as unknown as LameModule));
+    lamePromise = import("@breezystack/lamejs").then((m) => m as unknown as LameModule);
   }
   return lamePromise;
 }
