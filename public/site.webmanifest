@@ -1,0 +1,16 @@
+{
+  "name": "Pitch Changer",
+  "short_name": "Pitch Changer",
+  "description": "Change the pitch of any song by semitones or target key while the tempo stays the same. Auto key detection, A/B preview, MP3 & WAV export — free, right in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#6b1c38",
+  "theme_color": "#6b1c38",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

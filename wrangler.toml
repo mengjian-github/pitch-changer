@@ -1,0 +1,73 @@
+name = "shipsite-site-prj-6cc8e01f-486-pitch-changer"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6cc8e01f-486-pitch-changer.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-6cc8e01f-486-pitch-changer-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "pitch-changer-preview"
+database_id = "50376727-e653-4420-8184-29f3425143ee"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6cc8e01f-486-pitch-changer.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "shipsite-site-prj-6cc8e01f-486-pitch-changer"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "pitch-changer-production"
+database_id = "faaf1ced-83cc-4d55-8d7b-7d72311490c0"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://pitch-changer.app"
+SHIPSITE_ENVIRONMENT = "production"

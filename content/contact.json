@@ -1,0 +1,48 @@
+{
+  "title": "Contact Pitch Changer",
+  "description": "Write to the person who runs Pitch Changer: a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+  "h1": "Contact Pitch Changer",
+  "heroText": "Questions about a result, a feature or a plan? Write through the form below. Messages go straight to the person who runs this site, and replies come to the address you leave in the form, usually within a few days.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write",
+      "body": "One short message is enough. Including the details below makes it answerable on the first reply.",
+      "items": [
+        {
+          "title": "A result that sounds wrong",
+          "body": "Say the song's original key if you know it, the shift you picked, and what you expected to hear. That is what it takes to reproduce the result."
+        },
+        {
+          "title": "A feature request",
+          "body": "Name the part of the task it would improve: detection, preview, or export."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Say which plan you are on and the date of the charge, and the checkout receipt helps too."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what you would like deleted and the account it belongs to."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "This site changes the pitch of the audio you give it, and that is where its help ends. We cannot answer questions about the rights to a song, pick a key for your voice (the semitone key chart guide is the place to start), or edit audio outside the tool's one job."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Pitch Changer"
+  }
+}

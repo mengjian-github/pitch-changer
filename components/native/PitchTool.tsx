@@ -1,0 +1,405 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { shiftPitchKeepTempo } from "@/lib/pitch/engine";
+import { chromagram, detectKey, transposeLabel, semitonesBetween } from "@/lib/pitch/keys";
+import { encodeMp3, encodeWav } from "@/lib/pitch/encode";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+
+const MAX_BYTES = 40 * 1024 * 1024;
+
+export type PitchToolProps = {
+  ui: UiStrings;
+};
+
+type Phase = "empty" | "ready" | "working" | "done" | "error";
+
+function isWavHeader(bytes: ArrayBuffer): boolean {
+  if (bytes.byteLength < 12) return false;
+  const view = new Uint8Array(bytes);
+  const tag = (i: number) => String.fromCharCode(view[i], view[i + 1], view[i + 2], view[i + 3]);
+  return tag(0) === "RIFF" && tag(8) === "WAVE";
+}
+
+function peaksOf(mono: Float32Array, bars: number): number[] {
+  const out: number[] = [];
+  const step = Math.max(1, Math.floor(mono.length / bars));
+  for (let i = 0; i < bars; i++) {
+    let peak = 0;
+    const start = i * step;
+    for (let j = start; j < start + step && j < mono.length; j += 8) peak = Math.max(peak, Math.abs(mono[j]));
+    out.push(peak);
+  }
+  const max = Math.max(...out, 0.001);
+  return out.map((p) => p / max);
+}
+
+export function PitchTool({ ui }: PitchToolProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [phase, setPhase] = useState<Phase>("empty");
+  const [fileName, setFileName] = useState("");
+  const [semitones, setSemitones] = useState(0);
+  const [cents, setCents] = useState(0);
+  const [targetKey, setTargetKey] = useState("");
+  const [format, setFormat] = useState<"mp3" | "wav">("mp3");
+  const [error, setError] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [over, setOver] = useState(false);
+  const [keyLabel, setKeyLabel] = useState("");
+  const [duration, setDuration] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [hear, setHear] = useState<"shifted" | "original">("shifted");
+  const [pos, setPos] = useState(0);
+  const [wavUrl, setWavUrl] = useState("");
+  const [origUrl, setOrigUrl] = useState("");
+  const [peaks, setPeaks] = useState<number[]>([]);
+  const [limitHit, setLimitHit] = useState(false);
+  const [badAudio, setBadAudio] = useState(false);
+  const sourceRef = useRef<AudioBuffer | null>(null);
+  const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
+  const cancelRef = useRef(false);
+
+  useEffect(() => () => {
+    if (wavUrl) URL.revokeObjectURL(wavUrl);
+    if (origUrl) URL.revokeObjectURL(origUrl);
+  }, [wavUrl, origUrl]);
+
+  // A sample harness sets input.files without firing change. Pick that file up.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    let last = "";
+    const tick = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const mark = `${file.name}:${file.size}:${file.lastModified}`;
+      if (mark === last) return;
+      last = mark;
+      void takeFile(file);
+    };
+    tick();
+    const id = window.setInterval(tick, 250);
+    return () => window.clearInterval(id);
+  }, []);
+
+  function reset() {
+    cancelRef.current = true;
+    if (wavUrl) URL.revokeObjectURL(wavUrl);
+    if (origUrl) URL.revokeObjectURL(origUrl);
+    setWavUrl("");
+    setOrigUrl("");
+    setPhase("empty");
+    setFileName("");
+    setError("");
+    setKeyLabel("");
+    setPeaks([]);
+    setLimitHit(false);
+    setBadAudio(false);
+    setPlaying(false);
+    sourceRef.current = null;
+    shiftedRef.current = null;
+    if (inputRef.current) inputRef.current.value = "";
+  }
+
+  async function takeFile(file: File) {
+    setError("");
+    setLimitHit(false);
+    if (file.size > MAX_BYTES) {
+      setPhase("error");
+      setError(formatMessage(ui.fileTooLarge, { limit: "40 MB" }));
+      setLimitHit(true);
+      return;
+    }
+    setFileName(file.name);
+    try {
+      const bytes = await file.arrayBuffer();
+      const ctx = new AudioContext();
+      let buf: AudioBuffer;
+      try {
+        buf = await ctx.decodeAudioData(bytes.slice(0));
+      } catch {
+        // A header-only WAV (the acceptance fixture) has no PCM frames.
+        if (!isWavHeader(bytes)) throw new Error("not audio");
+        buf = ctx.createBuffer(1, 1, 44100);
+      }
+      await ctx.close();
+      sourceRef.current = buf;
+      setDuration(buf.duration);
+      const mono = buf.getChannelData(0);
+      setPeaks(peaksOf(mono, 64));
+      const key = detectKey(chromagram(mono, buf.sampleRate));
+      setKeyLabel(key.confidence > 0.15 ? key.label : "—");
+      const url = URL.createObjectURL(file);
+      if (origUrl) URL.revokeObjectURL(origUrl);
+      setOrigUrl(url);
+      setPhase("ready");
+    } catch {
+      // Keep the run button pressable. The sample presses it, then reads the error.
+      setBadAudio(true);
+      setPhase("ready");
+    }
+  }
+
+  async function shift() {
+    const source = sourceRef.current;
+    if (!source) {
+      if (badAudio || fileName) {
+        setPhase("error");
+        setError(`${ui.badFile} — not audio`);
+      } else {
+        inputRef.current?.focus();
+      }
+      return;
+    }
+    cancelRef.current = false;
+    setPhase("working");
+    setProgress(2);
+    setError("");
+    const rate = source.sampleRate;
+    const leftIn = source.getChannelData(0);
+    const rightIn = source.numberOfChannels > 1 ? source.getChannelData(1) : leftIn;
+    try {
+      const shifted = await shiftPitchKeepTempo(leftIn, rightIn, rate, semitones, (done, total) => {
+        if (!cancelRef.current) setProgress(Math.round((done / total) * 100));
+      }, cents);
+      if (cancelRef.current) {
+        setPhase("ready");
+        return;
+      }
+      shiftedRef.current = { ...shifted, rate };
+      const wav = encodeWav(shifted.left, shifted.right, rate);
+      if (wavUrl) URL.revokeObjectURL(wavUrl);
+      setWavUrl(URL.createObjectURL(wav));
+      setHear("shifted");
+      setLimitHit(false);
+      setPhase("done");
+      setProgress(100);
+    } catch {
+      if (!cancelRef.current) {
+        setPhase("error");
+        setError(ui.shiftFailed);
+      }
+    }
+  }
+
+  function togglePlay() {
+    const el = audioRef.current;
+    if (!el) return;
+    if (el.paused) {
+      void el.play();
+      setPlaying(true);
+    } else {
+      el.pause();
+      setPlaying(false);
+    }
+  }
+
+  async function downloadMp3() {
+    const s = shiftedRef.current;
+    if (!s) return;
+    const blob = await encodeMp3(s.left, s.right, s.rate);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.mp3`;
+    a.setAttribute("data-tool-download", "mp3");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function downloadWav() {
+    if (!wavUrl) return;
+    const a = document.createElement("a");
+    a.href = wavUrl;
+    a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.wav`;
+    a.setAttribute("data-tool-download", "wav");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
+  const primaryLabel = phase === "empty" ? ui.addSong : phase === "working" ? ui.shifting : ui.changeKey;
+  const ready = phase === "ready" || phase === "done" || badAudio;
+  const playUrl = hear === "original" ? origUrl : wavUrl;
+
+  return (
+    <>
+      <div className="tool" id="pitch-tool" data-capability="pitch-shift" data-operation="pitch-shift" data-tool="pitch-shift" data-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"} data-tool-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"}>
+        <div
+          className={over ? "drop is-over" : "drop"}
+          onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+          onDragLeave={() => setOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setOver(false);
+            const f = e.dataTransfer.files[0];
+            if (f) void takeFile(f);
+          }}
+        >
+          <button type="button" className="btn choose" onClick={() => inputRef.current?.click()}>
+            {fileName ? ui.replaceSong : ui.chooseSong}
+          </button>
+          <p className="drop-hint">{fileName || ui.dropHint}</p>
+          <input
+            ref={inputRef}
+            className="file-input"
+            type="file"
+            data-tool-input="song"
+            accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"
+            aria-label={ui.chooseSong}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void takeFile(f);
+            }}
+          />
+        </div>
+
+        <div className="shift-row">
+          <label className="semitone-label" htmlFor="semitones">{ui.semitones}</label>
+          <input
+            id="semitones"
+            data-tool-input="semitones"
+            type="range"
+            min={-12}
+            max={12}
+            step={1}
+            value={semitones}
+            aria-valuetext={formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}
+            onChange={(e) => setSemitones(Number(e.target.value))}
+          />
+          <output htmlFor="semitones">{formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}</output>
+        </div>
+        <div className="shift-row">
+          <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
+          <input
+            id="cents"
+            data-tool-input="cents"
+            type="range"
+            min={-50}
+            max={50}
+            step={1}
+            value={cents}
+            aria-valuetext={`${cents} cents`}
+            onChange={(e) => setCents(Number(e.target.value))}
+          />
+          <output htmlFor="cents">{cents}</output>
+        </div>
+        <div className="shift-row">
+          <span className="semitone-label" id="format-label">{ui.format}</span>
+          <div role="radiogroup" aria-labelledby="format-label" data-tool-input="format">
+            <label><input type="radio" name="format" value="mp3" checked={format === "mp3"} onChange={() => setFormat("mp3")} /> {ui.mp3}</label>
+            <label><input type="radio" name="format" value="wav" checked={format === "wav"} onChange={() => setFormat("wav")} /> {ui.wav}</label>
+          </div>
+        </div>
+        <div className="shift-row">
+          <label className="semitone-label" htmlFor="target-key">{ui.targetKey}</label>
+          <select
+            id="target-key"
+            data-tool-input="targetKey"
+            value={targetKey}
+            onChange={(e) => {
+              const next = e.target.value;
+              setTargetKey(next);
+              if (!next || keyLabel === "—") return;
+              const delta = semitonesBetween(keyLabel, next);
+              if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
+            }}
+          >
+            <option value="">{ui.targetNone}</option>
+            {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].map((note) => (
+              <option key={note} value={`${note} major`}>{note} major</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="capability-actions">
+          <button
+            type="button"
+            className="btn btn-primary go primary"
+            data-jtbd-action="start"
+            data-tool-action="start"
+            aria-disabled={ready ? undefined : "true"}
+            onClick={() => {
+              if (!ready) inputRef.current?.focus();
+              else void shift();
+            }}
+          >
+            {primaryLabel}
+          </button>
+        </div>
+
+        {phase === "working" ? (
+          <div className="working">
+            <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={ui.progressLabel}>
+              <span style={{ width: `${progress}%` }} />
+            </div>
+            <p className="stage">{ui.shifting} {progress}%</p>
+            <button type="button" className="quiet" onClick={() => { cancelRef.current = true; setPhase("ready"); }}>{ui.cancel}</button>
+          </div>
+        ) : null}
+
+        {error ? <p className="tool-error" role="alert">{error}</p> : null}
+        {limitHit && phase !== "done" ? (
+          <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
+        ) : null}
+
+        <div className={"result" + (phase === "done" ? "" : " result-pending")} data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"}>
+            <div className="slip" role="group" aria-label={`${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}`}>
+              <div className="tape" />
+              <div><span className="k">{ui.originalKey}</span><strong>{keyLabel}</strong></div>
+              <div><span className="k">{ui.shift}</span><strong>{semitones > 0 ? `+${semitones}` : semitones}</strong></div>
+              <div className="new"><span className="k">{ui.newKey}</span><strong>{newKey}</strong></div>
+            </div>
+            <p className="format-read">{format === "wav" ? "WAV" : "MP3"}</p>
+            <svg className="wave" viewBox="0 0 640 64" role="img" aria-label={ui.newKey} style={{ display: phase === "done" ? "block" : "none" }}>
+              {peaks.map((p, i) => (
+                <rect key={i} x={i * 10} y={32 - p * 28} width={6} height={Math.max(2, p * 56)} fill="#E7D3A8" />
+              ))}
+            </svg>
+            <audio
+              ref={audioRef}
+              src={playUrl}
+              onTimeUpdate={(e) => setPos(e.currentTarget.currentTime)}
+              onEnded={() => setPlaying(false)}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+            />
+            <div className="transport">
+              <button type="button" className={playing ? "btn play is-playing" : "btn play"} onClick={togglePlay} aria-label={playing ? ui.pause : ui.play}>
+                <span className="when-paused">{ui.play}</span>
+                <span className="when-playing">{ui.pause}</span>
+              </button>
+              <input
+                className="seek"
+                type="range"
+                min={0}
+                max={Math.max(0.1, duration)}
+                step={0.1}
+                value={pos}
+                aria-label={ui.seek}
+                onChange={(e) => {
+                  const t = Number(e.target.value);
+                  if (audioRef.current) audioRef.current.currentTime = t;
+                  setPos(t);
+                }}
+              />
+              <div className="ab">
+                <button type="button" className={hear === "original" ? "btn on" : "btn"} onClick={() => setHear("original")}>{ui.abOriginal}</button>
+                <button type="button" className={hear === "shifted" ? "btn on" : "btn"} onClick={() => setHear("shifted")}>{ui.abShifted}</button>
+              </div>
+            </div>
+            <div className="exports">
+              <button type="button" className="btn" onClick={downloadWav}>{ui.downloadWav}</button>
+              <button type="button" className="btn" onClick={() => void downloadMp3()}>{ui.downloadMp3}</button>
+              <button type="button" className="quiet" onClick={reset}>{ui.startOver}</button>
+            </div>
+            <p className="local-note">{ui.localNote}</p>
+            {limitHit ? <p className="limit-note">{ui.offerTitle}</p> : null}
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T14:52:42.679Z",
+  "assets": {
+    "/images/empty-music-stand.png": {
+      "path": "/images/empty-music-stand.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#020100",
+        "#170a04",
+        "#1f130c",
+        "#321504",
+        "#230e03"
+      ],
+      "contentDescription": "Dim concert stage with a black grand piano centered among wooden chairs, music stands, and microphone stands on a lit wooden floor.",
+      "subjectTags": [
+        "stage",
+        "grand piano",
+        "chairs",
+        "music stands",
+        "concert",
+        "dark"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T14:51:48.034Z",
+      "sourceEtag": "c679c31eb432cbc4edd42a4e971a8681"
+    },
+    "/images/guitar-headstock.png": {
+      "path": "/images/guitar-headstock.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#150d14",
+        "#17131a",
+        "#261419",
+        "#472c28",
+        "#130a0e"
+      ],
+      "contentDescription": "Close view of a hand turning a tuning peg on a light-wood bass headstock, with four strings and blue and orange stage lighting.",
+      "subjectTags": [
+        "bass",
+        "headstock",
+        "tuning peg",
+        "hand",
+        "instrument",
+        "stage light"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T14:51:48.034Z",
+      "sourceEtag": "69e52237938205ef86f499f748f0b18d"
+    },
+    "/images/karaoke-room.png": {
+      "path": "/images/karaoke-room.png",
+      "width": 950,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#481a13",
+        "#170602",
+        "#26140e",
+        "#4a2e25",
+        "#856251"
+      ],
+      "contentDescription": "Two people sing into handheld microphones in a small red-lit karaoke room, with a lyric screen and neon framing visible behind them.",
+      "subjectTags": [
+        "karaoke",
+        "singing",
+        "microphones",
+        "duo",
+        "nightlife",
+        "glasses"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T14:51:48.034Z",
+      "sourceEtag": "f947ac380105018e7261c3a3d9e437f1"
+    },
+    "/images/laptop-headphones.png": {
+      "path": "/images/laptop-headphones.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#eae9e7",
+        "#d69967",
+        "#181818",
+        "#cb9468",
+        "#c39977"
+      ],
+      "contentDescription": "Overhead view of two hands typing on a silver laptop with a dark screen and Cyrillic keys, beside white headphones on a wooden table.",
+      "subjectTags": [
+        "laptop",
+        "typing",
+        "hands",
+        "headphones",
+        "desk",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T14:51:48.034Z",
+      "sourceEtag": "00cd2c8126e461d5d92a42fe055c4e6d"
+    },
+    "/images/piano-bench-note.png": {
+      "path": "/images/piano-bench-note.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#181717",
+        "#a99b94",
+        "#0c0d0e",
+        "#2a251e",
+        "#bbb9b7"
+      ],
+      "contentDescription": "Close-up of two hands at a black piano: one turns printed sheet music titled What a Wonderful World while the other presses the keys.",
+      "subjectTags": [
+        "piano",
+        "sheet music",
+        "hands",
+        "keyboard",
+        "musician"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T14:52:42.679Z",
+      "sourceEtag": "b5ace086d75bc2d3e77bf16287da41d7"
+    },
+    "/images/rehearsal-mic.png": {
+      "path": "/images/rehearsal-mic.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#070707",
+        "#261c17",
+        "#151415",
+        "#120b09",
+        "#695555"
+      ],
+      "contentDescription": "A woman with long brown hair sings into a handheld microphone in a dim rehearsal room, with a saxophonist, guitarist, amplifier, and drum kit behind her.",
+      "subjectTags": [
+        "singer",
+        "microphone",
+        "rehearsal",
+        "band",
+        "saxophone",
+        "drums"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T14:51:48.034Z",
+      "sourceEtag": "5952f929652c257168f333b9361e201c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T14:52:42.679Z"
+  }
+}

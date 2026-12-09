@@ -1,0 +1,34 @@
+{
+  "title": "Privacy Policy — Pitch Changer",
+  "description": "How Pitch Changer handles your audio and data: the pitch change happens in your browser, and we keep nothing of your song.",
+  "h1": "Privacy Policy",
+  "heroText": "This page explains what Pitch Changer collects and what it never touches. The short version: your song stays on your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-audio",
+      "title": "Your audio",
+      "body": "Pitch Changer does its work as browser audio processing. When you drop a song in, the file is decoded and pitch-shifted on your own device; it is never uploaded to us or to any server, so we cannot listen to it, store it, or hand it to anyone."
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What we keep",
+      "body": "If you create an account, we keep the email address you sign up with, so you can sign in again and manage your plan. If you buy a plan or pack, the payment is handled by Stripe; we see the result of the charge, not your card details."
+    },
+    {
+      "id": "contact",
+      "title": "Questions or deletion requests",
+      "body": "Ask us anything about your data, or ask us to delete your account, through the [message form on the contact page](/contact/). We answer deletion requests first. See also the [terms of service](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy — Pitch Changer"
+  }
+}
