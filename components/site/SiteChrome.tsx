@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { AccountArea } from "@/components/AccountArea";
 
-export function SiteHeader({ config, path }: { config: SiteConfig; path: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() || "/";
+  const path = currentPath || pathname;
   const links = config.nav ?? [];
   return (
     <header className="site-header">
@@ -23,9 +25,6 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
             <Link key={l.href} href={l.href} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
           ))}
         </nav>
-        <div className="header-end">
-          <AccountArea />
-        </div>
         <button type="button" className="menu-btn" aria-expanded={open} aria-label={open ? t.menuClose : t.menuOpen} onClick={() => setOpen((v) => !v)}>
           {open ? "✕" : "☰"}
         </button>
@@ -35,7 +34,6 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
           ))}
-          <AccountArea layout="list" />
         </div>
       ) : null}
     </header>
@@ -45,7 +43,7 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
 export function PageShell({ config, path = "/", children }: { config: SiteConfig; path?: string; children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main id="content" className="page">{children}</main>
       <SiteFooter config={config} />
     </>

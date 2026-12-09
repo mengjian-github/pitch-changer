@@ -11,27 +11,18 @@
     },
     {
       "label": "Start Pro — $1 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "href": "/",
+      "primary": true
     },
     {
       "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
+      "href": "/",
+      "primary": false
     },
     {
       "label": "Start Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "href": "/",
+      "primary": false
     },
     {
       "label": "Start Studio yearly",

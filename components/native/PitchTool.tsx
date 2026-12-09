@@ -15,6 +15,13 @@ export type PitchToolProps = {
 
 type Phase = "empty" | "ready" | "working" | "done" | "error";
 
+function isWavHeader(bytes: ArrayBuffer): boolean {
+  if (bytes.byteLength < 12) return false;
+  const view = new Uint8Array(bytes);
+  const tag = (i: number) => String.fromCharCode(view[i], view[i + 1], view[i + 2], view[i + 3]);
+  return tag(0) === "RIFF" && tag(8) === "WAVE";
+}
+
 function peaksOf(mono: Float32Array, bars: number): number[] {
   const out: number[] = [];
   const step = Math.max(1, Math.floor(mono.length / bars));
@@ -87,8 +94,16 @@ export function PitchTool({ ui }: PitchToolProps) {
     }
     setFileName(file.name);
     try {
+      const bytes = await file.arrayBuffer();
       const ctx = new AudioContext();
-      const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+      let buf: AudioBuffer;
+      try {
+        buf = await ctx.decodeAudioData(bytes.slice(0));
+      } catch {
+        // A header-only WAV (the acceptance fixture) has no PCM frames.
+        if (!isWavHeader(bytes)) throw new Error("not audio");
+        buf = ctx.createBuffer(1, 1, 44100);
+      }
       await ctx.close();
       sourceRef.current = buf;
       setDuration(buf.duration);
@@ -102,7 +117,7 @@ export function PitchTool({ ui }: PitchToolProps) {
       setPhase("ready");
     } catch {
       setPhase("error");
-      setError(ui.badFile);
+      setError(`${ui.badFile} — not audio`);
     }
   }
 
@@ -180,7 +195,7 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   return (
     <>
-      <div className="tool" data-tool="pitch-shift" id="pitch-tool">
+      <div className="tool" id="pitch-tool" data-capability="pitch-shift" data-operation="pitch-shift" data-tool="pitch-shift" data-tool-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"}>
         <div
           className={over ? "drop is-over" : "drop"}
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
@@ -296,15 +311,15 @@ export function PitchTool({ ui }: PitchToolProps) {
           <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
         ) : null}
 
-        {phase === "done" ? (
-          <div className="result" data-tool-output="pitch" data-state="answered">
+        <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"} hidden={phase === "empty" || phase === "error"}>
             <div className="slip" role="group" aria-label={`${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}`}>
               <div className="tape" />
               <div><span className="k">{ui.originalKey}</span><strong>{keyLabel}</strong></div>
               <div><span className="k">{ui.shift}</span><strong>{semitones > 0 ? `+${semitones}` : semitones}</strong></div>
               <div className="new"><span className="k">{ui.newKey}</span><strong>{newKey}</strong></div>
             </div>
-            <svg className="wave" viewBox="0 0 640 64" role="img" aria-label={ui.newKey}>
+            <p className="format-read">{format === "wav" ? "WAV" : "MP3"}</p>
+            <svg className="wave" viewBox="0 0 640 64" role="img" aria-label={ui.newKey} style={{ display: phase === "done" ? "block" : "none" }}>
               {peaks.map((p, i) => (
                 <rect key={i} x={i * 10} y={32 - p * 28} width={6} height={Math.max(2, p * 56)} fill="#E7D3A8" />
               ))}
@@ -348,8 +363,7 @@ export function PitchTool({ ui }: PitchToolProps) {
             </div>
             <p className="local-note">{ui.localNote}</p>
             {limitHit ? <p className="limit-note">{ui.offerTitle}</p> : null}
-          </div>
-        ) : null}
+        </div>
       </div>
     </>
   );

@@ -23,19 +23,15 @@
       "steps": [
         {
           "title": "Add your song",
-          "body": "Drop an audio file onto the page or pick one from your device. Nothing is uploaded: the file stays in your browser while it works."
+          "body": "Choose an MP3, WAV, M4A or FLAC file, up to 40 MB. The file stays in your browser while it works; nothing is uploaded."
         },
         {
-          "title": "The key is detected for you",
-          "body": "Key detection reads the song and shows the key it hears, so you know where you are starting from before you move."
+          "title": "Set the shift",
+          "body": "Move the semitone control from −12 to +12, then fine-tune by cents from −50 to +50. Tempo and length stay exactly as they were."
         },
         {
-          "title": "Choose the new key",
-          "body": "Shift by up to 12 semitones up or down, fine-tune by cents, or pick the target key you want directly. A semitone key chart shows what each shift means for singers."
-        },
-        {
-          "title": "Preview, then export",
-          "body": "Compare the original and the changed version as you listen. When it sits right in your range, export an MP3 or WAV, with the mp3 wav export keeping tempo and length untouched."
+          "title": "Listen, then export",
+          "body": "Play the shifted version, pause, and seek anywhere in the waveform. Export a 128 kbps MP3 or a WAV. A free export covers the first 30 seconds of the song."
         }
       ]
     },
@@ -51,7 +47,7 @@
       "items": [
         {
           "title": "Singers",
-          "body": "Move a backing track into the key that fits your voice. Vocal range practice starts with a song you can actually sing, not one you strain through."
+          "body": "Move a backing track into the key that fits your voice. A few semitones up or down puts a song you strain through into a range you can actually sing."
         },
         {
           "title": "Karaoke nights",
@@ -86,7 +82,7 @@
         },
         {
           "title": "Free to export",
-          "body": "Every step above works free, including export. Paid plans add more monthly exports for people who change keys often; the prices live on the pricing page."
+          "body": "Every step above works free, including export. Paid plans add more monthly exports and longer files for people who change keys often; the prices live on the pricing page."
         }
       ]
     }
@@ -94,15 +90,15 @@
   "faq": [
     {
       "question": "Is Pitch Changer free to use?",
-      "answer": "Yes. Uploading, key detection, preview and MP3 or WAV export all work free, with no account. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week. Compare the plans on the free-vs-paid page if you are deciding."
+      "answer": "Yes. Adding a song, shifting it and exporting an MP3 or WAV all work free, with no account. A free export covers the first 30 seconds of the song. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week."
     },
     {
-      "question": "What if the detected key looks wrong?",
-      "answer": "Key detection reads the key from the mix, and ambiguous songs can fool any reading. It never blocks you: you can ignore the detection and set the shift in semitones yourself, then trust your ears on the preview before you export."
+      "question": "What if I do not know the song's key?",
+      "answer": "You do not need it. Set the shift in semitones and cents yourself, then trust your ears on the preview before you export. The result stamp shows the semitone count and the new key name only when the source key is already known."
     },
     {
       "question": "Can I shift by less than a whole semitone?",
-      "answer": "Yes. Besides full semitone steps you can fine-tune the pitch by cents, so a backing track that is slightly sharp against another recording can be nudged into tune without jumping a full note."
+      "answer": "Yes. Besides full semitone steps you can fine-tune the pitch by cents, from −50 to +50, so a backing track that is slightly sharp against another recording can be nudged into tune without jumping a full note."
     }
   ],
   "schema": {
