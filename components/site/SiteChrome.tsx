@@ -13,6 +13,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const path = currentPath || pathname;
   const links = config.nav ?? [];
   return (
+    <>
     <a className="skip" href="#content">{t.skip}</a>
     <header className="site-header">
       <div className="inner">
@@ -37,6 +38,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </div>
       ) : null}
     </header>
+    </>
   );
 }
 

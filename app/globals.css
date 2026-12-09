@@ -20,9 +20,9 @@ a { color: var(--secondary); }
 a:hover { color: var(--text); }
 .skip { position: absolute; left: 24px; top: 8px; transform: translateY(-160%); }
 .skip:focus { transform: none; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 9; }
-.site-header, .site-footer, .stage, .band, .back-to-tool, main.page > section, main.page > form {
-  width: 100%; max-width: var(--content); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box;
-}
+.site-header, .stage, .band, .back-to-tool, main.page > section, main.page > form, .foot-note {
+	  width: 100%; max-width: var(--content); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box;
+	}
 main.wine { width: 100%; max-width: none; margin: 0; padding: 0; }
 .stage, .band { padding-top: 16px; padding-bottom: 32px; }
 main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
@@ -45,7 +45,7 @@ main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .btn-primary:hover { background: #F6C24A; color: var(--on-accent); }
 .btn-primary:active { background: #C9921A; }
 .btn-primary[aria-disabled="true"] { background: #C4922A; color: var(--on-accent); }
-.stage, .band { padding: 16px 0 32px; }
+.stage, .band { padding-top: 16px; padding-bottom: 32px; }
 .band + .band { padding-top: 0; }
 .lede { max-width: 68ch; margin: 0 0 16px; }
 .tool { background: var(--surface); border-radius: 12px; padding: 20px; }
@@ -62,7 +62,7 @@ main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .faq details { background: var(--surface); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; }
 .faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .back { margin-top: var(--gap); }
-.plans, .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin: 8px 0 0; }
+.plans, .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin: 8px 0 0; padding-left: 0; padding-right: 0; }
 .tier { background: var(--surface); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
 .tier.recommended { outline: 3px solid var(--accent); }
 .tier .price strong { font-family: var(--heading-font); font-size: 40px; }
@@ -79,8 +79,8 @@ main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .contact-form input:focus-visible, .contact-form textarea:focus-visible, .tool select:focus-visible { outline: 3px solid var(--accent); }
 .legal-block { max-width: 72ch; }
 .legal-block + .legal-block { margin-top: var(--gap); }
-.site-footer { background: #3A0E20; margin-top: var(--gap); }
-.site-footer .inner { padding-top: 32px; padding-bottom: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.site-footer { background: #3A0E20; margin-top: var(--gap); width: 100%; max-width: none; padding-left: 0; padding-right: 0; }
+	.site-footer .inner { width: 100%; max-width: var(--content); margin-left: auto; margin-right: auto; padding: 32px 24px 16px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .site-footer a { display: inline-block; margin: 0 16px 8px 0; min-height: 24px; color: var(--secondary); }
 .foot-note { padding-bottom: 24px; color: var(--secondary); font-size: 14px; }
 .drop { border: 2px dashed var(--secondary); border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }

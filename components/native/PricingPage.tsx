@@ -34,7 +34,7 @@ export function PricingPage({ config }: NativeRouteProps) {
           </article>
         ))}
       </section>
-      <section className="prose-block packs">
+      <section className="packs">
         <h2>Export packs</h2>
         <p>3-Export Pack, $3. 10-Export Pack, $8. Paid packs are coming soon. The free tool on this page works today.</p>
       </section>
