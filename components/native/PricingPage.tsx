@@ -21,7 +21,7 @@ export function PricingPage({ config }: NativeRouteProps) {
         <h1>{page.h1}</h1>
         <p className="lede">{renderCopy(page.heroText)}</p>
       </section>
-      <section className="tier-grid" aria-label={page.sections?.[0]?.title ?? "Plans"}>
+      <section className="plans" aria-label={page.sections?.[0]?.title ?? "Plans"}>
         {TIERS.map((tier) => (
           <article key={tier.id} className={tier.recommended ? "tier recommended" : "tier"} data-shipsite-plan={tier.id}>
             {tier.recommended ? <span className="badge">{ui.recommended}</span> : null}
@@ -34,7 +34,7 @@ export function PricingPage({ config }: NativeRouteProps) {
           </article>
         ))}
       </section>
-      <section className="packs">
+      <section className="prose-block packs">
         <h2>Export packs</h2>
         <p>3-Export Pack, $3. 10-Export Pack, $8. Paid packs are coming soon. The free tool on this page works today.</p>
       </section>

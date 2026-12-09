@@ -56,9 +56,9 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ))}
-        <p className="back-to-tool">
-          <a href="#tool">{content.ctas?.[0]?.label ?? t.changeKey}</a>
-        </p>
+        <div className="back-to-tool">
+	          <a href="#tool">{content.ctas?.[0]?.label ?? t.changeKey}</a>
+	        </div>
       </main>
       <SiteFooter config={config} />
     </>
