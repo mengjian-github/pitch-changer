@@ -11,7 +11,7 @@ const page = content as PageContent;
 const TIERS = [
   { id: "free", name: "Free", price: "$0", period: "", href: "/", cta: "Try it free", points: ["30-second exports", "Processed on this device", "No account"] },
   { id: "pro", name: "Pro", price: "$4.99", period: "a month", href: "/", cta: "Coming soon", points: ["30 exports a month", "Up to 60 min / 200 MB", "MP3 320 and WAV"], recommended: true },
-  { id: "studio", name: "Studio", price: "$12", period: "/mo", href: "/", cta: "Coming soon", points: ["120 exports a month", "Batch shifts", "Priority processing"] },
+  { id: "studio", name: "Studio", price: "$12", period: "a month", href: "/", cta: "Coming soon", points: ["120 exports a month", "Batch shifts", "Priority processing"] },
 ];
 
 export function PricingPage({ config }: NativeRouteProps) {
