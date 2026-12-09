@@ -1,29 +1,25 @@
 {
   "title": "Refund Policy — Pitch Changer",
-  "description": "When Pitch Changer refunds a charge: failed or duplicate payments are refunded in full, and subscriptions can be cancelled anytime.",
+  "description": "Refund Policy for Pitch Changer: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "We would rather refund a bad charge quickly than keep the money.",
+  "heroText": "This page states the refund policy for Pitch Changer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "refunds",
-      "title": "When we refund",
-      "body": "A charge that went through twice, a purchase that did not deliver what it promised, or a payment made in error is refunded in full. Write to us through the [message form on the contact page](/contact/) with the date and amount of the charge, and we will sort it out."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "You can cancel a plan anytime from your account. Cancelling stops the next charge; it does not refund time you have already paid for, and you keep your exports to the end of that period. This matches the [terms of service](/terms/)."
-    },
-    {
-      "id": "intro",
-      "title": "The $1 first month",
-      "body": "The $1 first-month price is for new customers, once. If you were charged the regular monthly price in a month you should have paid $1, tell us and we will refund the difference."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Refund Policy — Pitch Changer"
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-09"
   }
 }

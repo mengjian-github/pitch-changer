@@ -1,54 +1,94 @@
 // The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skip: "Skip to content",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  signIn: "Sign in",
+  chooseSong: "Choose a song",
+  dropHint: "or drop an MP3 or WAV here",
+  replaceSong: "Replace song",
+  trySample: "Try a sample",
+  semitones: "Semitones",
+  cents: "Cents",
+  format: "Export format",
+  targetKey: "Target key",
+  targetNone: "Keep the slider",
+  mp3: "MP3",
+  wav: "WAV",
+  semitoneValue: "{n} semitones",
+  addSong: "Add a song",
+  changeKey: "Change the key",
+  shifting: "Shifting the pitch…",
+  cancel: "Cancel",
+  progressLabel: "Pitch shift progress",
+  originalKey: "Original key",
+  shift: "Shift",
+  newKey: "New key",
+  play: "Play",
+  pause: "Pause",
+  seek: "Seek",
+  abOriginal: "Original",
+  abShifted: "Shifted",
+  downloadWav: "Download WAV",
+  downloadMp3: "Download MP3",
+  startOver: "Start over",
+  fileTooLarge: "This file is over {limit}. Trim it or pick a shorter song.",
+  badFile: "That file could not be read as audio. Try an MP3 or WAV.",
+  shiftFailed: "The pitch shift stopped before it finished. Try again, or a shorter file.",
+  localNote: "Processed on this device. The song is not uploaded.",
+  waitCompare: "Free takes longer on this device. Pro finishes the same song sooner.",
+  freeLabel: "Free, on this device",
+  paidLabel: "Pro",
+  unlimitedLabel: "the whole song",
+  dismissWait: "Not now",
+  offerTitle: "Keep the full song",
+  offerFree: "Free keeps the first 30 seconds",
+  offerPro: "Pro exports the whole song as MP3 or WAV",
+  offerBatch: "Studio adds batch shifts",
+  offerButton: "Get Pro — $1 first month",
+  offerTerms: "Then $4.99/mo. Cancel anytime.",
+  limitTitle: "Free stops at 30 seconds",
+  limitFree: "30 seconds",
+  limitPaid: "the whole song",
+  limitWorkaround: "Trim the file, or export the first 30 seconds.",
+  contactName: "Name",
+  contactEmail: "Email",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Message stored. We reply to the email you gave.",
+  contactFailed: "The message was not stored. Try again in a moment.",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  perMonth: "/mo",
+  billedYearly: "Billed {amount} yearly",
+  thenPrice: "then {price}/mo",
+  currentPlan: "Current plan",
+  freeCta: "Start free",
+  recommended: "Most picked",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

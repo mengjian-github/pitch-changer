@@ -1,29 +1,25 @@
 {
-  "title": "Cookie Notice — Pitch Changer",
-  "description": "The cookies Pitch Changer sets: what is essential to run the site, what a purchase adds, and how to control them.",
-  "h1": "Cookie Notice",
-  "heroText": "Pitch Changer sets as few cookies as it can. Here is every kind and why.",
+  "title": "Cookie Policy — Pitch Changer",
+  "description": "Cookie Policy for Pitch Changer: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Pitch Changer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "A small session cookie keeps you signed in if you create an account, and remembers nothing about the songs you work on — those never reach the site at all."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "checkout",
-      "title": "Checkout cookies",
-      "body": "When you buy a plan or pack, Stripe may set cookies during checkout to process the payment securely. Those follow Stripe's own notice, and they appear only on a purchase."
-    },
-    {
-      "id": "control",
-      "title": "Controlling cookies",
-      "body": "You can clear or block cookies in your browser at any time. Without the session cookie the tool still works; only staying signed in is affected. The [privacy policy](/privacy/) covers the data behind them."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Cookie Notice — Pitch Changer"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-09"
   }
 }

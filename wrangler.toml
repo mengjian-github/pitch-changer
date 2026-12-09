@@ -38,6 +38,11 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "pitch-changer-preview"
+database_id = "50376727-e653-4420-8184-29f3425143ee"
+
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6cc8e01f-486-pitch-changer.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -58,6 +63,11 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "pitch-changer-production"
+database_id = "faaf1ced-83cc-4d55-8d7b-7d72311490c0"
+
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6cc8e01f-486-pitch-changer.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://pitch-changer.app"
 SHIPSITE_ENVIRONMENT = "production"
