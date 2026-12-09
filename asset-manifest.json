@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/empty-music-stand.png",
+    "/images/guitar-headstock.png",
+    "/images/karaoke-room.png",
+    "/images/laptop-headphones.png",
+    "/images/piano-bench-note.png",
+    "/images/rehearsal-mic.png",
+    "/images/vision-manifest.json",
+    "/images/entities/pricing-free.svg",
+    "/images/entities/pricing-pro.svg",
+    "/images/entities/pricing-pro-yearly.svg",
+    "/images/entities/pricing-studio.svg",
+    "/images/entities/pricing-studio-yearly.svg",
+    "/images/entities/pricing-pack-3.svg",
+    "/images/entities/pricing-pack-10.svg"
+  ],
+  "missing": []
+}

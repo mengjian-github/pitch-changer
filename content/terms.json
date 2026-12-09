@@ -1,0 +1,34 @@
+{
+  "title": "Terms of Service — Pitch Changer",
+  "description": "The terms for using Pitch Changer: your content stays yours, subscriptions renew until cancelled, and the service is provided as is.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the use of Pitch Changer, its plans and its export packs.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "The service",
+      "body": "Pitch Changer shifts the key of an uploaded song while keeping its speed and length the same, and exports the result as MP3 or WAV. The tool reads your audio to detect its key, and bpm detection runs locally too, so analysis and export both happen in your browser. Use it only with songs you have the right to work with."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "Your song stays yours. We never receive a copy of it, because the work happens on your device. What you export is yours to use within your rights in the original recording."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and packs",
+      "body": "Paid plans renew until you cancel; you can cancel anytime and keep access to the end of the paid period. Pack exports do not expire. Payments run through Stripe, and the [refund policy](/refund/) states when a charge is refunded."
+    },
+    {
+      "id": "limits",
+      "title": "The service as is",
+      "body": "Pitch Changer is provided as is. We work to keep it accurate and available, but we do not promise that every file processes identically on every device, and we are not liable for how exported audio is used. Our [privacy policy](/privacy/) explains what data the site keeps."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Service — Pitch Changer"
+  }
+}

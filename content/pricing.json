@@ -1,0 +1,233 @@
+{
+  "title": "Pricing: Free Exports, Pro & Studio Plans — Pitch Changer",
+  "description": "Try Pitch Changer free in your browser. Pro from $4.99/mo and Studio plans for more exports, with a $1 first month for new customers.",
+  "h1": "Pitch Changer pricing",
+  "heroText": "Pitch Changer is for singers who need a song in their key, karaoke hosts building a backing track for a night, and DJs who shift pitch without touching the tempo. Every plan runs the same tool in your browser: change a song's key by semitone shift, keep the speed exactly as it was, and export the result. The plans below differ only in how many files you can export each month.",
+  "ctas": [
+    {
+      "label": "Try it free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Start Pro — $1 first month",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 3-Export Pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack_3",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 10-Export Pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack_10",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Each card shows what you pay and what it buys. The tool itself is the same on every plan.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Change a song's key in your browser and export the result. No account needed — upload nothing, because the audio never leaves your device."
+        },
+        {
+          "title": "Pro",
+          "body": "Recommended for singers and karaoke hosts. Intro price $1 for your first month (new customers, once), then $4.99 a month. You get 30 exports a month, files up to 60 minutes and 200 MB, and MP3 320kbps plus lossless WAV export."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "Same 30 exports a month, same file limits and formats as Pro, billed $49 yearly. That works out to $4.08 a month — save 18% against paying monthly."
+        },
+        {
+          "title": "Studio",
+          "body": "For DJs and producers who work through a whole setlist. $12 a month buys 120 exports a month, files up to 60 minutes and 200 MB, and MP3 320kbps plus lossless WAV export."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "The same 120 exports a month and limits as Studio, billed $119 yearly — $9.92 a month, save 17% against paying monthly."
+        },
+        {
+          "title": "3-Export Pack",
+          "body": "$3.99 once. Three exports, files up to 60 minutes and 200 MB. Pack exports never expire, so they wait until you need them."
+        },
+        {
+          "title": "10-Export Pack",
+          "body": "$9.99 once. Ten exports, files up to 60 minutes and 200 MB — about $1.00 per export, and the exports never expire."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Plan",
+          "Exports",
+          "Max file",
+          "Export quality",
+          "Billing"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "In-browser exports, no account",
+              "—",
+              "—",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-free",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Pro",
+              "30 a month",
+              "60 min / 200 MB",
+              "MP3 320kbps + lossless WAV",
+              "$4.99/mo"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pro",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "30 a month",
+              "60 min / 200 MB",
+              "MP3 320kbps + lossless WAV",
+              "$49/yr"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pro-yearly",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Studio",
+              "120 a month",
+              "60 min / 200 MB",
+              "MP3 320kbps + lossless WAV",
+              "$12/mo"
+            ],
+            "status": "working",
+            "recordKey": "pricing-studio",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "120 a month",
+              "60 min / 200 MB",
+              "MP3 320kbps + lossless WAV",
+              "$119/yr"
+            ],
+            "status": "working",
+            "recordKey": "pricing-studio-yearly",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "3-Export Pack",
+              "3 total, never expire",
+              "60 min / 200 MB",
+              "MP3 320kbps + lossless WAV",
+              "$3.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pack-3",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "10-Export Pack",
+              "10 total, never expire",
+              "60 min / 200 MB",
+              "MP3 320kbps + lossless WAV",
+              "$9.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pack-10",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Secure checkout through Stripe. Cancel anytime — the refund terms are in the FAQ below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What do the plans actually change?",
+      "answer": "Nothing about the pitch work. Every plan gets the same full semitone shift up or down, with the tempo kept unchanged and no chipmunk effect. The plans change only how many files you can export and, on packs, how long the exports last."
+    },
+    {
+      "question": "Do I need to know the song's key first?",
+      "answer": "No. The tool detects the key from the audio itself. If you would rather pick a target key by name, the [semitone key chart](/semitone-key-chart/) shows how many steps each key sits from another."
+    },
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime. Cancelling stops the next charge and you keep your exports and access to the end of the period you have paid for. Pack exports stay yours either way."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a charge went through twice or a purchase did not work, we make it right — write to us through the [contact form](/contact/) with the date and amount. The full terms live on the [refund policy](/refund/) page."
+    },
+    {
+      "question": "Monthly or yearly?",
+      "answer": "If you will use the tool more than two months a year, yearly costs less per month. If you need it for one project, a pack is the smallest commitment: a few exports, paid once."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pitch Changer pricing",
+    "description": "Plans for exporting pitch-shifted songs: free use in the browser, Pro and Studio subscriptions, and one-time export packs."
+  }
+}

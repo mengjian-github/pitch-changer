@@ -1,0 +1,29 @@
+{
+  "title": "Refund Policy — Pitch Changer",
+  "description": "When Pitch Changer refunds a charge: failed or duplicate payments are refunded in full, and subscriptions can be cancelled anytime.",
+  "h1": "Refund Policy",
+  "heroText": "We would rather refund a bad charge quickly than keep the money.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "A charge that went through twice, a purchase that did not deliver what it promised, or a payment made in error is refunded in full. Write to us through the [message form on the contact page](/contact/) with the date and amount of the charge, and we will sort it out."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel a plan anytime from your account. Cancelling stops the next charge; it does not refund time you have already paid for, and you keep your exports to the end of that period. This matches the [terms of service](/terms/)."
+    },
+    {
+      "id": "intro",
+      "title": "The $1 first month",
+      "body": "The $1 first-month price is for new customers, once. If you were charged the regular monthly price in a month you should have paid $1, tell us and we will refund the difference."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Refund Policy — Pitch Changer"
+  }
+}

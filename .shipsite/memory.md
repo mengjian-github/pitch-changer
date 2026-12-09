@@ -1,0 +1,26 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+- 2026-12-09 · 站点使用已注册的域名 pitch-changer.app，上线时直接绑定该域名，canonical、站内链接、sitemap 和 OG 全部指向 https://pitch-changer.app。 — owner's words: "域名定了：pitch-changer.app，我已经注册好了。上线时直接绑这个域名（不要再买 songpitchchanger.com）。canonical、站内链接、sitemap、OG 都用 https://pitch-changer.app。" — examples, not rules: songpitchchanger.com — why: 运营者已确定并注册了域名，希望上线时统一使用它，不再购买备选域名。 (from owner)
+- 2026-12-09 · 这个站做在线变调：上传歌曲、整体升降半音且保持速度，处理在浏览器本地完成、不上传服务器。 — owner's words: "上传歌曲，整体升降半音，保持速度，浏览器里处理不上传，免费层零成本" — why: 运算本地化既保护访客隐私又让免费层零成本。 (from owner)
+- 2026-12-09 · 与 Key Finder、BPM Finder、Mashup Maker、Slowed and Reverb 互相导流，工作流按“先查调再换调”衔接。 — owner's words: "和我的 Key Finder、BPM Finder、Mashup Maker、Slowed and Reverb 互相导流：先查调再换调" — why: 同一套工具矩阵内互相引流、用工作流顺序带动转化。 (from owner)
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-09 · Pitch Changer 首屏是一整块酒红场，标题一行压在上面，工具通栏在下面；结果画面是原调、半音数、新调三格印，底下一条与原曲等长的波形。空态不预填示例，工具不挤进标题旁的窄栏。 — why: 站长要求首屏即工具且电脑端工具要宽；竞品要么把工具藏在注册后，要么用侧栏挤占。三格印是这个站独有的答案，不是可复用的模板壳。 (from run_6c7120c1-802)
+- 2026-12-09 · 导流策略：与 owner 的 Key Finder、BPM Finder、Mashup Maker、Slowed and Reverb 互相导流，用户先查调（Key Finder）再换调（本站）。付费点：整首高音质导出、批量处理、保持音色的高质量算法；免费层浏览器本地处理、零成本。 — why: 规划定价与页面结构时要落实这些付费点和站群互链 (from dijiang:turn_c9d241003cde4b6b944c)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-09 · 页眉不要用类名 bar：进度条如果也叫 bar，会把字标裁掉 20px。页眉用 site-header，进度条用 progress-track。播放态必须把可见文字改成 Pause，不能只加一个类。 — why: 首页首屏实测：.bar 同时套在页眉和进度条上，字标被裁切；playing 态按钮仍写 Play。 (from run_6c7120c1-802)
