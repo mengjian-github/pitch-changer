@@ -1,0 +1,78 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "projectId": "prj_6cc8e01f-486",
+  "authEnabled": false,
+  "authMethods": [],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "auth": false,
+      "implementation": "handler",
+      "responseKeys": ["ok"],
+      "samples": [{ "name": "health", "request": {} }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "auth": false,
+      "implementation": "handler",
+      "responseKeys": ["ok", "id", "stored"],
+      "samples": [
+        {
+          "name": "page_view",
+          "request": {
+            "body": { "name": "page_view", "path": "/", "props": {}, "sid": "0123456789abcdef" }
+          }
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/contact",
+      "auth": false,
+      "implementation": "handler",
+      "responseKeys": ["ok", "id"],
+      "samples": [
+        {
+          "name": "contact",
+          "request": {
+            "body": { "email": "visitor@example.com", "message": "hello", "name": "Visitor", "path": "/contact/" }
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "auth": false,
+      "implementation": "handler",
+      "responseKeys": ["tier", "signed_in", "monthly_allowance", "remaining_monthly", "remaining_pack", "limits"],
+      "samples": [{ "name": "anonymous", "request": {} }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/export/claim",
+      "auth": false,
+      "implementation": "handler",
+      "responseKeys": ["allowed", "reason", "tier", "source", "remaining_monthly", "remaining_pack", "limits", "claim_id"],
+      "samples": [
+        {
+          "name": "mp3",
+          "request": {
+            "body": { "claim_id": "claim-smoke-0001", "format": "mp3" }
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/status",
+      "auth": false,
+      "implementation": "handler",
+      "responseKeys": ["keysBound", "mode", "project"],
+      "samples": [{ "name": "status", "request": {} }]
+    }
+  ]
+}

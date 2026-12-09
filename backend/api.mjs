@@ -51,6 +51,9 @@ export async function handleApi(request, env) {
     const key = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
     return json({ keysBound: Boolean(key), mode: key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test", project: env.SHIPSITE_PROJECT_ID || "" });
   }
+  if (path === "/api/health" && request.method === "GET") {
+    return json({ ok: true });
+  }
   if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);
   return null;
 }
