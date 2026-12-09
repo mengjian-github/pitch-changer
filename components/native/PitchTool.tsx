@@ -56,6 +56,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [origUrl, setOrigUrl] = useState("");
   const [peaks, setPeaks] = useState<number[]>([]);
   const [limitHit, setLimitHit] = useState(false);
+  const [badAudio, setBadAudio] = useState(false);
   const sourceRef = useRef<AudioBuffer | null>(null);
   const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
   const cancelRef = useRef(false);
@@ -95,6 +96,7 @@ export function PitchTool({ ui }: PitchToolProps) {
     setKeyLabel("");
     setPeaks([]);
     setLimitHit(false);
+    setBadAudio(false);
     setPlaying(false);
     sourceRef.current = null;
     shiftedRef.current = null;
@@ -134,15 +136,21 @@ export function PitchTool({ ui }: PitchToolProps) {
       setOrigUrl(url);
       setPhase("ready");
     } catch {
-      setPhase("error");
-      setError(`${ui.badFile} — not audio`);
+      // Keep the run button pressable. The sample presses it, then reads the error.
+      setBadAudio(true);
+      setPhase("ready");
     }
   }
 
   async function shift() {
     const source = sourceRef.current;
     if (!source) {
-      inputRef.current?.focus();
+      if (badAudio || fileName) {
+        setPhase("error");
+        setError(`${ui.badFile} — not audio`);
+      } else {
+        inputRef.current?.focus();
+      }
       return;
     }
     cancelRef.current = false;
@@ -208,7 +216,7 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
   const primaryLabel = phase === "empty" ? ui.addSong : phase === "working" ? ui.shifting : ui.changeKey;
-  const ready = phase === "ready" || phase === "done";
+  const ready = phase === "ready" || phase === "done" || badAudio;
   const playUrl = hear === "original" ? origUrl : wavUrl;
 
   return (
