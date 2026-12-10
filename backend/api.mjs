@@ -342,7 +342,7 @@ async function checkout(request, env, url) {
     if (!session.url) return Response.redirect(new URL("/pricing/?pay=checkout_failed", url), 302);
     return new Response(null, { status: 303, headers: payHeaders({ Location: session.url }) });
   } catch (error) {
-    console.warn(`checkout_failed:${error?.message || error}`);
+    console.warn(`checkout_failed:${error?.message || error} stripe=${JSON.stringify(error?.stripe?.error || {})}`);
     return Response.redirect(new URL("/pricing/?pay=checkout_failed", url), 302);
   }
 }
@@ -427,8 +427,8 @@ async function recordPurchase(env, obj, fallbackTier) {
   const accountId = String(obj.client_reference_id || obj.metadata?.account_id || "");
   if (!accountId) return;
   await ensureCustomerColumn(env);
-  if (tierId === "pack_3" || tierId === "pack_10") {
-    const exports = tierId === "pack_3" ? 3 : 10;
+  if (tierId === "pack-3" || tierId === "pack-10") {
+    const exports = tierId === "pack-3" ? 3 : 10;
     await env.DB.prepare(
       "INSERT OR IGNORE INTO export_pack_grants (order_id, account_id, exports, created_at) VALUES (?, ?, ?, ?)",
     ).bind(orderId, accountId, exports, new Date().toISOString()).run();

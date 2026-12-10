@@ -18,7 +18,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and packs",
-      "body": "Paid plans renew until you cancel; you can cancel anytime and keep access to the end of the paid period. Pack exports do not expire. Payments run through Stripe, and the [refund policy](/refund/) states when a charge is refunded."
+      "body": "Paid plans renew until you cancel. Cancel anytime from Manage or cancel subscription on the [pricing page](/pricing/), which opens the billing portal at /api/pay/portal, and keep access to the end of the paid period. Pack exports do not expire. Payments run through Stripe, and the [refund policy](/refund/) states when a charge is refunded."
     },
     {
       "id": "limits",

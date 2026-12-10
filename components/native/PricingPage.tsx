@@ -9,10 +9,23 @@ import content from "@/content/pricing.json";
 const page = content as PageContent;
 
 const TIERS = [
-  { id: "free", name: "Free", price: "$0", period: "", href: "/", cta: "Try it free", points: ["30-second exports", "Processed on this device", "No account"] },
-  { id: "pro", name: "Pro", price: "$1", period: "first month, then $4.99/mo", href: "/api/pay/checkout?plan=pro", cta: "Get Pro", points: ["30 exports a month", "Up to 60 min / 200 MB", "MP3 320 and WAV"], recommended: true },
-  { id: "studio", name: "Studio", price: "$12", period: "a month", href: "/api/pay/checkout?plan=studio", cta: "Get Studio", points: ["120 exports a month", "Batch shifts", "Priority processing"] },
+  { id: "free", name: "Free", price: "$0", period: "", href: "/", cta: "Try it free", points: ["30-second exports", "Processed on this device", "No account"], monthly: null as string | null, annual: null as string | null },
+  { id: "pro", name: "Pro", price: "$1", period: "first month, then $4.99/mo", href: "/api/pay/checkout?plan=pro", cta: "Get Pro", points: ["30 exports a month", "Up to 60 min / 200 MB", "MP3 320 and WAV"], recommended: true, monthly: "pro", annual: "pro-annual" },
+  { id: "studio", name: "Studio", price: "$12", period: "a month", href: "/api/pay/checkout?plan=studio", cta: "Get Studio", points: ["120 exports a month", "Batch shifts", "Priority processing"], monthly: "studio", annual: "studio-annual" },
 ];
+
+const PACKS = [
+  { id: "pack-3", name: "3-Export Pack", price: "$3.99 once", note: "Three Pro-quality exports, no subscription, never expire.", cta: "Buy 3 exports" },
+  { id: "pack-10", name: "10-Export Pack", price: "$9.99 once", note: "Ten Pro-quality exports, no subscription, never expire.", cta: "Buy 10 exports" },
+];
+
+function CheckoutLink({ plan, label }: { plan: string; label: string }) {
+  return (
+    <a className="btn btn-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
+      {label}
+    </a>
+  );
+}
 
 export function PricingPage({ config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
@@ -32,17 +45,39 @@ export function PricingPage({ config }: NativeRouteProps) {
             <ul>
               {tier.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
-            {tier.id === "free" ? (
-              <a className="btn btn-primary" href={tier.href}>{tier.cta}</a>
+            {tier.monthly ? (
+              <div className="plan-buy">
+                <CheckoutLink plan={tier.monthly} label={tier.cta} />
+                {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.cta} yearly`} /> : null}
+              </div>
             ) : (
-              <a className="btn btn-primary" href={`${tier.href}&return=${encodeURIComponent("/")}`} data-shipsite-checkout={tier.id}>{tier.cta}</a>
+              <a className="btn btn-primary" href={tier.href}>{tier.cta}</a>
             )}
           </article>
         ))}
       </section>
       <section className="packs">
         <h2>Export packs</h2>
-        <p>One-time export packs are listed with the plans. Each paid pack has its own checkout. The free tool on this page works today.</p>
+        <p>One-time export packs sit beside the plans. Each pack has its own checkout. The free tool works today.</p>
+        <div className="pack-row">
+          {PACKS.map((pack) => (
+            <article key={pack.id} data-shipsite-plan={pack.id}>
+              <h3>{pack.name}</h3>
+              <p className="price"><strong>{pack.price}</strong></p>
+              <p>{pack.note}</p>
+              <CheckoutLink plan={pack.id} label={pack.cta} />
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="band" id="manage">
+        <h2>Manage or cancel</h2>
+        <p>
+          Subscribers cancel or update a card in the billing portal. Cancelling stops the next charge and keeps the plan until the period already paid for ends.
+        </p>
+        <a className="btn btn-line" href="/api/pay/portal" data-shipsite-billing-portal>
+          Manage or cancel subscription
+        </a>
       </section>
       {(page.sections ?? []).map((section) => (
         <section key={section.id} id={section.id} className="prose-block">

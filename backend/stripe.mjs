@@ -6,7 +6,11 @@
 
 const PLANS = {
   pro: { amount: 499, interval: "month", name: "Pro", intro: 100 },
+  "pro-annual": { amount: 4900, interval: "year", name: "Pro yearly" },
   studio: { amount: 1200, interval: "month", name: "Studio" },
+  "studio-annual": { amount: 11900, interval: "year", name: "Studio yearly" },
+  "pack-3": { amount: 399, interval: null, name: "3-Export Pack" },
+  "pack-10": { amount: 999, interval: null, name: "10-Export Pack" },
 };
 
 const WEBHOOK_EVENTS = [
@@ -66,7 +70,7 @@ async function stripe(key, method, path, params) {
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/x-www-form-urlencoded",
-      "Stripe-Version": "2026-02-25.preview",
+      "Stripe-Version": "2026-02-25.clover",
     },
     body: params ? formBody(params) : undefined,
   });
@@ -216,9 +220,6 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
     client_reference_id: accountId,
     success_url: success,
     cancel_url: cancel,
-    billing_address_collection: "auto",
-    consent_collection: { promotions: "auto" },
-    expires_at: Math.floor(Date.now() / 1000) + 2 * 60 * 60,
     metadata,
     line_items: [{ price: entry.priceId, quantity: 1 }],
   };

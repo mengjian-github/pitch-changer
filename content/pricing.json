@@ -195,7 +195,7 @@
     },
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, anytime. Cancelling stops the next charge and you keep your exports and access to the end of the period you have paid for. Pack exports stay yours either way."
+      "answer": "Yes, anytime. Open Manage or cancel subscription on this page (it goes to the billing portal at /api/pay/portal). Cancelling stops the next charge and you keep your exports and access to the end of the period you have paid for. Pack exports stay yours either way."
     },
     {
       "question": "How do refunds work?",
