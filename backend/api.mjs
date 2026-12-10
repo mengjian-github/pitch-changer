@@ -283,7 +283,31 @@ async function claim(request, env) {
       "INSERT INTO export_claims (claim_id, owner_kind, owner_id, utc_month, source, format, tier, created_at, response_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).bind(claimId, owner.kind, owner.id, month, source, format, tier, new Date().toISOString(), JSON.stringify(response)).run();
   }
+  if (!allowed && reason === "quota_exceeded") {
+    const hit = await recordQuotaHit(request, env, owner);
+    if (hit) response.hits = hit.hits;
+  }
   return json(response, 200, setCookie ? { "set-cookie": setCookie } : {});
+}
+
+async function recordQuotaHit(request, env, knownOwner) {
+  if (!env.DB) return null;
+  const owner = knownOwner || await account(request, env);
+  if (!owner?.id) return null;
+  const month = monthNow();
+  const row = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'limit_hit' AND path = ? AND props LIKE ?",
+  ).bind("/api/export/claim", `%"owner":"${owner.id}"%`).first();
+  const hits = Number(row?.n ?? 0) + 1;
+  await insertEvent(env, "limit_hit", "/api/export/claim", {
+    tool: "pitch-shift",
+    reason: "quota_exceeded",
+    count: hits,
+    month,
+    owner: owner.id,
+    moment: "limit",
+  }, owner.kind === "account" ? owner.id : null, "evh_");
+  return { hits, month };
 }
 
 async function payStatus(env) {
@@ -358,6 +382,8 @@ async function payReturn(request, env, url) {
     if (paid) await recordPurchase(env, session);
     const dest = new URL(safeReturnPath(session.metadata?.return_path), siteOrigin(env, url));
     dest.searchParams.set("checkout", paid ? "success" : "pending");
+    // session_id stays off the landing URL. checkout_completed is written in recordPurchase
+    // only after Stripe confirms paid/complete, once per order, never when checkout merely opens.
     const headers = payHeaders({ Location: dest.toString() });
     if (paid) {
       const email = session.customer_details?.email || session.customer_email || session.metadata?.email || "";
@@ -423,6 +449,11 @@ async function recordPurchase(env, obj, fallbackTier) {
   if (!already && orderId) {
     purchaseProps.order = orderId;
     await insertEvent(env, "purchase", "/pricing/", purchaseProps, obj.metadata?.shipsite_sid || null, "evs_");
+    // Confirmed payment only (caller already checked paid/complete). Once per session, never on checkout open.
+    const completed = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'checkout_completed' AND props LIKE ?").bind(`%"order":"${orderId}"%`).first();
+    if (!completed) {
+      await insertEvent(env, "checkout_completed", "/pricing/", { ...purchaseProps }, obj.metadata?.shipsite_sid || null, "evs_");
+    }
   }
   const accountId = String(obj.client_reference_id || obj.metadata?.account_id || "");
   if (!accountId) return;

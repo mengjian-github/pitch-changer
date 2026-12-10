@@ -90,6 +90,8 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [origUrl, setOrigUrl] = useState("");
   const [peaks, setPeaks] = useState<number[]>([]);
   const [limitHit, setLimitHit] = useState(false);
+  const [quotaGate, setQuotaGate] = useState<{ hits: number } | null>(null);
+  const claimIds = useRef<Record<string, string>>({});
   const [badAudio, setBadAudio] = useState(false);
   const [checkoutNote, setCheckoutNote] = useState("");
   const [decoding, setDecoding] = useState(false);
@@ -150,6 +152,8 @@ export function PitchTool({ ui }: PitchToolProps) {
     setKeyLabel("");
     setPeaks([]);
     setLimitHit(false);
+    setQuotaGate(null);
+    claimIds.current = {};
     setBadAudio(false);
     setDecoding(false);
     setPlaying(false);
@@ -162,6 +166,8 @@ export function PitchTool({ ui }: PitchToolProps) {
   async function takeFile(file: File) {
     setError("");
     setLimitHit(false);
+    setQuotaGate(null);
+    claimIds.current = {};
     if (file.size > MAX_BYTES) {
       setPhase("error");
       setError(formatMessage(ui.fileTooLarge, { limit: "40 MB" }));
@@ -246,6 +252,8 @@ export function PitchTool({ ui }: PitchToolProps) {
       setWavUrl(URL.createObjectURL(wav));
       setHear("shifted");
       setLimitHit(false);
+      setQuotaGate(null);
+      claimIds.current = {};
       setPhase("done");
       setProgress(100);
       recordEvent("task_complete", { tool: "pitch-shift", attempt_id: attempt });
@@ -255,6 +263,38 @@ export function PitchTool({ ui }: PitchToolProps) {
         setError(ui.shiftFailed);
         recordEvent("task_error", { tool: "pitch-shift", attempt_id: attempt, reason: "shift_failed" });
       }
+    }
+  }
+
+  async function claimExport(format: "mp3" | "wav") {
+    const existing = claimIds.current[format];
+    const claimId = existing || (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `claim-${Date.now()}`);
+    try {
+      const res = await fetch("/api/export/claim", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ claim_id: claimId, format }),
+      });
+      const body = (await res.json()) as { allowed?: boolean; reason?: string | null; hits?: number };
+      if (body.allowed) {
+        claimIds.current[format] = claimId;
+        return true;
+      }
+      if (body.reason === "format_not_allowed") {
+        setLimitHit(true);
+        return false;
+      }
+      if (body.reason === "quota_exceeded") {
+        const key = "pc_limit_hits";
+        const local = Number(window.localStorage.getItem(key) || "0") + 1;
+        window.localStorage.setItem(key, String(local));
+        const hits = typeof body.hits === "number" && body.hits > 0 ? body.hits : local;
+        setQuotaGate({ hits });
+      }
+      return false;
+    } catch {
+      return false;
     }
   }
 
@@ -274,6 +314,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   async function downloadMp3() {
     const s = shiftedRef.current;
     if (!s) return;
+    if (!(await claimExport("mp3"))) return;
     const blob = await encodeMp3(s.left, s.right, s.rate);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -285,8 +326,9 @@ export function PitchTool({ ui }: PitchToolProps) {
     jobNext("download");
   }
 
-  function downloadWav() {
+  async function downloadWav() {
     if (!wavUrl) return;
+    if (!(await claimExport("wav"))) return;
     const a = document.createElement("a");
     a.href = wavUrl;
     a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.wav`;
@@ -476,17 +518,27 @@ export function PitchTool({ ui }: PitchToolProps) {
               </div>
             </div>
             <div className="exports" data-shipsite-moment="export">
-              <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); downloadWav(); }}>{ui.downloadWav}</button>
+              <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadWav(); }}>{ui.downloadWav}</button>
               <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
               <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
             <p className="local-note">{ui.localNote}</p>
-            {limitHit ? (
-              <div className="limit-note" data-shipsite-moment="export">
-                <p>{ui.offerTitle}</p>
-                <p>{ui.offerFree}. {ui.offerPro}.</p>
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
+            {quotaGate ? (
+              <div className="limit-note" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro">
+                <p>Free stops at 3 exports this month</p>
+                <p>Free keeps 3 exports a month. Pro exports 30 a month, the whole song.</p>
+                <p className="tool-note">This limit has been hit {quotaGate.hits} {quotaGate.hits === 1 ? "time" : "times"} on this device.</p>
                 <p className="offer-terms">{ui.offerTerms}</p>
+                <a
+                  className="btn btn-primary"
+                  href="/api/pay/checkout?plan=pro"
+                  data-shipsite-checkout
+                  data-shipsite-cta
+                  data-product="pro"
+                  data-shipsite-moment="limit"
+                  data-shipsite-offer="pro"
+                  onClick={() => recordEvent("upgrade_clicked", { tool: "pitch-shift", moment: "limit", offer_id: "pro", count: quotaGate.hits })}
+                >{ui.offerButton}</a>
               </div>
             ) : null}
         </div>
