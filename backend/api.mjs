@@ -57,11 +57,13 @@ export async function handleApi(request, env) {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return storeEvent(request, env);
   }
+  if (path === "/api/_site/proof" && request.method === "GET") return proof(env);
   if (path === "/api/pay/plan" && request.method === "GET") {
 	  if (url.searchParams.get("session_id")) return planSession(request, env, url);
 	  return plan(request, env);
 	}
   if (path === "/api/export/claim" && request.method === "POST") return claim(request, env);
+  if (path === "/api/_site/first-paid-use" && request.method === "POST") return firstPaidUse(request, env);
   if (path === "/api/pay/checkout" && request.method === "GET") return checkout(request, env, url);
   if (path === "/api/pay/portal" && request.method === "GET") return portal(request, env, url);
   if (path === "/api/pay/return" && request.method === "GET") return payReturn(request, env, url);
@@ -140,6 +142,39 @@ async function storeEvent(request, env) {
     ids.push(await insertEvent(env, item.name, path, props, sidOf(item, props)));
   }
   return json({ ok: true, id: ids[0], stored: ids.length });
+}
+
+/** Real finished jobs in the last 7 days. Zero when none are stored — never invented. */
+async function proof(env) {
+  if (!env.DB) return json({ results_7d: 0, window_days: 7 });
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('task_complete', 'tool_result') AND occurred_at >= ?",
+    ).bind(since).first();
+    return json({ results_7d: Number(row?.n ?? 0), window_days: 7 });
+  } catch {
+    return json({ results_7d: 0, window_days: 7 });
+  }
+}
+
+/** Once per buyer, on the first paid shift or download — never at purchase. */
+async function firstPaidUse(request, env) {
+  if (!env.DB) return json({ ok: false, reason: "unavailable" }, 503);
+  const user = await currentUser(request, env);
+  if (!user) return json({ ok: false, reason: "signed_out" }, 401);
+  const owner = { kind: "account", id: user.id };
+  const tier = await tierFor(env, owner);
+  const packs = await packRemaining(env, owner);
+  if (tier === "free" && packs < 1) return json({ ok: false, reason: "free" }, 403);
+  const prior = await env.DB.prepare(
+    "SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND json_extract(props, '$.account_id') = ?",
+  ).bind(user.id).first();
+  if (prior) return json({ ok: true, already: true });
+  const planId = tier !== "free" ? tier : "pack";
+  const sid = cookie(request, "shipsite_sid");
+  await insertEvent(env, "first_paid_use", "/", { plan_id: planId, account_id: user.id }, /^[0-9a-f]{16}$/.test(sid) ? sid : null, "evs_");
+  return json({ ok: true, recorded: true, plan_id: planId });
 }
 
 async function storeContact(request, env) {
@@ -328,7 +363,17 @@ async function checkout(request, env, url) {
   }
   const sid = cookie(request, "shipsite_sid");
   if (env.DB) {
-    await insertEvent(env, "checkout_started", "/pricing/", { plan: planCode, plan_id: planCode }, /^[0-9a-f]{16}$/.test(sid) ? sid : null, "evs_").catch(() => undefined);
+    const visitor = /^[0-9a-f]{16}$/.test(sid) ? sid : null;
+    const checkoutProps = {
+      plan: planCode,
+      plan_id: planCode,
+      ...(url.searchParams.get("offer") ? { offer_id: url.searchParams.get("offer") } : {}),
+      ...(url.searchParams.get("variant") ? { variant: url.searchParams.get("variant") } : {}),
+      ...(url.searchParams.get("moment") ? { moment: url.searchParams.get("moment") } : {}),
+      ...(url.searchParams.get("sfr") ? { ref: url.searchParams.get("sfr") } : {}),
+    };
+    await insertEvent(env, "checkout_start", "/pricing/", checkoutProps, visitor, "evs_").catch(() => undefined);
+    await insertEvent(env, "checkout_started", "/pricing/", checkoutProps, visitor, "evs_").catch(() => undefined);
   }
   await ensureCustomerColumn(env);
   try {
@@ -413,7 +458,9 @@ async function recordPurchase(env, obj, fallbackTier) {
   const tierId = String(obj.metadata?.shipsite_tier_id || fallbackTier || "");
   if (!tierId || !planOf(tierId)) return;
   const amount = Number(obj.amount_total ?? obj.amount_paid ?? obj.amount ?? 0) / 100;
-  const purchaseProps = { plan: tierId, amount_usd: amount };
+  const customer = String(obj.customer || obj.customer_details?.email || obj.customer_email || "");
+  const purchaseProps = { plan: tierId, plan_id: tierId, amount_usd: amount };
+  if (customer) purchaseProps.customer = customer;
   if (obj.metadata?.offer) purchaseProps.offer = String(obj.metadata.offer);
   if (!isLiveKey(env) || obj.livemode === false) purchaseProps.test = true;
   const orderId = String(obj.id || "");
@@ -423,7 +470,11 @@ async function recordPurchase(env, obj, fallbackTier) {
   if (!already && orderId) {
     purchaseProps.order = orderId;
     await insertEvent(env, "purchase", "/pricing/", purchaseProps, obj.metadata?.shipsite_sid || null, "evs_");
-  }
+    const prior = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'purchase' AND json_extract(props, '$.customer') = ? AND json_extract(props, '$.order') != ?",
+    ).bind(customer || "", orderId).first();
+    }
+
   const accountId = String(obj.client_reference_id || obj.metadata?.account_id || "");
   if (!accountId) return;
   await ensureCustomerColumn(env);

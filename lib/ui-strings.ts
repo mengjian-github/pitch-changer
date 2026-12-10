@@ -49,6 +49,7 @@ const primary = {
   offerBatch: "Studio adds batch shifts",
   offerButton: "Get Pro — $1 first month, then $4.99/month",
   offerTerms: "Full refund within 7 days of purchase, requested through the contact form. Cancel the subscription any time. After cancel, no further charges.",
+  resultsWeek: "{n} finished pitch shifts in the last 7 days.",
   limitTitle: "Free stops at 30 seconds",
   limitFree: "30 seconds",
   limitPaid: "the whole song",

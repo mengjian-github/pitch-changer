@@ -7,6 +7,11 @@ import { encodeMp3, encodeWav } from "@/lib/pitch/encode";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { beginAttempt, currentAttempt, jobNext, recordEvent } from "@/lib/events";
 
+/** Once per buyer, on the first paid shift or download. Free use never counts. */
+function noteFirstPaidUse() {
+  void fetch("/api/_site/first-paid-use", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
+}
+
 
 const MAX_BYTES = 40 * 1024 * 1024;
 
@@ -90,6 +95,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [origUrl, setOrigUrl] = useState("");
   const [peaks, setPeaks] = useState<number[]>([]);
   const [limitHit, setLimitHit] = useState(false);
+  const [weekResults, setWeekResults] = useState<number | null>(null);
   const [badAudio, setBadAudio] = useState(false);
   const [checkoutNote, setCheckoutNote] = useState("");
   const [decoding, setDecoding] = useState(false);
@@ -119,6 +125,17 @@ export function PitchTool({ ui }: PitchToolProps) {
     params.delete("checkout");
     const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}`;
     window.history.replaceState(null, "", next);
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/_site/proof")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { results_7d?: number } | null) => {
+        if (live && body && Number.isFinite(body.results_7d)) setWeekResults(Number(body.results_7d));
+      })
+      .catch(() => undefined);
+    return () => { live = false; };
   }, []);
 
   useEffect(() => {
@@ -169,10 +186,10 @@ export function PitchTool({ ui }: PitchToolProps) {
       return;
     }
     setFileName(file.name);
+    recordEvent("tool_start", { tool: "pitch-shift", step: "used_the_tool" });
     setDecoding(true);
     setBadAudio(false);
     sourceRef.current = null;
-    recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool" });
     const pending = (async (): Promise<AudioBuffer | null> => {
       const bytes = await file.arrayBuffer();
       const ctx = new AudioContext();
@@ -249,6 +266,8 @@ export function PitchTool({ ui }: PitchToolProps) {
       setPhase("done");
       setProgress(100);
       recordEvent("task_complete", { tool: "pitch-shift", attempt_id: attempt });
+      noteFirstPaidUse();
+      recordEvent("tool_result", { tool: "pitch-shift", step: "got_a_result" });
     } catch {
       if (!cancelRef.current) {
         setPhase("error");
@@ -403,6 +422,7 @@ export function PitchTool({ ui }: PitchToolProps) {
               onClick={() => {
                 if (phase === "done") {
                   recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
+                  noteFirstPaidUse();
                   void downloadMp3();
                 } else {
                   void shift();
@@ -476,16 +496,23 @@ export function PitchTool({ ui }: PitchToolProps) {
               </div>
             </div>
             <div className="exports" data-shipsite-moment="export">
-              <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); downloadWav(); }}>{ui.downloadWav}</button>
-              <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
+              <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); noteFirstPaidUse(); downloadWav(); }}>{ui.downloadWav}</button>
+              <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); noteFirstPaidUse(); void downloadMp3(); }}>{ui.downloadMp3}</button>
               <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
             <p className="local-note">{ui.localNote}</p>
+            {weekResults !== null ? <p className="week-results" data-results-7d={weekResults}>{formatMessage(ui.resultsWeek, { n: weekResults })}</p> : null}
+            <div className="limit-note" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro">
+              <p>{ui.offerTitle}</p>
+              <p>{ui.offerFree}. {ui.offerPro}.</p>
+              <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro" data-product="pro">{ui.offerButton}</a>
+              <p className="offer-terms">{ui.offerTerms}</p>
+            </div>
             {limitHit ? (
-              <div className="limit-note" data-shipsite-moment="export">
-                <p>{ui.offerTitle}</p>
+              <div className="limit-note" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro">
+                <p>{ui.limitTitle}</p>
                 <p>{ui.offerFree}. {ui.offerPro}.</p>
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
+                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro" data-product="pro">{ui.offerButton}</a>
                 <p className="offer-terms">{ui.offerTerms}</p>
               </div>
             ) : null}

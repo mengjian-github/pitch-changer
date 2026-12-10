@@ -38,6 +38,8 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, Ref
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
+export const PAYWALL_MOMENTS: readonly PaywallMoment[] = ["wait", "limit", "result", "export", "return"];
+
 /** The entry offer, every field from the pricing contract. */
 export type PaywallOffer = {
   /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "studio-intro". */
