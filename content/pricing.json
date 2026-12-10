@@ -1,6 +1,6 @@
 {
   "title": "Pricing: Free Exports, Pro & Studio Plans — Pitch Changer",
-  "description": "Try Pitch Changer free in your browser. Paid plans for more exports, with a $1 first month for new customers.",
+  "description": "Try Pitch Changer free in your browser. Pro and Studio plans add more exports when you need them.",
   "h1": "Pitch Changer pricing",
   "heroText": "Pitch Changer is for singers who need a song in their key, karaoke hosts building a backing track for a night, and DJs who shift pitch without touching the tempo. Every plan runs the same tool in your browser: change a song's key by semitone shift, keep the speed exactly as it was, and export the result. The plans below differ only in how many files you can export each month.",
   "ctas": [
@@ -10,7 +10,7 @@
       "primary": false
     },
     {
-      "label": "Start Pro — $1 first month",
+      "label": "Start Pro",
       "href": "/",
       "primary": true
     },
@@ -48,31 +48,31 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Change a song's key in your browser and export the result. No account needed — upload nothing, because the audio never leaves your device."
+          "body": "$0. No account needed — upload nothing, because the audio never leaves your device."
         },
         {
           "title": "Pro",
-          "body": "Recommended for singers and karaoke hosts. Intro price $1 for your first month (new customers, once). After that, the monthly rate on the card renews until you cancel."
+          "body": "Recommended for singers and karaoke hosts. New customers get the intro rate on the Pro card, once. After that, the monthly rate on the card renews until you cancel."
         },
         {
           "title": "Pro yearly",
-          "body": "Billed $49 yearly. That works out to $4.08 a month — save 18% against paying monthly. The monthly allowance, file length, size and formats are the ones on the Pro card."
+          "body": "Billed yearly at the rate on the card. That works out cheaper per month than paying monthly. The monthly allowance, file length, size and formats are the ones on the Pro card."
         },
         {
           "title": "Studio",
-          "body": "For DJs and producers who work through a whole setlist. Studio is $12 a month. It includes 120 exports each month, and a batch of 20 files in one pass, against 5 on Pro."
+          "body": "For DJs and producers who work through a whole setlist. The monthly rate, export allowance and batch size are the ones on the Studio card."
         },
         {
           "title": "Studio yearly",
-          "body": "The same 120 exports a month and limits as Studio, billed $119 yearly — $9.92 a month, save 17% against paying monthly."
+          "body": "The same allowance and limits as Studio, billed yearly at the rate on the card, which saves against paying monthly."
         },
         {
           "title": "3-Export Pack",
-          "body": "$3.99 once. Three exports. Pack exports never expire, so they wait until you need them."
+          "body": "Three exports, paid once. Pack exports never expire, so they wait until you need them."
         },
         {
           "title": "10-Export Pack",
-          "body": "$9.99 once. Ten exports — about $1.00 per export, and the exports never expire."
+          "body": "Ten exports, paid once. They never expire."
         }
       ]
     },
@@ -129,7 +129,7 @@
           {
             "cells": [
               "Studio",
-              "120 a month",
+              "See the Studio card",
               "See the Pro card",
               "MP3 320kbps + lossless WAV",
               "$12/mo"
@@ -141,7 +141,7 @@
           {
             "cells": [
               "Studio yearly",
-              "120 a month",
+              "See the Studio card",
               "See the Pro card",
               "MP3 320kbps + lossless WAV",
               "$119/yr"

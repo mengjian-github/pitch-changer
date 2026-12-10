@@ -38,7 +38,7 @@ export function PricingPage({ config }: NativeRouteProps) {
       </section>
       <section className="packs">
         <h2>Export packs</h2>
-        <p>3-Export Pack, $3. 10-Export Pack, $8. Paid packs are coming soon. The free tool on this page works today.</p>
+        <p>One-time export packs are listed with the plans. Paid packs are coming soon. The free tool on this page works today.</p>
       </section>
       {(page.sections ?? []).map((section) => (
         <section key={section.id} id={section.id} className="prose-block">
