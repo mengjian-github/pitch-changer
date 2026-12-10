@@ -52,7 +52,7 @@
       "items": [
         {
           "title": "Singers",
-          "body": "Move a backing track into the key that fits your voice. Vocal range practice starts with a song you can actually sing, not one you strain through."
+          "body": "Move a backing track into the key that fits your voice. Vocal range practice starts with a song you can actually sing, not one you strain through. Pitch Changer makes that rehearsal copy in the browser, so the take you practise with is the file you already have."
         },
         {
           "title": "Karaoke nights",
@@ -74,7 +74,7 @@
       "items": [
         {
           "title": "Big shifts get rough",
-          "body": "Shifts of a few semitones sound clean on most recordings. Push a full mix 8 or more semitones and the processing starts to leave artifacts; smaller moves keep the sound natural."
+          "body": "Shifts of a few semitones sound clean on most recordings. Push a full mix 8 or more semitones and the processing starts to leave artifacts; smaller moves keep the sound natural. Pitch Changer is built around that limit: preview the result before you export, and keep the big moves for songs that survive them."
         },
         {
           "title": "It runs on your device",
