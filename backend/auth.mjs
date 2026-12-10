@@ -23,6 +23,7 @@ const GOOGLE_TIMEOUT_MS = 10000;
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
 const STATE_TTL_SECONDS = 60 * 10;
 const SESSION_COOKIE = "shipsite_session";
+const HINT_COOKIE = "shipsite_session_hint";
 const OAUTH_COOKIE = "shipsite_oauth";
 
 const AUTH_SCHEMA = `
@@ -153,9 +154,27 @@ async function handleConfig(env) {
 }
 
 async function handleMe(request, env) {
-  if (!env.DB) return json({ user: null });
-  const user = await currentUser(request, env);
-  return json({ user });
+  const user = env.DB ? await currentUser(request, env) : null;
+  if (!user) return json({ signedIn: false, user: null }, 401);
+  let plan = "free";
+  let subscription = false;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT tier, status FROM export_subscriptions WHERE account_id = ?",
+    ).bind(user.id).first();
+    if (row && row.status === "active" && row.tier && row.tier !== "free") {
+      plan = String(row.tier);
+      subscription = true;
+    }
+  } catch { /* no subscription table yet: free */ }
+  const email = user.email || "";
+  const name = email.includes("@") ? email.slice(0, email.indexOf("@")) : null;
+  return json({
+    signedIn: true,
+    user: { email, name, picture: null },
+    plan,
+    subscription,
+  });
 }
 
 async function handleLogout(request, env) {
@@ -166,7 +185,18 @@ async function handleLogout(request, env) {
       await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
     }
   }
-  return json({ ok: true }, 200, { "set-cookie": cookie(SESSION_COOKIE, "", 0) });
+  const cleared = [
+    cookie(SESSION_COOKIE, "", 0),
+    cookie(HINT_COOKIE, "", 0),
+  ];
+  const wantsHtml = (request.headers.get("accept") || "").includes("text/html")
+    && request.headers.get("x-requested-with") !== "fetch";
+  if (wantsHtml) {
+    return redirectTo("/", cleared);
+  }
+  const response = json({ ok: true });
+  for (const value of cleared) response.headers.append("set-cookie", value);
+  return response;
 }
 
 async function handleStart(request, env, url) {
@@ -179,7 +209,7 @@ async function handleStart(request, env, url) {
     return json({
       error: "google_auth_not_configured",
       detail: "The site owner has not added this site's Google OAuth client (GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET) yet.",
-    }, 503);
+    }, 409);
   }
   const state = randomHex(16);
   const nonce = randomHex(16);
@@ -268,6 +298,25 @@ async function verifyIdToken(idToken, clientId, nonce) {
   return claims;
 }
 
+export async function grantBuyerSession(env, email) {
+  if (!env.DB || !email) return null;
+  await ensureSchema(env);
+  const sub = `buyer:${String(email).toLowerCase()}`;
+  const token = randomHex(32);
+  const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString();
+  await env.DB.prepare(
+    "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+  ).bind(
+    `sess_${randomHex(8)}`,
+    await sha256Hex(token),
+    sub.slice(0, 200),
+    String(email).slice(0, 320),
+    expiresAt,
+    new Date().toISOString(),
+  ).run();
+  return cookie(SESSION_COOKIE, token, SESSION_TTL_SECONDS);
+}
+
 async function startSession(env, returnTo, clearOauth, sub, email) {
   const token = randomHex(32);
   const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString();
@@ -281,7 +330,11 @@ async function startSession(env, returnTo, clearOauth, sub, email) {
     expiresAt,
     new Date().toISOString(),
   ).run();
-  return redirectTo(withQuery(returnTo, "signed_in", "1"), [clearOauth, cookie(SESSION_COOKIE, token, SESSION_TTL_SECONDS)]);
+  return redirectTo(withQuery(returnTo, "signed_in", "1"), [
+    clearOauth,
+    cookie(SESSION_COOKIE, token, SESSION_TTL_SECONDS),
+    `${HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`,
+  ]);
 }
 
 async function handleCallback(request, env, url) {

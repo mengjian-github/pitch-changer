@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { recordPageView } from "@/lib/events";
+import { AccountArea } from "@/components/AccountArea";
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
@@ -30,6 +31,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <Link key={l.href} href={l.href} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
           ))}
         </nav>
+        <AccountArea />
         <button type="button" className="menu-btn" aria-expanded={open} aria-label={open ? t.menuClose : t.menuOpen} onClick={() => setOpen((v) => !v)}>
           {open ? "✕" : "☰"}
         </button>
@@ -39,6 +41,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
           ))}
+          <AccountArea layout="list" />
         </div>
       ) : null}
     </header>

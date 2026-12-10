@@ -901,9 +901,9 @@
       "Change the pitch of an uploaded song by -12 to +12 semitones plus cents, or to a chosen target key, while keeping tempo and length unchanged: decode and detect the key in the browser, A/B preview, export MP3 or WAV, with no upload."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1216,13 +1216,6 @@
   ],
   "footerNote": "Pitch Changer is an independent site, not affiliated with Lacuna, CyberLink or PitchSwitch. Audio is processed in your browser and is not uploaded. Large shifts can add artifacts.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-GHJ6SJYDFB",
     "gtm": "GTM-P3V2M5V7",

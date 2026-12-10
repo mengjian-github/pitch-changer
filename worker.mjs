@@ -118,7 +118,16 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       const { handleApi } = await import("./backend/api.mjs");
       const api = await handleApi(request, env);
-      if (api) return api;
+      if (api) {
+        const headers = new Headers(api.headers);
+        if (!headers.has("Content-Security-Policy")) {
+          headers.set("Content-Security-Policy", "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com");
+        }
+        headers.set("X-Content-Type-Options", "nosniff");
+        headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        if (env.SHIPSITE_ENVIRONMENT !== "preview") headers.set("X-Frame-Options", "DENY");
+        return new Response(api.body, { status: api.status, statusText: api.statusText, headers });
+      }
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -133,7 +142,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com`);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");

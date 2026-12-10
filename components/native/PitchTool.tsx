@@ -58,6 +58,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [peaks, setPeaks] = useState<number[]>([]);
   const [limitHit, setLimitHit] = useState(false);
   const [badAudio, setBadAudio] = useState(false);
+  const [checkoutNote, setCheckoutNote] = useState("");
   const sourceRef = useRef<AudioBuffer | null>(null);
   const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
   const cancelRef = useRef(false);
@@ -72,6 +73,17 @@ export function PitchTool({ ui }: PitchToolProps) {
     const onHide = () => jobNext("leave");
     window.addEventListener("pagehide", onHide);
     return () => window.removeEventListener("pagehide", onHide);
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const checkout = params.get("checkout");
+    if (checkout === "success") setCheckoutNote("Payment received. Your plan is active on this account.");
+    else if (checkout === "canceled") setCheckoutNote("Checkout canceled. Your song stays on this device.");
+    if (!checkout) return;
+    params.delete("checkout");
+    const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}`;
+    window.history.replaceState(null, "", next);
   }, []);
 
   useEffect(() => {
@@ -355,6 +367,7 @@ export function PitchTool({ ui }: PitchToolProps) {
         ) : null}
 
         {error ? <p className="tool-error" role="alert">{error}</p> : null}
+        {checkoutNote ? <p className="limit-note" role="status">{checkoutNote}</p> : null}
         {limitHit && phase !== "done" ? (
           <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
         ) : null}
