@@ -31,6 +31,10 @@ function tierOf(planCode) {
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
+  if (path.startsWith("/api/auth/")) {
+    const { handleAuth } = await import("./auth.mjs");
+    return handleAuth(request, env, url);
+  }
   if (path === "/api/contact" || path === "/api/_site/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return storeContact(request, env);
