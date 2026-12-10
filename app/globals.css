@@ -131,7 +131,9 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .is-playing .when-paused { display: none; }
 .is-playing .when-playing { display: inline; }
 .btn.on { background: #5C1830; color: var(--text); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.quiet { cursor: pointer; background: none; border: 0; color: var(--secondary); text-decoration: underline; min-height: 44px; padding: 8px 12px; font: 600 16px/1 var(--font); }
+button, button.quiet, [role="button"], summary, a.btn { cursor: pointer; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+.quiet, .exports .quiet, button.quiet { cursor: pointer; background: none; border: 2px solid var(--secondary); border-radius: 8px; color: var(--secondary); text-decoration: none; min-height: 44px; padding: 0 16px; font: 600 16px/1 var(--font); display: inline-flex; align-items: center; }
 .band-inner.faq { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
 .band .faq details { padding-left: 0; padding-right: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-top: 16px; }
