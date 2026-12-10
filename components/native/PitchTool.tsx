@@ -299,7 +299,7 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
   const hasFile = phase === "ready" || phase === "working" || phase === "done" || badAudio || Boolean(fileName) || decoding;
-  const primaryLabel = phase === "working" ? ui.shifting : phase === "done" ? ui.downloadMp3 : ui.changeKey;
+  const primaryLabel = phase === "working" ? ui.shifting : ui.changeKey;
   const ready = phase === "ready" || phase === "done" || badAudio;
   const playUrl = hear === "original" ? origUrl : wavUrl;
 
@@ -400,14 +400,7 @@ export function PitchTool({ ui }: PitchToolProps) {
               className="btn btn-primary go primary"
               data-jtbd-action="start"
               data-tool-action="start"
-              onClick={() => {
-                if (phase === "done") {
-                  recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
-                  void downloadMp3();
-                } else {
-                  void shift();
-                }
-              }}
+              onClick={() => { void shift(); }}
             >
               {primaryLabel}
             </button>
@@ -477,16 +470,14 @@ export function PitchTool({ ui }: PitchToolProps) {
             </div>
             <div className="exports" data-shipsite-moment="export">
               <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); downloadWav(); }}>{ui.downloadWav}</button>
-              <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
+              <button type="button" className="btn btn-primary" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
               <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
-            <p className="local-note">{ui.localNote}</p>
             {limitHit ? (
               <div className="limit-note" data-shipsite-moment="export">
                 <p>{ui.offerTitle}</p>
                 <p>{ui.offerFree}. {ui.offerPro}.</p>
                 <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
-                <p className="offer-terms">{ui.offerTerms}</p>
               </div>
             ) : null}
         </div>

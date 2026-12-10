@@ -70,7 +70,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                   </div>
                   <div>
                     <h3>After</h3>
-                    <p>New key from the slider. Same speed. Same length. The file stays on this device.</p>
+                    <p>New key from the slider. Same speed. Same length.</p>
                   </div>
                 </div>
               ) : null}

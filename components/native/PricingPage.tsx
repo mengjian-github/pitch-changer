@@ -35,10 +35,9 @@ export function PricingPage({ config }: NativeRouteProps) {
       <section className="page-head">
         <h1>{page.h1}</h1>
         <p className="lede">{renderCopy(page.heroText)}</p>
-        <p className="offer-terms">{ui.offerTerms}</p>
       </section>
       <PriceView where="pricing_page" />
-      <section className="plans band-edge" aria-label={page.sections?.[0]?.title ?? "Plans"} style={{ paddingLeft: 0, marginLeft: 0 }}>
+      <section className="plans band-edge" aria-label={page.sections?.[0]?.title ?? "Plans"}>
         {TIERS.map((tier) => (
           <article key={tier.id} className={tier.recommended ? "tier recommended" : "tier"} data-shipsite-plan={tier.id}>
             {tier.recommended ? <span className="badge">{ui.recommended}</span> : null}
@@ -49,10 +48,16 @@ export function PricingPage({ config }: NativeRouteProps) {
             </ul>
             {tier.monthly ? (
               <div className="plan-buy">
-                <CheckoutLink plan="pro" label={ENTRY} />
-                <p className="offer-terms">{ui.offerTerms}</p>
-                {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly`} /> : null}
-                {tier.id !== "pro" ? <CheckoutLink plan={tier.monthly} label={tier.cta} /> : null}
+                {tier.id === "pro" ? <CheckoutLink plan="pro" label={ENTRY} /> : <CheckoutLink plan={tier.monthly} label={tier.cta} />}
+                {tier.id === "pro" ? <p className="offer-terms">{ui.offerTerms}</p> : null}
+                {tier.annual === "pro-annual" ? (
+                  <>
+                    <CheckoutLink plan="pro-annual" label="Pro yearly — $4.08/mo" />
+                    <p className="save-note">save 18% · billed $49 yearly</p>
+                  </>
+                ) : tier.annual ? (
+                  <CheckoutLink plan={tier.annual} label={`${tier.name} yearly`} />
+                ) : null}
               </div>
             ) : (
               <a className="btn btn-primary" href={tier.href}>{tier.cta}</a>
@@ -69,8 +74,6 @@ export function PricingPage({ config }: NativeRouteProps) {
               <h3>{pack.name}</h3>
               <p className="price"><strong>{pack.price}</strong></p>
               <p>{pack.note}</p>
-              <CheckoutLink plan="pro" label={ENTRY} />
-              <p className="offer-terms">{ui.offerTerms}</p>
               <CheckoutLink plan={pack.id} label={pack.cta} />
             </article>
           ))}
