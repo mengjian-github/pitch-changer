@@ -25,6 +25,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             <h1 id="page-title">{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
             <PitchTool ui={t} />
+            {content.limitsNote ? <p className="below-tool">{renderCopy(content.limitsNote)}</p> : null}
           </div>
         </section>
         {sections.map((section) => (

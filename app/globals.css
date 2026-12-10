@@ -72,6 +72,7 @@ main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .stage, .band { padding-top: 16px; padding-bottom: 32px; }
 .band + .band { padding-top: 0; }
 .lede { max-width: 68ch; margin: 0 0 16px; }
+.below-tool { max-width: 68ch; margin: 16px 0 0; font-size: 16px; }
 .tool { background: var(--surface); border-radius: 12px; padding: 20px; }
 .page { box-sizing: border-box; }
 	.page > section, .page > form { margin-bottom: 24px; }
@@ -87,7 +88,8 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .steps li, .who { background: var(--surface); border-radius: 12px; padding: 16px 18px; }
 .who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .item p, .steps p { margin: 0; }
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; margin-left: 0; margin-right: 0; }
+.plans.band-edge { width: min(var(--content), 100%); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
 .faq details { background: var(--surface); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; }
 .faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .back { margin-top: var(--gap); }
@@ -123,12 +125,15 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .shift-row input[type="range"] { flex: 1 1 0; min-width: 0; width: 100%; accent-color: var(--accent); min-height: 44px; }
 .shift-row output { min-width: 72px; font-variant-numeric: tabular-nums; }
 .capability-actions { margin-top: 16px; }
-.capability-actions .btn-primary { width: 100%; }
+.capability-actions .btn-primary { width: auto; align-self: flex-start; }
 .progress-track span { display: block; height: 100%; background: var(--accent); }
 .when-playing { display: none; }
 .is-playing .when-paused { display: none; }
 .is-playing .when-playing { display: inline; }
-.btn.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.btn.on { background: #5C1830; color: var(--text); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.quiet { cursor: pointer; background: none; border: 0; color: var(--secondary); text-decoration: underline; min-height: 44px; padding: 8px 12px; font: 600 16px/1 var(--font); }
+.band-inner.faq { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
+.band .faq details { padding-left: 0; padding-right: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-top: 16px; }
 .controls label { display: grid; gap: 4px; font-size: 14px; }
 .result { margin-top: 16px; }

@@ -1,8 +1,9 @@
 {
   "title": "Pitch Changer: Change Song Key Online Free (No Upload)",
-  "description": "Change a song's key in your browser, up to 12 semitones up or down, with tempo and length unchanged. Free, no sign-up, MP3 or WAV export, and your file never leaves your device.",
+  "description": "Change a song's key in your browser, up to 12 semitones, tempo unchanged. Free, no sign-up, MP3 or WAV, and the file never leaves your device.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
-  "heroText": "Upload a song, pick the new key, and download it with the tempo and length exactly as they were. Pitch Changer runs entirely in your browser, so your audio never leaves your device, there is no sign-up, and free exports come as MP3 or WAV. It is built for singers moving a backing track into their range and guitarists matching a song to their tuning.",
+  "heroText": "Upload a song, pick the new key, and download it. The pitch moves and the tempo stays.",
+  "limitsNote": "The file never leaves your device, there is no sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
       "label": "Change a key now",
