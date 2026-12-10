@@ -359,12 +359,12 @@ export function PitchTool({ ui }: PitchToolProps) {
           <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
         ) : null}
 
-        <div className={"result" + (phase === "done" ? "" : " result-pending")} data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"}>
-            <div className="slip" role="group" aria-label={`${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}`}>
+        <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"} hidden={phase !== "done"}>
+            <div className="slip" role="group" aria-label={newKey !== "—" ? `${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}` : ui.originalKey}>
               <div className="tape" />
               <div><span className="k">{ui.originalKey}</span><strong>{keyLabel}</strong></div>
               <div><span className="k">{ui.shift}</span><strong>{semitones > 0 ? `+${semitones}` : semitones}</strong></div>
-              <div className="new"><span className="k">{ui.newKey}</span><strong>{newKey}</strong></div>
+              {newKey !== "—" ? <div className="new"><span className="k">{ui.newKey}</span><strong>{newKey}</strong></div> : null}
             </div>
             <p className="format-read">{format === "wav" ? "WAV" : "MP3"}</p>
             <svg className="wave" viewBox="0 0 640 64" role="img" aria-label={ui.newKey} style={{ display: phase === "done" ? "block" : "none" }}>
