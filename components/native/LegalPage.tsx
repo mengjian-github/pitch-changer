@@ -9,6 +9,11 @@ export function LegalPage({ config, page, path }: { config: SiteConfig; page: Pa
       <section className="page-head">
         <h1>{page.h1}</h1>
         {page.heroText ? <p className="lede">{page.heroText}</p> : null}
+        {path === "/privacy/" ? (
+          <figure className="media">
+            <img src="/images/piano-bench-note.png" alt="Piano bench with a handwritten note" width={880} height={586} />
+          </figure>
+        ) : null}
       </section>
       {(page.sections ?? []).map((section) => (
         <section key={section.id} id={section.id} className="prose-block">

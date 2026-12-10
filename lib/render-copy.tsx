@@ -9,7 +9,7 @@ export function renderCopy(text: string | null | undefined): ReactNode {
     if (link) {
       const href = link[2];
       const safe = href.startsWith("/") || href.startsWith("https://") || href.startsWith("mailto:");
-      return safe ? <a key={i} href={href}>{link[1]}</a> : <span key={i}>{link[1]}</span>;
+      return safe ? <a key={i} href={href} {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{link[1]}</a> : <span key={i}>{link[1]}</span>;
     }
     const bold = chunk.match(/^\*\*([^*]+)\*\*$/);
     if (bold) return <strong key={i}>{bold[1]}</strong>;

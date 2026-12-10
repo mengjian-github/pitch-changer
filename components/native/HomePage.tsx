@@ -6,6 +6,13 @@ import { PitchTool } from "./PitchTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-copy";
 
+const PAGE_MEDIA: Record<string, { src: string; alt: string }> = {
+  "how-it-works": { src: "/images/laptop-headphones.png", alt: "Laptop and headphones used to change a song's key" },
+  "why-this-one": { src: "/images/rehearsal-mic.png", alt: "Rehearsal microphone on a stand" },
+  "who-uses": { src: "/images/karaoke-room.png", alt: "Karaoke room with a microphone and screen" },
+  limits: { src: "/images/guitar-headstock.png", alt: "Guitar headstock with tuning pegs" },
+};
+
 export function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Array<{
@@ -32,6 +39,11 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <section key={section.id} id={section.id} className="band" aria-labelledby={`${section.id}-title`}>
             <div className="band-inner">
               <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {PAGE_MEDIA[section.id] ? (
+                <figure className="section-media">
+                  <img src={PAGE_MEDIA[section.id].src} alt={PAGE_MEDIA[section.id].alt} width={880} height={586} />
+                </figure>
+              ) : null}
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
               {section.steps ? (
                 <ol className="steps">
@@ -69,9 +81,15 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+        <p className="updated">
+          Last updated <time dateTime="2026-12-09">9 December 2026</time>
+        </p>
         <div className="back-to-tool">
-          {(content.ctas ?? []).map((cta) => (
-            <a key={cta.href + cta.label} href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
+          {(content.ctas ?? []).map((cta, index) => (
+            <span key={cta.href + cta.label}>
+              {index > 0 ? " · " : null}
+              <a href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
+            </span>
           ))}
         </div>
       </main>
