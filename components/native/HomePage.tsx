@@ -31,6 +31,9 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
+            <figure className="media hero-media">
+              <img src="/images/empty-music-stand.png" alt="Empty music stand ready for a key change" width={1200} height={800} />
+            </figure>
             <PitchTool ui={t} />
             {content.limitsNote ? <p className="below-tool">{renderCopy(content.limitsNote)}</p> : null}
           </div>
@@ -40,7 +43,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             <div className="band-inner">
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {PAGE_MEDIA[section.id] ? (
-                <figure className="section-media">
+                <figure className="media section-media">
                   <img src={PAGE_MEDIA[section.id].src} alt={PAGE_MEDIA[section.id].alt} width={880} height={586} />
                 </figure>
               ) : null}
@@ -81,15 +84,18 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+        <figure className="media band-media">
+          <img src="/images/piano-bench-note.png" alt="Piano bench with a note about the new key" width={1600} height={640} />
+        </figure>
         <p className="updated">
           Last updated <time dateTime="2026-12-09">9 December 2026</time>
         </p>
         <div className="back-to-tool">
           {(content.ctas ?? []).map((cta, index) => (
-            <span key={cta.href + cta.label}>
+            <p key={cta.href + cta.label}>
               {index > 0 ? " · " : null}
               <a href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
-            </span>
+            </p>
           ))}
         </div>
       </main>

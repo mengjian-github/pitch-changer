@@ -43,6 +43,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact Pitch Changer"
+    "headline": "Contact Pitch Changer",
+    "dateModified": "2026-12-09"
   }
 }

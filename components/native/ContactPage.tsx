@@ -16,7 +16,11 @@ export function ContactPage({ config }: NativeRouteProps) {
     <PageShell config={config} path="/contact/">
       <section className="page-head">
         <h1>{page.h1}</h1>
+        <p className="updated">Last updated <time dateTime="2026-12-09">9 December 2026</time></p>
         <p className="lede">{page.heroText}</p>
+        <figure className="media">
+          <img src="/images/rehearsal-mic.png" alt="Rehearsal microphone ready for a question" width={880} height={586} />
+        </figure>
       </section>
       <ContactForm ui={ui} />
       {(page.sections ?? []).map((section) => (
