@@ -1216,6 +1216,7 @@
   ],
   "footerNote": "Pitch Changer is an independent site, not affiliated with Lacuna, CyberLink or PitchSwitch. Audio is processed in your browser and is not uploaded. Large shifts can add artifacts.",
   "attribution": false,
+  "contactEmail": "hello@pitch-changer.app",
   "analyticsTags": {
     "ga4": "G-GHJ6SJYDFB",
     "gtm": "GTM-P3V2M5V7",
