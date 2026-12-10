@@ -19,7 +19,64 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import siteConfig from "./lib/site-config.json" with { type: "json" };
+
 const cspManifestCache = new WeakMap();
+
+// Measurement hosts the owner's tags call (GA4 collect, GTM, Clarity, Cloudflare
+// Web Analytics, and the self-hosted Plausible the site config names). Kept in
+// one place so a later feature adds its hosts beside these instead of replacing
+// the header. connect-src and script-src both take this list.
+const MEASUREMENT_HOSTS = [
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
+  "https://www.google.com",
+  "https://*.clarity.ms",
+  "https://cloudflareinsights.com",
+  "https://static.cloudflareinsights.com",
+];
+
+function plausibleScriptOrigin() {
+  try {
+    const src = siteConfig?.analyticsTags?.plausible?.src;
+    const origin = new URL(src).origin;
+    return origin.startsWith("https://") ? origin : "";
+  } catch {
+    return "";
+  }
+}
+
+function measurementHosts(extraOrigins = []) {
+  const hosts = new Set(MEASUREMENT_HOSTS);
+  const plausible = plausibleScriptOrigin();
+  if (plausible) hosts.add(plausible);
+  for (const origin of extraOrigins) {
+    if (typeof origin === "string" && origin.startsWith("https://")) hosts.add(origin);
+  }
+  return [...hosts].sort((left, right) => left.localeCompare(right, "en"));
+}
+
+// Append measurement hosts to the named CSP directives. Hosts already named
+// stay; missing ones are added beside them. A directive the header does not
+// have is left out (script-src is added only when the header already has one).
+export function withMeasurementHosts(csp, extraOrigins = []) {
+  const extras = measurementHosts(extraOrigins);
+  return String(csp)
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((directive) => {
+      const name = directive.split(/\s+/)[0];
+      if (name !== "connect-src" && name !== "script-src") return directive;
+      const present = new Set(directive.split(/\s+/).slice(1));
+      const missing = extras.filter((host) => !present.has(host));
+      return missing.length ? `${directive} ${missing.join(" ")}` : directive;
+    })
+    .join("; ");
+}
+
+
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
@@ -142,7 +199,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com`);
+    headers.set("Content-Security-Policy", withMeasurementHosts(`base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com`));
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
@@ -160,7 +217,7 @@ export default {
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
         const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
-        headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
+        headers.set("Content-Security-Policy", withMeasurementHosts(`${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`));
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
