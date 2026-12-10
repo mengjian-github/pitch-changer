@@ -44,7 +44,7 @@
     {
       "id": "why-this-one",
       "title": "Why this one",
-      "body": "Most free tools treat pitch and speed as one pair of sliders, so slowing a track for practice also changes its key. [vocalremover.org](https://vocalremover.org/pitch) changes pitch and or playback speed from one screen, as of 9 Dec 2026. [Soundly](https://www.getsoundly.com/blog/pitch-shift) says a pitch shift moves a recording up or down in semitones, and that a shift of more than a few semitones starts to sound unnatural, as of 9 Dec 2026. This site does one job: it is a pitch changer that keeps tempo unchanged and the length identical, every time."
+      "body": "Pitch changes without changing speed. Move a song up or down in semitones and the tempo and length stay the same. The file is not uploaded: it stays in your browser, and nothing is sent to a server."
     },
     {
       "id": "who-uses",

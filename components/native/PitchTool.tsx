@@ -132,6 +132,7 @@ export function PitchTool({ ui }: PitchToolProps) {
       return;
     }
     setFileName(file.name);
+    recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool" });
     try {
       const bytes = await file.arrayBuffer();
       const ctx = new AudioContext();
@@ -246,7 +247,8 @@ export function PitchTool({ ui }: PitchToolProps) {
   }
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
-  const primaryLabel = phase === "empty" ? ui.addSong : phase === "working" ? ui.shifting : ui.changeKey;
+  const hasFile = phase === "ready" || phase === "working" || phase === "done" || badAudio || Boolean(fileName);
+  const primaryLabel = phase === "working" ? ui.shifting : phase === "done" ? ui.downloadMp3 : ui.changeKey;
   const ready = phase === "ready" || phase === "done" || badAudio;
   const playUrl = hear === "original" ? origUrl : wavUrl;
 
@@ -282,8 +284,9 @@ export function PitchTool({ ui }: PitchToolProps) {
           />
         </div>
 
-        <div className="shift-row">
+        <div className="shift-row pitch">
           <label className="semitone-label" htmlFor="semitones">{ui.semitones}</label>
+          <output htmlFor="semitones">{formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}</output>
           <input
             id="semitones"
             data-tool-input="semitones"
@@ -295,10 +298,10 @@ export function PitchTool({ ui }: PitchToolProps) {
             aria-valuetext={formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}
             onChange={(e) => { setSemitones(Number(e.target.value)); jobNext("adjust"); }}
           />
-          <output htmlFor="semitones">{formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}</output>
         </div>
-        <div className="shift-row">
+        <div className="shift-row pitch">
           <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
+          <output htmlFor="cents">{cents}</output>
           <input
             id="cents"
             data-tool-input="cents"
@@ -310,7 +313,6 @@ export function PitchTool({ ui }: PitchToolProps) {
             aria-valuetext={`${cents} cents`}
             onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
           />
-          <output htmlFor="cents">{cents}</output>
         </div>
         <div className="shift-row">
           <span className="semitone-label" id="format-label">{ui.format}</span>
@@ -340,21 +342,26 @@ export function PitchTool({ ui }: PitchToolProps) {
           </select>
         </div>
 
-        <div className="capability-actions">
-          <button
-            type="button"
-            className="btn btn-primary go primary"
-            data-jtbd-action="start"
-            data-tool-action="start"
-            aria-disabled={ready ? undefined : "true"}
-            onClick={() => {
-              if (!ready) inputRef.current?.focus();
-              else void shift();
-            }}
-          >
-            {primaryLabel}
-          </button>
-        </div>
+        {hasFile ? (
+          <div className="capability-actions">
+            <button
+              type="button"
+              className="btn btn-primary go primary"
+              data-jtbd-action="start"
+              data-tool-action="start"
+              onClick={() => {
+                if (phase === "done") {
+                  recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
+                  void downloadMp3();
+                } else {
+                  void shift();
+                }
+              }}
+            >
+              {primaryLabel}
+            </button>
+          </div>
+        ) : null}
 
         {phase === "working" ? (
           <div className="working">
@@ -423,7 +430,14 @@ export function PitchTool({ ui }: PitchToolProps) {
               <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
             <p className="local-note">{ui.localNote}</p>
-            {limitHit ? <p className="limit-note">{ui.offerTitle}</p> : null}
+            {limitHit ? (
+              <div className="limit-note" data-shipsite-moment="export">
+                <p>{ui.offerTitle}</p>
+                <p>{ui.offerFree}. {ui.offerPro}.</p>
+                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
+                <p className="offer-terms">{ui.offerTerms}</p>
+              </div>
+            ) : null}
         </div>
       </div>
     </>

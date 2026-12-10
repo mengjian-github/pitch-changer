@@ -13,7 +13,7 @@
       "description": "Change a song's key in your browser, up to 12 semitones up or down, with tempo and length unchanged. Free, no sign-up, MP3 or WAV export, and your file never leaves your device.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Pitch Changer",
+      "navLabel": "Key chart",
       "role": "tool",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",

@@ -6,12 +6,18 @@ import { PitchTool } from "./PitchTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-copy";
 
-const PAGE_MEDIA: Record<string, { src: string; alt: string }> = {
-  "how-it-works": { src: "/images/laptop-headphones.png", alt: "Laptop and headphones used to change a song's key" },
-  "why-this-one": { src: "/images/rehearsal-mic.png", alt: "Rehearsal microphone on a stand" },
-  "who-uses": { src: "/images/karaoke-room.png", alt: "Karaoke room with a microphone and screen" },
-  limits: { src: "/images/guitar-headstock.png", alt: "Guitar headstock with tuning pegs" },
-};
+const SEMITONES: Array<[string, string, string]> = [
+  ["+1", "Minor second", "C to C#"],
+  ["+2", "Major second", "C to D"],
+  ["+3", "Minor third", "C to D#"],
+  ["+4", "Major third", "C to E"],
+  ["+5", "Perfect fourth", "C to F"],
+  ["+7", "Perfect fifth", "C to G"],
+  ["+12", "Octave up", "C to C"],
+  ["−2", "Major second down", "C to A#"],
+  ["−5", "Perfect fourth down", "C to G"],
+  ["−12", "Octave down", "C to C"],
+];
 
 export function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -31,9 +37,6 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
-            <figure className="media hero-media">
-              <img src="/images/empty-music-stand.png" alt="Empty music stand ready for a key change" width={1200} height={800} />
-            </figure>
             <PitchTool ui={t} />
             {content.limitsNote ? <p className="below-tool">{renderCopy(content.limitsNote)}</p> : null}
           </div>
@@ -42,10 +45,34 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <section key={section.id} id={section.id} className="band" aria-labelledby={`${section.id}-title`}>
             <div className="band-inner">
               <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {PAGE_MEDIA[section.id] ? (
-                <figure className="media section-media">
-                  <img src={PAGE_MEDIA[section.id].src} alt={PAGE_MEDIA[section.id].alt} width={880} height={586} />
-                </figure>
+              {section.id === "how-it-works" ? (
+                <table className="key-chart">
+                  <caption>Semitone chart: what each slider step does, starting from C</caption>
+                  <thead>
+                    <tr><th>Semitones</th><th>Interval</th><th>From C</th></tr>
+                  </thead>
+                  <tbody>
+                    {SEMITONES.map((row) => (
+                      <tr key={row[0]}>
+                        <td>{row[0]}</td>
+                        <td>{row[1]}</td>
+                        <td>{row[2]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+              {section.id === "why-this-one" ? (
+                <div className="listen-compare" role="group" aria-label="Before and after">
+                  <div>
+                    <h3>Before</h3>
+                    <p>Original key. Original speed. Original length.</p>
+                  </div>
+                  <div>
+                    <h3>After</h3>
+                    <p>New key from the slider. Same speed. Same length. The file stays on this device.</p>
+                  </div>
+                </div>
               ) : null}
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
               {section.steps ? (
@@ -84,12 +111,11 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
-        <figure className="media band-media">
-          <img src="/images/piano-bench-note.png" alt="Piano bench with a note about the new key" width={1600} height={640} />
-        </figure>
-        <p className="updated">
-          Last updated <time dateTime="2026-12-09">9 December 2026</time>
-        </p>
+        <div className="band-inner">
+          <p className="updated">
+            Last updated <time dateTime="2026-12-09">9 December 2026</time>
+          </p>
+        </div>
         <div className="back-to-tool">
           {(content.ctas ?? []).map((cta, index) => (
             <p key={cta.href + cta.label}>

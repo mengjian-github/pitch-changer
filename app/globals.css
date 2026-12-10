@@ -110,9 +110,17 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .key-chart td, .key-chart th { border-bottom: 1px solid #5C1830; }
 .contact-form { display: grid; gap: 12px; max-width: 560px; background: var(--surface); border-radius: 12px; padding: 20px; }
 .contact-form label { display: grid; gap: 6px; font-weight: 600; }
-.contact-form input, .contact-form textarea, .tool select, .tool input[type="range"] {
+.contact-form input, .contact-form textarea, .tool select {
   font: 16px/1.4 var(--font); color: var(--text); background: #3A0E20; border: 2px solid var(--secondary); border-radius: 8px; padding: 10px 12px; min-height: 44px;
 }
+.tool input[type="range"] {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: none; min-width: 0;
+  height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; accent-color: var(--accent);
+}
+.tool input[type="range"]::-webkit-slider-runnable-track { height: 8px; background: #3A0E20; border: 0; border-radius: 4px; }
+.tool input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--accent); border: 0; }
+.tool input[type="range"]::-moz-range-track { height: 8px; background: #3A0E20; border: 0; border-radius: 4px; }
+.tool input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); border: 0; }
 .contact-form input:focus-visible, .contact-form textarea:focus-visible, .tool select:focus-visible { outline: 3px solid var(--accent); }
 .legal-block { max-width: 58ch; }
 .legal-block + .legal-block { margin-top: var(--gap); }
@@ -123,9 +131,12 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .drop { border: 2px dashed var(--secondary); border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
 .drop.over, .drop.is-over { background: #5C1830; }
 .file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
-.shift-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.shift-row input[type="range"] { flex: 1 1 0; min-width: 0; width: 100%; accent-color: var(--accent); min-height: 44px; }
-.shift-row output { min-width: 72px; font-variant-numeric: tabular-nums; }
+.shift-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 12px; width: 100%; min-width: 0; }
+.shift-row.pitch { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.shift-row.pitch .semitone-label { grid-column: 1; }
+.shift-row.pitch output { grid-column: 2; grid-row: 1; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.shift-row.pitch input[type="range"] { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.shift-row input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
 .capability-actions { margin-top: 16px; }
 .capability-actions .btn-primary { min-width: 360px; width: auto; max-width: 100%; align-self: flex-start; }
 .progress-track span { display: block; height: 100%; background: var(--accent); }
