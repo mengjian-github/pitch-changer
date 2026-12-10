@@ -299,7 +299,7 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
   const hasFile = phase === "ready" || phase === "working" || phase === "done" || badAudio || Boolean(fileName) || decoding;
-  const primaryLabel = phase === "working" ? ui.shifting : phase === "done" ? ui.downloadMp3 : ui.changeKey;
+  const primaryLabel = phase === "working" ? ui.shifting : ui.changeKey;
   const ready = phase === "ready" || phase === "done" || badAudio;
   const playUrl = hear === "original" ? origUrl : wavUrl;
 
@@ -317,7 +317,7 @@ export function PitchTool({ ui }: PitchToolProps) {
             if (f) void takeFile(f);
           }}
         >
-          <button type="button" className="btn choose" onClick={() => inputRef.current?.click()}>
+          <button type={"button"} className={fileName ? "btn choose" : "btn choose choose-primary"} onClick={() => inputRef.current?.click()}>
             {fileName ? ui.replaceSong : ui.chooseSong}
           </button>
           <p className="drop-hint">{fileName || ui.dropHint}</p>
@@ -400,14 +400,7 @@ export function PitchTool({ ui }: PitchToolProps) {
               className="btn btn-primary go primary"
               data-jtbd-action="start"
               data-tool-action="start"
-              onClick={() => {
-                if (phase === "done") {
-                  recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
-                  void downloadMp3();
-                } else {
-                  void shift();
-                }
-              }}
+              onClick={() => { void shift(); }}
             >
               {primaryLabel}
             </button>
