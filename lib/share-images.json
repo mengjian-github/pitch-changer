@@ -1,8 +1,8 @@
 {
-  "/images/rehearsal-mic.png": {
-    "src": "/images/derived/share/rehearsal-mic.3125f475.1200x630.jpg",
+  "/brand/logo.svg": {
+    "src": "/images/derived/share/brand/logo.6a2ccd3f.1200x630.png",
     "width": 1200,
     "height": 630,
-    "sha": "3125f47538c51bb27d0541d403920f9adbb87885b2cad4ca8647465121fdd752"
+    "sha": "6a2ccd3f6262457a020c50d1e5d8502e8c8fedf70ed271ff73031612e7b5d20f"
   }
 }

@@ -111,7 +111,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
-        <div className="band-inner">
+        <div className="band">
           <p className="updated">
             Last updated <time dateTime="2026-12-09">9 December 2026</time>
           </p>

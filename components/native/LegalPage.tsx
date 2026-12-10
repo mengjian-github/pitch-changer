@@ -10,16 +10,7 @@ export function LegalPage({ config, page, path }: { config: SiteConfig; page: Pa
         <h1>{page.h1}</h1>
         <p className="updated">Last updated <time dateTime="2026-12-09">9 December 2026</time></p>
         {page.heroText ? <p className="lede">{page.heroText}</p> : null}
-        {path === "/privacy/" ? (
-          <figure className="media">
-            <img src="/images/piano-bench-note.png" alt="Piano bench with a handwritten note" width={880} height={586} />
-          </figure>
-        ) : null}
-        {path === "/terms/" ? (
-          <figure className="media">
-            <img src="/images/empty-music-stand.png" alt="Empty music stand waiting for a chart" width={880} height={586} />
-          </figure>
-        ) : null}
+
       </section>
       {(page.sections ?? []).map((section) => (
         <section key={section.id} id={section.id} className="prose-block">

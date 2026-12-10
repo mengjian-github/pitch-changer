@@ -110,6 +110,59 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Measurement hosts the page's own tags call. Built once, then merged into
+// connect-src and (when present) script-src, so a later feature adds its hosts
+// beside these instead of replacing the directive.
+const MEASUREMENT_HOSTS = [
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
+  "https://www.google.com",
+  "https://*.clarity.ms",
+  "https://cloudflareinsights.com",
+  "https://static.cloudflareinsights.com",
+];
+
+export function measurementHosts(extra = []) {
+  const hosts = [...MEASUREMENT_HOSTS];
+  for (const host of extra) {
+    if (host && !hosts.includes(host)) hosts.push(host);
+  }
+  return hosts;
+}
+
+export function plausibleOrigin(src) {
+  try {
+    return src ? new URL(src).origin : "";
+  } catch {
+    return "";
+  }
+}
+
+// The Plausible script origin the page loads, from the owner's analytics tags
+// when the Worker has no PLAUSIBLE_SRC var. Inlined at build from site-config
+// so the header and the tag name the same host without a runtime file read.
+const SITE_PLAUSIBLE_ORIGIN = "https://plausible.shipsolo.io";
+
+// Append measurement hosts to connect-src and to script-src when the policy
+// already has one. Every host the policy already names stays.
+export function withMeasurementHosts(policy, extra = []) {
+  const hosts = measurementHosts(extra);
+  return policy
+    .split(";")
+    .map((part) => {
+      const trimmed = part.trim();
+      if (!trimmed) return "";
+      const name = trimmed.split(/\s+/)[0];
+      if (name !== "connect-src" && name !== "script-src") return trimmed;
+      const present = new Set(trimmed.split(/\s+/));
+      const missing = hosts.filter((host) => !present.has(host));
+      return missing.length ? `${trimmed} ${missing.join(" ")}` : trimmed;
+    })
+    .filter(Boolean)
+    .join("; ");
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -120,9 +173,11 @@ export default {
       const api = await handleApi(request, env);
       if (api) {
         const headers = new Headers(api.headers);
+        const plausible = plausibleOrigin(env.PLAUSIBLE_SRC) || SITE_PLAUSIBLE_ORIGIN;
         if (!headers.has("Content-Security-Policy")) {
           headers.set("Content-Security-Policy", "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com");
         }
+        headers.set("Content-Security-Policy", withMeasurementHosts(headers.get("Content-Security-Policy"), [plausible]));
         headers.set("X-Content-Type-Options", "nosniff");
         headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
         if (env.SHIPSITE_ENVIRONMENT !== "preview") headers.set("X-Frame-Options", "DENY");
@@ -142,7 +197,9 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com`);
+    const plausible = plausibleOrigin(env.PLAUSIBLE_SRC) || SITE_PLAUSIBLE_ORIGIN;
+    const basePolicy = `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com`;
+    headers.set("Content-Security-Policy", withMeasurementHosts(basePolicy, [plausible]));
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
@@ -160,7 +217,7 @@ export default {
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
         const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
-        headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
+        headers.set("Content-Security-Policy", `${withMeasurementHosts(headers.get("Content-Security-Policy"), [plausible])}; ${withMeasurementHosts(scriptSrc, [plausible])}; worker-src 'self' blob:`);
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }

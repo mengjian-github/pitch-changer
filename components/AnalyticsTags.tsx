@@ -29,9 +29,12 @@ function appendScript(src: string, attributes: Record<string, string> = {}): voi
  * Renders nothing. On the production build only, appends the owner's analytics
  * tags from site-config (analyticsTags) to document.head. Preview builds load none.
  */
+const PRODUCTION_BUILD = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
+
 export function AnalyticsTags() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    // production builds only: NEXT_PUBLIC_BUILD_ENV is "production" here
+    if (!PRODUCTION_BUILD) return;
     const tags = (siteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags;
     if (!tags) return;
     const w = window as TagWindow;
