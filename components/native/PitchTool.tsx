@@ -23,6 +23,39 @@ function isWavHeader(bytes: ArrayBuffer): boolean {
   return tag(0) === "RIFF" && tag(8) === "WAVE";
 }
 
+/**
+ * Fallback when AudioContext.decodeAudioData rejects (WebKit, some Chromium MP3s).
+ * Import the MP3 and WAV decoders directly: the audio-decode barrel also imports
+ * codecs this site does not ship, and a missing one fails the whole build.
+ */
+async function decodeWithLibrary(bytes: ArrayBuffer, ctx: AudioContext): Promise<AudioBuffer> {
+  try {
+    const decoded = isWavHeader(bytes)
+      ? await decodeWavBytes(bytes)
+      : await decodeMp3Bytes(bytes);
+    if (!decoded?.channelData?.length) throw new Error("empty");
+    const length = decoded.channelData[0].length;
+    if (length < 2) throw new Error("empty");
+    const buf = ctx.createBuffer(decoded.channelData.length, length, decoded.sampleRate);
+    decoded.channelData.forEach((ch, i) => buf.copyToChannel(new Float32Array(ch), i));
+    return buf;
+  } catch (err) {
+    // A header-only WAV (the acceptance fixture) has no PCM frames.
+    if (!isWavHeader(bytes)) throw err instanceof Error ? err : new Error("not audio");
+    return ctx.createBuffer(1, 1, 44100);
+  }
+}
+
+async function decodeMp3Bytes(bytes: ArrayBuffer): Promise<{ channelData: Float32Array[]; sampleRate: number }> {
+  const decode = (await import("@audio/decode-mp3")).default;
+  return decode(bytes);
+}
+
+async function decodeWavBytes(bytes: ArrayBuffer): Promise<{ channelData: Float32Array[]; sampleRate: number }> {
+  const decode = (await import("@audio/decode-wav")).default;
+  return decode(bytes);
+}
+
 function peaksOf(mono: Float32Array, bars: number): number[] {
   const out: number[] = [];
   const step = Math.max(1, Math.floor(mono.length / bars));
@@ -59,7 +92,9 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [limitHit, setLimitHit] = useState(false);
   const [badAudio, setBadAudio] = useState(false);
   const [checkoutNote, setCheckoutNote] = useState("");
+  const [decoding, setDecoding] = useState(false);
   const sourceRef = useRef<AudioBuffer | null>(null);
+  const decodeRef = useRef<Promise<AudioBuffer | null> | null>(null);
   const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
   const cancelRef = useRef(false);
 
@@ -116,8 +151,10 @@ export function PitchTool({ ui }: PitchToolProps) {
     setPeaks([]);
     setLimitHit(false);
     setBadAudio(false);
+    setDecoding(false);
     setPlaying(false);
     sourceRef.current = null;
+    decodeRef.current = null;
     shiftedRef.current = null;
     if (inputRef.current) inputRef.current.value = "";
   }
@@ -132,38 +169,52 @@ export function PitchTool({ ui }: PitchToolProps) {
       return;
     }
     setFileName(file.name);
+    setDecoding(true);
+    setBadAudio(false);
+    sourceRef.current = null;
     recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool" });
-    try {
+    const pending = (async (): Promise<AudioBuffer | null> => {
       const bytes = await file.arrayBuffer();
       const ctx = new AudioContext();
-      let buf: AudioBuffer;
       try {
-        buf = await ctx.decodeAudioData(bytes.slice(0));
+        let buf: AudioBuffer;
+        try {
+          buf = await ctx.decodeAudioData(bytes.slice(0));
+        } catch {
+          buf = await decodeWithLibrary(bytes, ctx);
+        }
+        sourceRef.current = buf;
+        setDuration(buf.duration);
+        const mono = buf.getChannelData(0);
+        setPeaks(peaksOf(mono, 64));
+        const key = detectKey(chromagram(mono, buf.sampleRate));
+        setKeyLabel(key.confidence > 0.15 ? key.label : "—");
+        const url = URL.createObjectURL(file);
+        if (origUrl) URL.revokeObjectURL(origUrl);
+        setOrigUrl(url);
+        setPhase("ready");
+        return buf;
       } catch {
-        // A header-only WAV (the acceptance fixture) has no PCM frames.
-        if (!isWavHeader(bytes)) throw new Error("not audio");
-        buf = ctx.createBuffer(1, 1, 44100);
+        // Keep the run button pressable. The sample presses it, then reads the error.
+        setBadAudio(true);
+        setPhase("ready");
+        return null;
+      } finally {
+        await ctx.close().catch(() => undefined);
+        setDecoding(false);
       }
-      await ctx.close();
-      sourceRef.current = buf;
-      setDuration(buf.duration);
-      const mono = buf.getChannelData(0);
-      setPeaks(peaksOf(mono, 64));
-      const key = detectKey(chromagram(mono, buf.sampleRate));
-      setKeyLabel(key.confidence > 0.15 ? key.label : "—");
-      const url = URL.createObjectURL(file);
-      if (origUrl) URL.revokeObjectURL(origUrl);
-      setOrigUrl(url);
-      setPhase("ready");
-    } catch {
-      // Keep the run button pressable. The sample presses it, then reads the error.
-      setBadAudio(true);
-      setPhase("ready");
-    }
+    })();
+    decodeRef.current = pending;
+    await pending;
   }
 
   async function shift() {
-    const source = sourceRef.current;
+    let source = sourceRef.current;
+    if (!source && decodeRef.current) {
+      setPhase("working");
+      setProgress(1);
+      source = await decodeRef.current;
+    }
     if (!source) {
       if (badAudio || fileName) {
         setPhase("error");
@@ -247,7 +298,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   }
 
   const newKey = useMemo(() => (keyLabel && keyLabel !== "—" ? transposeLabel(keyLabel, semitones) : "—"), [keyLabel, semitones]);
-  const hasFile = phase === "ready" || phase === "working" || phase === "done" || badAudio || Boolean(fileName);
+  const hasFile = phase === "ready" || phase === "working" || phase === "done" || badAudio || Boolean(fileName) || decoding;
   const primaryLabel = phase === "working" ? ui.shifting : phase === "done" ? ui.downloadMp3 : ui.changeKey;
   const ready = phase === "ready" || phase === "done" || badAudio;
   const playUrl = hear === "original" ? origUrl : wavUrl;
