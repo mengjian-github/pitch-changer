@@ -34,7 +34,7 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 .tier ul{margin:8px 0 16px;padding-left:18px;flex:1}
 .tier .badge{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;padding:4px 8px;border-radius:6px;align-self:flex-start}
 .tier .btn-primary{min-width:0;width:100%;white-space:normal}
-.plan-buy{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.plan-buy{display:flex;flex-direction:column;gap:10px;margin-top:auto;min-height:11.75rem;justify-content:flex-start}
 .offer-terms{font-size:13px;color:var(--secondary);margin:0}
 .offer-terms summary{cursor:pointer;color:var(--secondary);font-size:13px;min-height:32px;display:flex;align-items:center}
 .pack-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
