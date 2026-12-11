@@ -110,6 +110,8 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .compare th { font-family: var(--heading-font); font-size: 18px; }
 .chart-scroll { overflow-x: auto; max-width: 100%; }
 .key-chart { width: 100%; min-width: 0; }
+.compare-table { min-width: 620px; }
+.compare-table td, .compare-table th { vertical-align: top; }
 .key-chart caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
 .key-chart td, .key-chart th { border-bottom: 1px solid #5C1830; }
 .contact-form { display: grid; gap: 12px; max-width: 560px; background: var(--surface); border-radius: 12px; padding: 20px; }

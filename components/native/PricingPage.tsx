@@ -33,7 +33,7 @@ function SectionBlock({ section }: { section: PageContent["sections"] extends (i
       <h2>{section.title}</h2>
       {section.table ? (
         <div className="chart-scroll">
-          <table className="key-chart">
+          <table className={section.id === "compare" ? "key-chart compare-table" : "key-chart"}>
             <caption>{section.table.caption}</caption>
             <thead>
               <tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
