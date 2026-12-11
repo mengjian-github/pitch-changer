@@ -223,7 +223,6 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
     metadata,
     line_items: [{ price: entry.priceId, quantity: 1 }],
     after_expiration: { recovery: { enabled: "true" } },
-    consent_collection: { promotions: "auto" },
   };
   if (email) body.customer_email = email;
   if (plan.interval) body.subscription_data = { metadata };
