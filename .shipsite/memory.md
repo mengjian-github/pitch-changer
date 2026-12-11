@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-11 · 把付款流程改为免登录直接付款：付款邮箱即账号，付款后自动登录并把权益绑定到该邮箱，之后可用该邮箱或 Google 登录找回；免费使用规则保持不变。 — owner's words: "访客直接去付款，付款邮箱就是账号，付完自动登录、权益绑定到这个邮箱；之后可以用这个邮箱或 Google 登录找回。免费使用的规则不变。改完直接上线。" — examples, not rules: 免费卡片上写着「No account」 — why: 原来付款前强制 Google 登录与免费卡片「No account」的说法矛盾，挡住了付费转化。 (from owner)
 - 2026-12-10 · 把十一处已修改的问题在当前线上版本上重做并上线，不要用那版分开的代码上线。 — owner's words: "在现在的线上版本上把这几条重新做一次并上线，不要再上分开的那版" — examples, not rules: Conversion check step 4 (The offer); Conversion check step 6 (Trust); Conversion check step 1 (Measurement truth); 保留现有的 Google 登录域名 — why: 修复过的版本和线上版本分叉了，运营要求改动落在现行线上版本上而不是替换它。 (from owner)
 - 2026-12-09 · 站点使用已注册的域名 pitch-changer.app，上线时直接绑定该域名，canonical、站内链接、sitemap 和 OG 全部指向 https://pitch-changer.app。 — owner's words: "域名定了：pitch-changer.app，我已经注册好了。上线时直接绑这个域名（不要再买 songpitchchanger.com）。canonical、站内链接、sitemap、OG 都用 https://pitch-changer.app。" — examples, not rules: songpitchchanger.com — why: 运营者已确定并注册了域名，希望上线时统一使用它，不再购买备选域名。 (from owner)
 - 2026-12-09 · 这个站做在线变调：上传歌曲、整体升降半音且保持速度，处理在浏览器本地完成、不上传服务器。 — owner's words: "上传歌曲，整体升降半音，保持速度，浏览器里处理不上传，免费层零成本" — why: 运算本地化既保护访客隐私又让免费层零成本。 (from owner)

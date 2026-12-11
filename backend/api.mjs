@@ -158,11 +158,14 @@ async function storeContact(request, env) {
 
 async function account(request, env) {
   const user = await currentUser(request, env);
-  if (user) return { kind: "account", id: user.id };
+  if (user) return { kind: "account", id: user.id, email: user.email };
   const session = cookie(request, "pc_session");
   if (session && env.DB) {
     const row = await env.DB.prepare("SELECT account_id FROM sessions WHERE id = ?").bind(session).first();
-    if (row) return { kind: "account", id: row.account_id };
+    if (row) {
+      const id = String(row.account_id);
+      return { kind: "account", id, email: id.startsWith("buyer:") ? id.slice(6) : "" };
+    }
   }
   const anon = cookie(request, "pc_anon");
   return { kind: "anon", id: anon || "" };
@@ -170,16 +173,56 @@ async function account(request, env) {
 
 async function tierFor(env, owner) {
   if (owner.kind !== "account" || !env.DB) return "free";
-  const row = await env.DB.prepare("SELECT tier, status FROM export_subscriptions WHERE account_id = ?").bind(owner.id).first();
-  if (row && (row.status === "active" || row.status === "trialing") && LIMITS[row.tier]) return row.tier;
+  for (const id of accountIdsOf(owner)) {
+    const row = await env.DB.prepare("SELECT tier, status FROM export_subscriptions WHERE account_id = ?").bind(id).first();
+    if (row && (row.status === "active" || row.status === "trialing") && LIMITS[row.tier]) return row.tier;
+  }
   return "free";
+}
+
+/** Account ids a signed-in user's entitlements can live under: their own id, plus the buyer-email account a guest checkout created. */
+function accountIdsOf(owner) {
+  const ids = [owner.id];
+  if (owner.email) {
+    const buyer = `buyer:${owner.email.toLowerCase()}`;
+    if (buyer !== owner.id) ids.push(buyer);
+  }
+  return ids;
+}
+
+function idPlaceholders(ids) {
+  return ids.map(() => "?").join(", ");
+}
+
+/** Which account a webhook object's entitlements belong to: metadata.account_id, else the subscription's stored customer id, else the buyer-email account. */
+async function resolveEntitlementAccount(env, obj) {
+  const fromMeta = String(obj.metadata?.account_id || "");
+  if (fromMeta) return fromMeta;
+  if (env.DB) {
+    const customerId = String(obj.customer || "");
+    if (customerId) {
+      const row = await env.DB.prepare("SELECT account_id FROM export_subscriptions WHERE stripe_customer_id = ? ORDER BY updated_at DESC LIMIT 1").bind(customerId).first();
+      if (row) return String(row.account_id);
+    }
+  }
+  const email = String(obj.customer_details?.email || obj.customer_email || obj.metadata?.email || "").toLowerCase();
+  return email ? `buyer:${email}` : "";
 }
 
 async function packRemaining(env, owner) {
   if (owner.kind !== "account" || !env.DB) return 0;
-  const grants = await env.DB.prepare("SELECT COALESCE(SUM(exports), 0) AS n FROM export_pack_grants WHERE account_id = ?").bind(owner.id).first();
-  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM export_claims WHERE owner_kind = 'account' AND owner_id = ? AND source = 'pack'").bind(owner.id).first();
+  const ids = accountIdsOf(owner);
+  const grants = await env.DB.prepare(`SELECT COALESCE(SUM(exports), 0) AS n FROM export_pack_grants WHERE account_id IN (${idPlaceholders(ids)})`).bind(...ids).first();
+  const used = await env.DB.prepare(`SELECT COUNT(*) AS n FROM export_claims WHERE owner_kind = 'account' AND owner_id IN (${idPlaceholders(ids)}) AND source = 'pack'`).bind(...ids).first();
   return Math.max(0, Number(grants?.n ?? 0) - Number(used?.n ?? 0));
+}
+
+/** Monthly claims counted across all of a signed-in user's account ids (their own and the buyer-email account guest checkout created). */
+async function monthlyUsed(env, owner, month) {
+  if (owner.kind !== "account" || !env.DB) return 0;
+  const ids = accountIdsOf(owner);
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM export_claims WHERE owner_kind = ? AND owner_id IN (${idPlaceholders(ids)}) AND utc_month = ? AND source = 'monthly'`).bind(owner.kind, ...ids, month).first();
+  return Number(row?.n ?? 0);
 }
 
 function limitsOf(tier) {
@@ -213,9 +256,7 @@ async function planSession(request, env, url) {
 async function plan(request, env) {
   const owner = await account(request, env);
   const tier = await tierFor(env, owner);
-  const used = owner.id && env.DB
-    ? Number((await env.DB.prepare("SELECT COUNT(*) AS n FROM export_claims WHERE owner_kind = ? AND owner_id = ? AND utc_month = ? AND source = 'monthly'").bind(owner.kind, owner.id, monthNow()).first())?.n ?? 0)
-    : 0;
+  const used = await monthlyUsed(env, owner, monthNow());
   const planLimits = {
     free: { limits: { exports_per_month: LIMITS.free.exports, max_file_minutes: LIMITS.free.max_minutes, max_file_mb: LIMITS.free.max_bytes === null ? null : Math.round(LIMITS.free.max_bytes / 1048576), export_quality: `MP3 ${LIMITS.free.mp3_kbps}kbps`, batch_files: LIMITS.free.batch_max, key_bpm_detection: true } },
     pro: { limits: { exports_per_month: LIMITS.pro.exports, max_file_minutes: LIMITS.pro.max_minutes, max_file_mb: Math.round(LIMITS.pro.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.pro.batch_max, key_bpm_detection: true } },
@@ -260,7 +301,7 @@ async function claim(request, env) {
   const tier = await tierFor(env, owner);
   const limits = limitsOf(tier);
   const month = monthNow();
-  const used = Number((await env.DB.prepare("SELECT COUNT(*) AS n FROM export_claims WHERE owner_kind = ? AND owner_id = ? AND utc_month = ? AND source = 'monthly'").bind(owner.kind, owner.id, month).first())?.n ?? 0);
+  const used = await monthlyUsed(env, owner, month);
   const pack = await packRemaining(env, owner);
   let allowed = true;
   let reason = null;
@@ -330,10 +371,6 @@ async function checkout(request, env, url) {
   if (!key || !project) return Response.redirect(new URL("/pricing/?pay=payment_not_connected", url), 302);
   const returnPath = safeReturnPath(url.searchParams.get("return"));
   const user = await currentUser(request, env);
-  if (!user) {
-    const returnTo = `/api/pay/checkout?plan=${encodeURIComponent(planCode)}&return=${encodeURIComponent(returnPath)}`;
-    return Response.redirect(new URL(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, url), 302);
-  }
   const sid = cookie(request, "shipsite_sid");
   if (env.DB) {
     await insertEvent(env, "checkout_started", "/pricing/", { plan: planCode, plan_id: planCode }, /^[0-9a-f]{16}$/.test(sid) ? sid : null, "evs_").catch(() => undefined);
@@ -342,8 +379,8 @@ async function checkout(request, env, url) {
   try {
     const session = await createCheckoutSession(key, project, planCode, {
       origin: siteOrigin(env, url),
-      accountId: user.id,
-      email: user.email,
+      accountId: user?.id || "",
+      email: user?.email || "",
       returnPath,
       sid: /^[0-9a-f]{16}$/.test(sid) ? sid : "",
     });
@@ -432,22 +469,26 @@ async function recordPurchase(env, obj, fallbackTier) {
     purchaseProps.order = orderId;
     await insertEvent(env, "purchase", "/pricing/", purchaseProps, obj.metadata?.shipsite_sid || null, "evs_");
   }
+  // Entitlements bind to the buyer-email account when guest checkout sent no
+  // client_reference_id / metadata.account_id (same convention as grantBuyerSession).
   const accountId = String(obj.client_reference_id || obj.metadata?.account_id || "");
-  if (!accountId) return;
+  const buyerEmail = String(obj.customer_details?.email || obj.customer_email || obj.metadata?.email || "").toLowerCase();
+  const resolvedAccountId = accountId || (buyerEmail ? `buyer:${buyerEmail}` : "");
+  if (!resolvedAccountId) return;
   const paidBefore = await env.DB
     .prepare("SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND props LIKE ?")
-    .bind(`%"account":"${accountId}"%`)
+    .bind(`%"account":"${resolvedAccountId}"%`)
     .first()
     .catch(() => null);
   if (!paidBefore) {
-    await insertEvent(env, "first_paid_use", "/pricing/", { plan: tierId, account: accountId }, obj.metadata?.shipsite_sid || null, "evs_").catch(() => undefined);
+    await insertEvent(env, "first_paid_use", "/pricing/", { plan: tierId, account: resolvedAccountId }, obj.metadata?.shipsite_sid || null, "evs_").catch(() => undefined);
   }
   await ensureCustomerColumn(env);
   if (tierId === "pack-3" || tierId === "pack-10") {
     const exports = tierId === "pack-3" ? 3 : 10;
     await env.DB.prepare(
       "INSERT OR IGNORE INTO export_pack_grants (order_id, account_id, exports, created_at) VALUES (?, ?, ?, ?)",
-    ).bind(orderId, accountId, exports, new Date().toISOString()).run();
+    ).bind(orderId, resolvedAccountId, exports, new Date().toISOString()).run();
     return;
   }
   const tier = tierOf(tierId);
@@ -455,7 +496,7 @@ async function recordPurchase(env, obj, fallbackTier) {
   const customerId = String(obj.customer || "");
   await env.DB.prepare(
     "INSERT INTO export_subscriptions (account_id, plan_code, tier, status, stripe_customer_id, updated_at) VALUES (?, ?, ?, 'active', ?, ?) ON CONFLICT(account_id) DO UPDATE SET plan_code = excluded.plan_code, tier = excluded.tier, status = 'active', stripe_customer_id = COALESCE(excluded.stripe_customer_id, export_subscriptions.stripe_customer_id), updated_at = excluded.updated_at",
-  ).bind(accountId, tierId, tier, customerId || null, new Date().toISOString()).run();
+  ).bind(resolvedAccountId, tierId, tier, customerId || null, new Date().toISOString()).run();
 }
 
 async function webhook(request, env) {
@@ -489,7 +530,7 @@ async function webhook(request, env) {
     if (tierId) await recordPurchase(env, { ...obj, metadata: { ...(obj.metadata || {}), shipsite_tier_id: tierId } }, tierId);
   }
   if (type === "customer.subscription.deleted" || (type === "customer.subscription.updated" && obj.status === "canceled")) {
-    const accountId = String(obj.metadata?.account_id || "");
+    const accountId = await resolveEntitlementAccount(env, obj);
     if (accountId) {
       await env.DB.prepare(
         "UPDATE export_subscriptions SET status = 'canceled', updated_at = ? WHERE account_id = ?",
@@ -509,7 +550,7 @@ async function webhook(request, env) {
       await insertEvent(env, "refund", "/pricing/", refundProps, obj.metadata?.shipsite_sid || null, "evs_");
     }
     await env.DB.prepare("UPDATE export_pack_grants SET exports = 0 WHERE order_id = ?").bind(refundId).run();
-    const accountId = String(obj.metadata?.account_id || "");
+    const accountId = await resolveEntitlementAccount(env, obj);
     if (accountId && obj.refunded) {
       await env.DB.prepare(
         "UPDATE export_subscriptions SET status = 'refunded', updated_at = ? WHERE account_id = ?",

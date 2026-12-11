@@ -209,7 +209,7 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
   const metadata = {
     shipsite_project_id: project,
     shipsite_tier_id: planId,
-    account_id: accountId,
+    ...(accountId ? { account_id: accountId } : {}),
     amount_usd: (plan.amount / 100).toFixed(2),
     return_path: back,
     sid: sid || "",
@@ -217,7 +217,7 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
   if (plan.intro) metadata.offer = "intro_first_month";
   const body = {
     mode: plan.interval ? "subscription" : "payment",
-    client_reference_id: accountId,
+    client_reference_id: accountId || "",
     success_url: success,
     cancel_url: cancel,
     metadata,
