@@ -240,13 +240,41 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/music-pitch-changer/",
+      "contentKey": "music-pitch-changer",
+      "title": "Music pitch changer: change a song's key online, free",
+      "description": "Change the pitch of any song online by whole semitones or fine cents, keep the tempo and export a full-quality file, all in your browser for free.",
+      "index": true,
+      "canonical": "/music-pitch-changer/",
+      "navLabel": "Music pitch changer",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/music-pitch-changer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
     {
-    "label": "Key chart",
-    "href": "/semitone-key-chart/"
-  },
+      "label": "Key chart",
+      "href": "/semitone-key-chart/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -1189,6 +1217,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Music pitch changer",
+          "href": "/music-pitch-changer/"
         }
       ]
     },
