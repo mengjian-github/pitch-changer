@@ -80,8 +80,8 @@ p.updated { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 
 .below-tool { max-width: 68ch; margin: 16px 0 0; font-size: 16px; }
 .tool { background: var(--surface); border-radius: 12px; padding: 20px; }
 .page { box-sizing: border-box; }
-	.page > section, .page > form { margin-bottom: 24px; }
-.page > section + section { margin-top: var(--gap); }
+	.page > section, .page > form { margin-bottom: 0; }
+.page > * + * { margin-top: var(--space-section, 96px); }
 .page-head p { max-width: 68ch; }
 .prose-block p, .page-head p { max-width: 58ch; }
 	.legal-block p, .legal-block li { max-width: 58ch; }

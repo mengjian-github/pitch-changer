@@ -22,7 +22,21 @@
     {
       "id": "free-online-pitch-changer",
       "title": "Free online pitch changing: done on this page",
-      "body": "You do not need an account, an install or an upload to change pitch free. This online pitch changer works as a pitch shifter inside the browser tab: choose a song, move it up or down in semitones, listen, and export. Singers use it for vocal range practice, moving a backing track into their range; karaoke hosts use it to build a karaoke backing track in a key everyone can sing; teachers use it to play a piece in a comfortable key. Everything a free online pitch changer needs to do happens here, before any plan is involved."
+      "body": "You do not need an account, an install or an upload to change pitch free. This online pitch changer works as a pitch shifter inside the browser tab: choose a song, move it up or down in semitones, listen, and export. Everything a free online pitch changer needs to do happens here, before any plan is involved.",
+      "items": [
+        {
+          "title": "Singers",
+          "body": "vocal range practice, moving a backing track into their range."
+        },
+        {
+          "title": "Karaoke hosts",
+          "body": "build a karaoke backing track in a key everyone can sing."
+        },
+        {
+          "title": "Teachers",
+          "body": "play a piece in a comfortable key."
+        }
+      ]
     },
     {
       "id": "no-upload",
