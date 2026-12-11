@@ -19,6 +19,29 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+// The measurement (analytics) hosts every page's connect-src carries, so the
+// owner's analytics tags report instead of being blocked by the page's own
+// header (run finding: Plausible loaded but connect-src refused
+// plausible.shipsolo.io, so nothing was reported). Built in one place: a later
+// feature adds its hosts beside MEASUREMENT_HOSTS with withMeasurementHosts,
+// never by rewriting the header. The Plausible script's origin is not listed
+// here — it is read from the site config (analyticsTags.plausible.src) by the
+// postbuild manifest and merged from manifest.hosts below, so a later origin
+// change needs no code here.
+const MEASUREMENT_HOSTS = Object.freeze([
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
+  "https://www.google.com",
+  "https://*.clarity.ms",
+  "https://cloudflareinsights.com",
+  "https://static.cloudflareinsights.com",
+]);
+
+export function withMeasurementHosts(hosts) {
+  return [...new Set([...hosts, ...MEASUREMENT_HOSTS])].join(" ");
+}
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -142,7 +165,19 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com`);
+    // The manifest's script-src hosts (built postbuild from the site config)
+    // carry the Plausible script's origin; they join connect-src beside the
+    // fixed measurement hosts so every analytics tag can report.
+    const manifestForConnect = await loadCspManifest(env, request.url);
+    const scriptHosts = Array.isArray(manifestForConnect?.hosts) ? manifestForConnect.hosts : [];
+    const connectSrc = withMeasurementHosts([
+      "'self'",
+      "https://accounts.google.com",
+      "https://oauth2.googleapis.com",
+      "https://www.googleapis.com",
+      ...scriptHosts,
+    ]);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com; connect-src ${connectSrc}`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
@@ -152,7 +187,7 @@ export default {
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      const manifest = await loadCspManifest(env, request.url);
+      const manifest = manifestForConnect;
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
       const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
