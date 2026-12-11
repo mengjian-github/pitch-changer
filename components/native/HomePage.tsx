@@ -34,6 +34,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
     body?: string;
     steps?: Array<{ title: string; body: string }>;
     items?: Array<{ title?: string; body?: string; q?: string; a?: string }>;
+    qa?: Array<{ q: string; a: string }>;
   }>;
 
   return (
@@ -113,6 +114,16 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                     </li>
                   ))}
                 </ol>
+              ) : null}
+              {section.qa && section.qa.length > 0 ? (
+                <div className="faq-list">
+                  {section.qa.map((qaItem, index) => (
+                    <details key={qaItem.q} className="faq-item" {...(index === 0 ? { open: true } : {})}>
+                      <summary>{qaItem.q}</summary>
+                      <div className="faq-a">{renderCopy(qaItem.a)}</div>
+                    </details>
+                  ))}
+                </div>
               ) : null}
               {section.items ? (
                 <ul className="plain-list">
