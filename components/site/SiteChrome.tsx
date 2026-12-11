@@ -31,7 +31,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <Link key={l.href} href={l.href} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
           ))}
         </nav>
-        <AccountArea />
+        <div className="header-account"><AccountArea /></div>
         <button type="button" className="menu-btn" aria-expanded={open} aria-label={open ? t.menuClose : t.menuOpen} onClick={() => setOpen((v) => !v)}>
           {open ? "✕" : "☰"}
         </button>

@@ -85,7 +85,7 @@ export function PricingPage({ config }: NativeRouteProps) {
                 {tier.id === "pro" ? <p className="offer-terms">About $4.08/mo · save 18% · billed $49 yearly</p> : null}
               </div>
             ) : (
-              <a className="btn btn-primary" href={tier.href}>{tier.cta}</a>
+              <div className="plan-buy"><a className="btn btn-primary" href={tier.href}>{tier.cta}</a></div>
             )}
           </article>
         ))}
@@ -129,7 +129,7 @@ export function PricingPage({ config }: NativeRouteProps) {
           Manage or cancel subscription
         </a>
       </section>
-      {(page.sections ?? []).filter((section) => section.id !== "compare").map((section) => (
+      {(page.sections ?? []).filter((section) => section.id !== "compare" && section.id !== "plans").map((section) => (
         <SectionBlock key={section.id} section={section} />
       ))}
       {page.faq && page.faq.length > 0 ? (

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 
@@ -81,25 +82,18 @@ export default function NotFound() {
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body>
-        {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
-            The brand link sits in a header, so a visitor can go on from it (shared/not-found-page.ts). */}
-        <header>
-          <a href="/">{siteConfig.brandName}</a>
-        </header>
-        <main id="main">
-          <h1>{copy.heading}</h1>
-          <p>{copy.body}</p>
-          <p><a href="/">{copy.home}</a></p>
-          {siteConfig.nav.filter((item) => item.href !== "/").length > 0 ? (
-            <nav aria-label={copy.heading}>
-              <ul>
-                {siteConfig.nav.filter((item) => item.href !== "/").slice(0, 6).map((item) => (
-                  <li key={item.href}><a href={item.href}>{item.label}</a></li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
+        {/* A starter 404 with the site's language. The repair task gives it the
+            site's own Header and Footer and the message on the content column,
+            so a visitor can go on from the brand link and the nav. */}
+        <SiteHeader config={siteConfig} currentPath="/" />
+        <main id="content" className="page">
+          <section className="page-head">
+            <h1>{copy.heading}</h1>
+            <p>{copy.body}</p>
+            <p><a href="/">{copy.home}</a></p>
+          </section>
         </main>
+        <SiteFooter config={siteConfig} />
       </body>
     </html>
   );
