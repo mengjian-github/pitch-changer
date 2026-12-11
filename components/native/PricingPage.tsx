@@ -49,7 +49,7 @@ export function PricingPage({ config }: NativeRouteProps) {
             {tier.monthly ? (
               <div className="plan-buy">
                 <CheckoutLink plan="pro" label={ENTRY} />
-                {tier.id === "pro" ? <p className="offer-terms">{ui.offerTerms}</p> : null}
+                {tier.id === "pro" ? <details className="offer-terms"><summary>Offer terms and limits</summary><p>{ui.offerTerms}</p></details> : null}
                 {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly`} /> : null}
                 {tier.id === "pro" ? <p className="offer-terms">About $4.08/mo · save 18% · billed $49 yearly</p> : null}
                 {tier.id !== "pro" ? <CheckoutLink plan={tier.monthly} label={tier.cta} /> : null}

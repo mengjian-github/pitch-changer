@@ -19,6 +19,13 @@ const SEMITONES: Array<[string, string, string]> = [
   ["−12", "Octave down", "C to C"],
 ];
 
+const ANCHORS: Record<string, string> = {
+  "free-online-pitch-changer": "who-uses",
+  "free-limits": "limits",
+  "three-steps": "how-it-works",
+  "semitone-table": "why-this-one",
+};
+
 export function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Array<{
@@ -37,6 +44,12 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
+            <nav className="on-this-page" aria-label="On this page">
+              <a href="#who-uses">Who uses it</a>
+              <a href="#how-it-works">How it works</a>
+              <a href="#why-this-one">Why this one</a>
+              <a href="#limits">What to expect</a>
+            </nav>
             <PitchTool ui={t} />
             {content.limitsNote ? <p className="below-tool">{renderCopy(content.limitsNote)}</p> : null}
           </div>
@@ -44,7 +57,18 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="band" aria-labelledby={`${section.id}-title`}>
             <div className="band-inner">
+              {ANCHORS[section.id] ? <span id={ANCHORS[section.id]} className="anchor" aria-hidden="true" /> : null}
               <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.id === "no-upload" ? (
+                <figure className="no-upload-flow">
+                  <div className="flow-row" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
+                    <span>Your browser</span>
+                    <span>decode → shift key → encode</span>
+                    <span>saved file</span>
+                  </div>
+                  <figcaption className="flow-none">No server, no upload: nothing leaves this device.</figcaption>
+                </figure>
+              ) : null}
               {section.id === "semitone-table" ? (
                 <table className="key-chart">
                   <caption>Semitone chart: what each slider step does, starting from C</caption>
