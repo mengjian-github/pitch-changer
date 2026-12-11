@@ -16,8 +16,8 @@ const TIERS = [
 const ENTRY = "Get Pro — $1 first month, then $4.99/month";
 
 const PACKS = [
-  { id: "pack-3", name: "3-Export Pack", price: "$3.99 once", note: "Three Pro-quality exports, no subscription, never expire.", cta: "Buy 3 exports — $3.99 once" },
-  { id: "pack-10", name: "10-Export Pack", price: "$9.99 once", note: "Ten Pro-quality exports, no subscription, never expire.", cta: "Buy 10 exports — $9.99 once" },
+  { id: "pack-3", name: "3-Export Pack", price: "$3.99 once", cta: "Buy 3 exports — $3.99 once" },
+  { id: "pack-10", name: "10-Export Pack", price: "$9.99 once", cta: "Buy 10 exports — $9.99 once" },
 ];
 
 function CheckoutLink({ plan, label }: { plan: string; label: string }) {
@@ -62,13 +62,12 @@ export function PricingPage({ config }: NativeRouteProps) {
       </section>
       <section className="packs">
         <h2>Export packs</h2>
-        <p>One-time export packs sit beside the plans. Each pack has its own checkout. The free tool works today.</p>
+        <p>One-time export packs sit beside the plans: no subscription, and pack exports never expire. Each pack has its own checkout. The free tool works today.</p>
         <div className="pack-row">
           {PACKS.map((pack) => (
             <article key={pack.id} data-shipsite-plan={pack.id}>
               <h3>{pack.name}</h3>
               <p className="price"><strong>{pack.price}</strong></p>
-              <p>{pack.note}</p>
               <CheckoutLink plan="pro" label={ENTRY} />
               <CheckoutLink plan={pack.id} label={pack.cta} />
             </article>
@@ -78,7 +77,7 @@ export function PricingPage({ config }: NativeRouteProps) {
       <section className="band" id="manage">
         <h2>Manage or cancel</h2>
         <p>
-          Subscribers cancel or update a card in the billing portal. Cancelling stops the next charge and keeps the plan until the period already paid for ends.
+          Subscribers cancel or update a card in the billing portal; the question below explains what cancelling changes.
         </p>
         <a className="btn btn-line" href="/api/pay/portal" data-shipsite-billing-portal>
           Manage or cancel subscription

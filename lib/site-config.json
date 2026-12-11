@@ -1220,6 +1220,7 @@
   "analyticsTags": {
     "ga4": "G-GHJ6SJYDFB",
     "clarity": "zqejkq5r0p",
+    "cloudflare": "e7ab9c6402aa4aa6a48651dbd85b1647",
     "gtm": "GTM-P3V2M5V7",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

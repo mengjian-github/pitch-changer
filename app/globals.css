@@ -94,7 +94,7 @@ body:has([data-shipsite-plan]) .faq p { max-width: 42ch; }
 .who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .item p, .steps p { margin: 0; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; margin-left: 0; margin-right: 0; }
-.plans.band-edge { width: min(var(--content), 100%); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+.plans.band-edge { width: min(var(--content), 100%); margin-left: auto; margin-right: auto; padding-left: 4px; padding-right: 4px; box-sizing: border-box; }
 .faq details { background: var(--surface); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; }
 .faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .back { margin-top: var(--gap); }
