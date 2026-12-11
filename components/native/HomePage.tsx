@@ -45,7 +45,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <section key={section.id} id={section.id} className="band" aria-labelledby={`${section.id}-title`}>
             <div className="band-inner">
               <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {section.id === "how-it-works" ? (
+              {section.id === "semitone-table" ? (
                 <table className="key-chart">
                   <caption>Semitone chart: what each slider step does, starting from C</caption>
                   <thead>

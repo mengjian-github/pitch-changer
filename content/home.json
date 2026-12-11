@@ -1,8 +1,8 @@
 {
-  "title": "Pitch Changer: Change Song Key Online Free (No Upload)",
-  "description": "Change a song's key in your browser, up to 12 semitones, tempo unchanged. Free, no sign-up, MP3 or WAV, and the file never leaves your device.",
+  "title": "Online Pitch Changer: Change a Song's Key Free in Your Browser",
+  "description": "Free online pitch changer: change a song's key by up to 12 semitones, tempo unchanged, right in your browser. No upload, no sign-up, MP3 or WAV export.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
-  "heroText": "Upload a song, pick the new key, and download it.",
+  "heroText": "This is a free online pitch changer that runs on the page itself: add a song, pick the new key, export it. The file never leaves your device.",
   "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
@@ -20,75 +20,47 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
+      "id": "free-online-pitch-changer",
+      "title": "Free online pitch changing: done on this page",
+      "body": "You do not need an account, an install or an upload to change pitch free. This online pitch changer works inside the browser tab: choose a song, move it up or down in semitones, listen, and export. Singers use it to move a backing track into their range, karaoke hosts use it when the original sits too high, and teachers use it to play a piece in a comfortable key. Everything a free online pitch changer needs to do happens here, before any plan is involved."
+    },
+    {
+      "id": "no-upload",
+      "title": "No upload: the file stays on your device",
+      "body": "The audio is decoded and re-encoded in your browser. Nothing is sent to a server, so there is no upload step, no waiting queue and no copy of your song sitting anywhere but your own machine."
+    },
+    {
+      "id": "free-limits",
+      "title": "What free covers, and where it stops: 30-second export and formats",
+      "body": "Free covers the whole workflow: adding a song, key detection, semitone or cent shifts, full-length preview, and export as MP3 or WAV. The free export is capped at 30 seconds and at standard MP3 quality; a paid plan lifts the cap so the full song comes out at MP3 320kbps or lossless WAV. That cap is the one place the free path stops, and it is where the upgrade is offered."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps: add a song, pick a key, export",
       "steps": [
         {
-          "title": "Add your song",
-          "body": "Drop an audio file onto the page or pick one from your device. It starts working straight away."
+          "title": "Add a song",
+          "body": "Drop an MP3 or WAV on the page, or pick one from your device. It loads and starts working straight away."
         },
         {
-          "title": "The key is detected for you",
-          "body": "Key detection reads the song and shows the key it hears, so you know where you are starting from before you move."
+          "title": "Pick a key",
+          "body": "The key is detected for you. Then shift by semitones, fine-tune by cents, or choose the target key directly and preview against the original."
         },
         {
-          "title": "Choose the new key",
-          "body": "Shift by up to 12 semitones up or down, fine-tune by cents, or pick the target key you want directly. A semitone key chart shows what each shift means for singers."
-        },
-        {
-          "title": "Preview, then export",
-          "body": "Compare the original and the changed version as you listen. When it sits right in your range, export an MP3 or WAV, with the mp3 wav export keeping tempo and length untouched."
+          "title": "Export",
+          "body": "Download the changed version as MP3 or WAV. The tempo and the length stay exactly as they were."
         }
       ]
     },
     {
-      "id": "why-this-one",
-      "title": "Why this one",
-      "body": "Pitch changes without changing speed. Move a song up or down in semitones and the tempo and length stay the same. The file is not uploaded: it stays in your browser, and nothing is sent to a server."
+      "id": "semitone-table",
+      "title": "Change the key, not the tempo: semitone reference",
+      "body": "Each semitone is one step on the key chart, and the speed never moves with it. Common moves: +1 for a track that sits a little low, +2 to lift a whole song into a higher voice, -2 to bring a high original down to a comfortable range, +12 for a full octave. Pick the step that fits the voice you are singing with, not the one that fits the original singer."
     },
     {
-      "id": "who-uses",
-      "title": "Who uses it",
-      "items": [
-        {
-          "title": "Singers",
-          "body": "Move a backing track into the key that fits your voice. Vocal range practice starts with a song you can actually sing, not one you strain through. Pitch Changer makes that rehearsal copy in the browser, so the take you practise with is the file you already have."
-        },
-        {
-          "title": "Karaoke nights",
-          "body": "Bring a karaoke backing track down a few semitones when the original sits too high, and the whole room stays on key."
-        },
-        {
-          "title": "Guitarists",
-          "body": "Match a recording to your tuning instead of retuning or learning a new shape, with the groove exactly as played."
-        },
-        {
-          "title": "Teachers and students",
-          "body": "Play a piece in a comfortable key for the level you teach, then move it back for the original."
-        }
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "What to expect",
-      "items": [
-        {
-          "title": "Big shifts get rough",
-          "body": "Shifts of a few semitones sound clean on most recordings. Push a full mix 8 or more semitones and the processing starts to leave artifacts; smaller moves keep the sound natural. Pitch Changer is built around that limit: preview the result before you export, and keep the big moves for songs that survive them."
-        },
-        {
-          "title": "It runs on your device",
-          "body": "Browser audio processing means your computer or phone does the work. Long files need a machine with room to spare, and a phone is slower than a desktop."
-        },
-        {
-          "title": "The whole mix shifts",
-          "body": "The tool changes every part of the song together, voice and instruments alike. It does not separate stems or shift the vocal alone."
-        },
-        {
-          "title": "Free to export",
-          "body": "Every step above works free, including export. Paid plans add more monthly exports for people who change keys often; the prices live on the pricing page. A pitch changer you can finish without an account is the point of the free path."
-        }
-      ]
+      "id": "try-the-tool",
+      "title": "Back to the tool and try it once",
+      "body": "Add your song at the top of this page, choose a key, and listen to the changed version straight away. When the preview sits right, export it free."
     }
   ],
   "faq": [
