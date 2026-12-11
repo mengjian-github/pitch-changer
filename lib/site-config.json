@@ -244,9 +244,9 @@
   ],
   "nav": [
     {
-      "label": "Key chart",
-      "href": "/"
-    },
+    "label": "Key chart",
+    "href": "/semitone-key-chart/"
+  },
     {
       "label": "Pricing",
       "href": "/pricing/"
