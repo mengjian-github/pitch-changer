@@ -52,7 +52,7 @@ main.wine { width: 100%; max-width: none; margin: 0; padding: 0; }
 .stage, .band { padding-top: 16px; padding-bottom: 32px; }
 main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .stage-inner, .band-inner { width: 100%; max-width: none; margin: 0; padding: 0; box-sizing: border-box; }
-p.updated { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); box-sizing: border-box; }
+p.updated { max-width: 1120px; box-sizing: border-box; }
 	.back-to-tool { text-align: left; display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; padding-bottom: 32px; }
 	.back-to-tool a + a::before { content: "·"; margin-right: 24px; color: var(--secondary); }
 .site-header .inner { height: 64px; display: flex; align-items: center; gap: 28px; }
