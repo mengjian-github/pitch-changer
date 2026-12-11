@@ -51,6 +51,7 @@ main.wine { width: 100%; max-width: none; margin: 0; padding: 0; }
 .stage, .band { padding-top: 16px; padding-bottom: 32px; }
 main.page { width: 100%; max-width: none; margin: 0; padding: 32px 0 64px; }
 .stage-inner, .band-inner { width: 100%; max-width: none; margin: 0; padding: 0; box-sizing: border-box; }
+main > .band-inner { width: min(var(--content), 100%); max-width: none; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
 p.updated { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); box-sizing: border-box; }
 	.back-to-tool { text-align: left; display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; padding-bottom: 32px; }
 	.back-to-tool a + a::before { content: "·"; margin-right: 24px; color: var(--secondary); }
@@ -162,6 +163,37 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 .progress-track { height: 8px; background: #3A0E20; border-radius: 4px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); }
 .error { color: #FFD0C2; }
+/* Footer columns */
+.foot-col { min-width: 0; }
+.foot-col ul { list-style: none; margin: 0; padding: 0; }
+.foot-title { font-family: var(--heading-font); font-weight: 600; font-size: 18px; color: var(--text); margin: 0 0 8px; }
+
+/* Pricing buy areas */
+.plan-buy { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.plan-buy .btn, .plan-buy .btn-primary { width: 100%; min-width: 0; }
+.pack-row { background: var(--surface); border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pack-row p { margin: 0; }
+.offer-terms { font-size: 13px; color: var(--secondary); margin: 4px 0 0; }
+.offer-terms summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--secondary); }
+.btn-line { min-height: 44px; padding: 0 20px; border-radius: 8px; border: 2px solid var(--secondary); background: transparent; color: var(--text); font: 600 16px/1 var(--font); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.btn-line:hover { border-color: var(--text); background: #5C1830; }
+.btn-line:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Tool area */
+.drop-hint { color: var(--secondary); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.transport { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 12px; }
+.transport .seek { flex: 1 1 260px; min-width: 0; }
+.format-read { font-size: 14px; color: var(--secondary); margin: 8px 0 0; }
+.choose select { font: 16px/1.4 var(--font); color: var(--text); background: #3A0E20; border: 2px solid var(--secondary); border-radius: 8px; padding: 10px 12px; min-height: 44px; }
+.choose select:focus-visible { outline: 3px solid var(--accent); }
+.local-note { font-size: 14px; color: var(--secondary); margin: 12px 0 0; }
+.ab { display: flex; gap: 8px; }
+.ab .btn { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.k { display: inline-block; background: #3A0E20; border: 1px solid var(--secondary); border-radius: 6px; padding: 1px 6px; font-size: 13px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--text); }
+
+/* Any block sitting directly under main joins the content column */
+main > * { width: min(var(--content), 100%); margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+
 @media (max-width: 480px) {
   .site-header .inner { gap: 12px; }
   .header-end { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; flex: 1 1 auto; }
@@ -177,6 +209,7 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-height: 44px; min-width: 44px; border: 2px solid var(--accent); background: transparent; color: var(--text); border-radius: 8px; margin-left: auto; flex: 0 0 44px; }
   h1 { font-size: 32px; }
   .drop { flex-direction: column; align-items: stretch; }
+  .pack-row { flex-direction: column; align-items: stretch; }
   .btn-primary, .capability-actions .btn-primary { min-width: 0; width: 100%; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
