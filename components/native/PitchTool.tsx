@@ -173,6 +173,8 @@ export function PitchTool({ ui }: PitchToolProps) {
     setBadAudio(false);
     sourceRef.current = null;
     recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool" });
+    // The visitor starts the tool here: task_start is owed from this moment, not from the tune press.
+    if (!currentAttempt()) beginAttempt("pitch-shift", { fmt: format });
     const pending = (async (): Promise<AudioBuffer | null> => {
       const bytes = await file.arrayBuffer();
       const ctx = new AudioContext();
@@ -228,7 +230,7 @@ export function PitchTool({ ui }: PitchToolProps) {
     setPhase("working");
     setProgress(2);
     setError("");
-    const attempt = beginAttempt("pitch-shift", { fmt: format });
+    const attempt = currentAttempt() ?? beginAttempt("pitch-shift", { fmt: format });
     const rate = source.sampleRate;
     const leftIn = source.getChannelData(0);
     const rightIn = source.numberOfChannels > 1 ? source.getChannelData(1) : leftIn;
