@@ -61,8 +61,25 @@ function flush() {
     })),
   });
   const url = "/api/_site/events";
-  if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "application/json" }))) return;
-  void fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => undefined);
+  // A failed store (rate_limited, 5xx, offline) is retried after a pause with the same events, never dropped
+  // silently: a lost visit/export/checkout is invisible on both sides.
+  const send = (retriesLeft: number) => {
+    if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "application/json" }))) return;
+    void fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true })
+      .then((response) => {
+        if (!response.ok && retriesLeft > 0 && !flushTimer) {
+          queue.unshift(...batch);
+          flushTimer = window.setTimeout(flush, Math.min(30_000, 5_000 * (4 - retriesLeft)));
+        }
+      })
+      .catch(() => {
+        if (retriesLeft > 0 && !flushTimer) {
+          queue.unshift(...batch);
+          flushTimer = window.setTimeout(flush, Math.min(30_000, 5_000 * (4 - retriesLeft)));
+        }
+      });
+  };
+  send(3);
 }
 
 /** Report one event at the moment it happens. Never call this from a page load. */

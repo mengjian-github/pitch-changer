@@ -76,7 +76,10 @@ export async function handleApi(request, env) {
 
 const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use"]);
 const EVENT_NAME = /^[a-z][a-z0-9_]{0,63}$/;
-const MAX_EVENTS_PER_VISIT = 30;
+// 120: a full visitor journey is ~15 events, but QA and the platform's re-checks browse from one shared
+// runner IP, and a cap it can cross in one run silently drops the visit, export and checkout events of a
+// real run (the preview record was missing exactly those). Still caps abuse.
+const MAX_EVENTS_PER_VISIT = 120;
 
 function eventId(prefix = "evt_") {
   const bytes = new Uint8Array(8);
