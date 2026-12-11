@@ -317,6 +317,40 @@ export async function grantBuyerSession(env, email) {
   return cookie(SESSION_COOKIE, token, SESSION_TTL_SECONDS);
 }
 
+/**
+ * A guest who paid without an account has entitlements bound to
+ * `buyer:<payment email>` (recordPurchase). Signing in with that email —
+ * Google or any provider — moves them onto the signed-in account
+ * (`google:<sub>`), so the purchase is recoverable on another device.
+ */
+export async function claimGuestEntitlements(env, sub, email) {
+  if (!env.DB || !sub || !email) return;
+  const guest = `buyer:${String(email).toLowerCase()}`;
+  const accountId = `google:${String(sub).slice(0, 200)}`;
+  if (guest === accountId) return;
+  try {
+    await ensureSchema(env);
+    const own = await env.DB
+      .prepare("SELECT account_id FROM export_subscriptions WHERE account_id = ?")
+      .bind(accountId)
+      .first()
+      .catch(() => null);
+    if (own?.account_id) {
+      // The account already holds a subscription: the guest row adds nothing.
+      await env.DB.prepare("DELETE FROM export_subscriptions WHERE account_id = ?").bind(guest).run();
+    } else {
+      await env.DB
+        .prepare("UPDATE export_subscriptions SET account_id = ? WHERE account_id = ?")
+        .bind(accountId, guest)
+        .run();
+    }
+    await env.DB
+      .prepare("UPDATE export_pack_grants SET account_id = ? WHERE account_id = ?")
+      .bind(accountId, guest)
+      .run();
+  } catch { /* entitlement tables not ready: keep sign-in working */ }
+}
+
 async function startSession(env, returnTo, clearOauth, sub, email) {
   const token = randomHex(32);
   const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString();
@@ -330,6 +364,11 @@ async function startSession(env, returnTo, clearOauth, sub, email) {
     expiresAt,
     new Date().toISOString(),
   ).run();
+  // A guest purchase binds its entitlement to `buyer:<payment email>`. Signing
+  // in is how the buyer recovers it (owner ask): entitlements held under the
+  // payment email move to this account, so the plan follows the visitor
+  // across devices and browsers.
+  if (email) await claimGuestEntitlements(env, sub, email);
   return redirectTo(withQuery(returnTo, "signed_in", "1"), [
     clearOauth,
     cookie(SESSION_COOKIE, token, SESSION_TTL_SECONDS),

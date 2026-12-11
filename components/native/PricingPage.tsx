@@ -78,6 +78,7 @@ export function PricingPage({ config }: NativeRouteProps) {
         <h2>Manage or cancel</h2>
         <p>
           Subscribers cancel or update a card in the billing portal; the question below explains what cancelling changes.
+          Bought without signing in? Your plan is saved against the email you paid with — sign in with that email (Google) on any device and your purchase comes back.
         </p>
         <a className="btn btn-line" href="/api/pay/portal" data-shipsite-billing-portal>
           Manage or cancel subscription
