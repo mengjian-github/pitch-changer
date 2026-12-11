@@ -68,7 +68,7 @@ export function PricingPage({ config }: NativeRouteProps) {
         <p className="lede">{renderCopy(page.heroText)}</p>
       </section>
       <PriceView where="pricing_page" />
-      <section className="plans band-edge" aria-label={page.sections?.[0]?.title ?? "Plans"}>
+      <section id="plans" className="plans band-edge" aria-label={page.sections?.[0]?.title ?? "Plans"}>
         {TIERS.map((tier) => (
           <article key={tier.id} className={tier.recommended ? "tier recommended" : "tier"} data-shipsite-plan={tier.id}>
             {tier.recommended ? <span className="badge">{ui.recommended}</span> : null}
