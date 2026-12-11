@@ -19,9 +19,9 @@ const PACKS = [
   { id: "pack-10", name: "10-Export Pack", price: "$9.99 once", cta: "Buy 10 exports — $9.99 once" },
 ];
 
-function CheckoutLink({ plan, label }: { plan: string; label: string }) {
+function CheckoutLink({ plan, label, secondary }: { plan: string; label: string; secondary?: boolean }) {
   return (
-    <a className="btn btn-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
+    <a className={secondary ? "btn btn-line" : "btn btn-primary"} href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
       {label}
     </a>
   );
@@ -79,9 +79,9 @@ export function PricingPage({ config }: NativeRouteProps) {
             </ul>
             {tier.monthly ? (
               <div className="plan-buy">
-                <CheckoutLink plan={tier.monthly} label={tier.cta} />
+                <CheckoutLink plan={tier.monthly} label={tier.cta} secondary={!tier.recommended} />
                 {tier.id === "pro" ? <details className="offer-terms"><summary>Offer terms and limits</summary><p>{ui.offerTerms}</p></details> : null}
-                {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly — ${tier.id === "pro" ? "$49 a year" : "$119 a year"}`} /> : null}
+                {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly — ${tier.id === "pro" ? "$49 a year" : "$119 a year"}`} secondary /> : null}
                 {tier.id === "pro" ? <p className="offer-terms">About $4.08/mo · save 18% · billed $49 yearly</p> : null}
               </div>
             ) : (
@@ -101,7 +101,7 @@ export function PricingPage({ config }: NativeRouteProps) {
             <article key={pack.id} data-shipsite-plan={pack.id}>
               <h3>{pack.name}</h3>
               <p className="price"><strong>{pack.price}</strong></p>
-              <CheckoutLink plan={pack.id} label={pack.cta} />
+              <CheckoutLink plan={pack.id} label={pack.cta} secondary />
             </article>
           ))}
         </div>

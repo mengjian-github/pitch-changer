@@ -422,7 +422,11 @@ export function PitchTool({ ui }: PitchToolProps) {
         {error ? <p className="tool-error" role="alert">{error}</p> : null}
         {checkoutNote ? <p className="limit-note" role="status">{checkoutNote}</p> : null}
         {limitHit && phase !== "done" ? (
-          <p className="limit-note" role="status">{ui.limitTitle} {ui.limitWorkaround}</p>
+          <div className="limit-note" role="status" data-shipsite-moment="limit">
+            <p><strong>{ui.limitTitle}.</strong> {ui.limitWorkaround}</p>
+            <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
+            <p className="offer-terms">{ui.offerTerms}</p>
+          </div>
         ) : null}
 
         <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"} hidden={phase !== "done"}>

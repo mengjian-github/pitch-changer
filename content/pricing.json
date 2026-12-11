@@ -105,10 +105,10 @@
           {
             "cells": [
               "Pro",
-              "See the Pro card",
-              "See the Pro card",
+              "30 exports a month",
+              "60 min / 200 MB",
               "MP3 320kbps + lossless WAV",
-              "See the Pro card"
+              "$4.99/mo — $1 first month"
             ],
             "status": "working",
             "recordKey": "pricing-pro",
@@ -117,8 +117,8 @@
           {
             "cells": [
               "Pro yearly",
-              "See the Pro card",
-              "See the Pro card",
+              "30 exports a month",
+              "60 min / 200 MB",
               "MP3 320kbps + lossless WAV",
               "$49/yr"
             ],
@@ -129,8 +129,8 @@
           {
             "cells": [
               "Studio",
+              "120 exports a month",
               "See the Studio card",
-              "See the Pro card",
               "MP3 320kbps + lossless WAV",
               "$12/mo"
             ],
@@ -141,8 +141,8 @@
           {
             "cells": [
               "Studio yearly",
+              "120 exports a month",
               "See the Studio card",
-              "See the Pro card",
               "MP3 320kbps + lossless WAV",
               "$119/yr"
             ],
@@ -153,10 +153,10 @@
           {
             "cells": [
               "3-Export Pack",
-              "3 total, never expire",
-              "See the Pro card",
+              "3 exports, never expire",
+              "See the Studio card",
               "MP3 320kbps + lossless WAV",
-              "$3.99 once"
+              "3 total · $3.99 once"
             ],
             "status": "working",
             "recordKey": "pricing-pack-3",
@@ -165,10 +165,10 @@
           {
             "cells": [
               "10-Export Pack",
-              "10 total, never expire",
-              "See the Pro card",
+              "10 exports, never expire",
+              "See the Studio card",
               "MP3 320kbps + lossless WAV",
-              "$9.99 once"
+              "10 total · $9.99 once"
             ],
             "status": "working",
             "recordKey": "pricing-pack-10",

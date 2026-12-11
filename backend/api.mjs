@@ -259,10 +259,10 @@ async function plan(request, env) {
   const used = await monthlyUsed(env, owner, monthNow());
   const planLimits = {
     free: { limits: { exports_per_month: LIMITS.free.exports, max_file_minutes: LIMITS.free.max_minutes, max_file_mb: LIMITS.free.max_bytes === null ? null : Math.round(LIMITS.free.max_bytes / 1048576), export_quality: `MP3 ${LIMITS.free.mp3_kbps}kbps`, batch_files: LIMITS.free.batch_max, key_bpm_detection: true } },
-    pro: { limits: { exports_per_month: LIMITS.pro.exports, max_file_minutes: LIMITS.pro.max_minutes, max_file_mb: Math.round(LIMITS.pro.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.pro.batch_max, key_bpm_detection: true } },
-    studio: { limits: { exports_per_month: LIMITS.studio.exports, max_file_minutes: LIMITS.studio.max_minutes, max_file_mb: Math.round(LIMITS.studio.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.studio.batch_max, key_bpm_detection: true } },
-    "pack-3": { limits: { exports: 3, subscription: false } },
-    "pack-10": { limits: { exports: 10, subscription: false } },
+    pro: { limits: { exports_per_month: LIMITS.pro.exports, max_file_minutes: LIMITS.pro.max_minutes, max_file_mb: Math.round(LIMITS.pro.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.pro.batch_max, key_bpm_detection: true, automatic_key_bpm_detection: true } },
+    studio: { limits: { exports_per_month: LIMITS.studio.exports, max_file_minutes: LIMITS.studio.max_minutes, max_file_mb: Math.round(LIMITS.studio.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.studio.batch_max, key_bpm_detection: true, automatic_key_bpm_detection: true } },
+    "pack-3": { limits: { exports: 3, subscription: false, no_subscription: true, exports_expire: false } },
+    "pack-10": { limits: { exports: 10, subscription: false, no_subscription: true, exports_expire: false } },
   };
   return json({
     tier,

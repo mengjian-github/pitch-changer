@@ -223,6 +223,9 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
     metadata,
     line_items: [{ price: entry.priceId, quantity: 1 }],
     after_expiration: { recovery: { enabled: "true" } },
+    // Recovery emails need a consent state to read; a session left open should not stay recoverable for a day.
+    consent_collection: { promotions: "auto" },
+    expires_at: Math.floor(Date.now() / 1000) + 7200,
   };
   if (email) body.customer_email = email;
   if (plan.interval) body.subscription_data = { metadata };
