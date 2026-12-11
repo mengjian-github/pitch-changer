@@ -10,6 +10,7 @@
   --content: 1120px;
   --gap: 48px;
 }
+*, *::before, *::after { box-sizing: border-box; }
 html { background: var(--background); color: var(--text); }
 body { margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.6; background: var(--background); color: var(--text); }
 h1 { font-family: var(--heading-font); font-weight: 600; font-size: 44px; line-height: 1.05; text-wrap: balance; margin: 0 0 8px; }

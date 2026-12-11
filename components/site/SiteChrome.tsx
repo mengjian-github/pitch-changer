@@ -2,49 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Header, Brand } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { recordPageView } from "@/lib/events";
 import { AccountArea } from "@/components/AccountArea";
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname() || "/";
   const path = currentPath || pathname;
-  useEffect(() => {
-    recordPageView();
-  }, [path]);
   const links = config.nav ?? [];
   return (
     <>
-    <a className="skip" href="#content">{t.skip}</a>
-    <header className="site-header">
-      <div className="inner">
-        <Link href="/" className="brand" aria-label={config.brandName}>
-          {config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : null}
-          <span>{config.brandName}</span>
-        </Link>
-        <nav className="nav-links" aria-label="Primary">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
-          ))}
-        </nav>
-        <div className="header-account"><AccountArea /></div>
-        <button type="button" className="menu-btn" aria-expanded={open} aria-label={open ? t.menuClose : t.menuOpen} onClick={() => setOpen((v) => !v)}>
-          {open ? "✕" : "☰"}
-        </button>
-      </div>
-      {open ? (
-        <div className="phone-menu">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
-          ))}
-          <AccountArea layout="list" />
-        </div>
-      ) : null}
-    </header>
+      <a className="skip" href="#content">{t.skip}</a>
+      <Header
+        brand={<Brand name={config.brandName} logo={config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : undefined} />}
+        links={links.map((l) => (
+          <Link key={l.href} href={l.href} aria-current={l.href === path ? "page" : undefined}>{l.label}</Link>
+        ))}
+        actions={<AccountArea />}
+        menuLabel={t.menuOpen}
+      />
     </>
   );
 }
