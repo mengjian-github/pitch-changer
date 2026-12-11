@@ -28,6 +28,38 @@ function CheckoutLink({ plan, label }: { plan: string; label: string }) {
   );
 }
 
+function SectionBlock({ section }: { section: PageContent["sections"] extends (infer S)[] | undefined ? S : never }) {
+  return (
+    <section key={section.id} id={section.id} className="prose-block">
+      <h2>{section.title}</h2>
+      {section.table ? (
+        <div className="chart-scroll">
+          <table className="key-chart">
+            <caption>{section.table.caption}</caption>
+            <thead>
+              <tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row, index) => (
+                <tr key={index}>
+                  {row.cells.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      {section.body ? <p>{renderCopy(section.body)}</p> : null}
+      {section.items?.map((item) => (
+        <div key={item.title} className="item">
+          <h3>{item.title}</h3>
+          <p>{renderCopy(item.body)}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function PricingPage({ config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   return (
@@ -60,6 +92,9 @@ export function PricingPage({ config }: NativeRouteProps) {
           </article>
         ))}
       </section>
+      {(page.sections ?? []).filter((section) => section.id === "compare").map((section) => (
+        <SectionBlock key={section.id} section={section} />
+      ))}
       <section className="packs">
         <h2>Export packs</h2>
         <p>One-time export packs sit beside the plans: no subscription, and pack exports never expire. Each pack has its own checkout. The free tool works today.</p>
@@ -80,21 +115,25 @@ export function PricingPage({ config }: NativeRouteProps) {
           Subscribers cancel or update a card in the billing portal; the question below explains what cancelling changes.
           Bought without signing in? Your plan is saved against the email you paid with — sign in with that email (Google) on any device and your purchase comes back.
         </p>
+        <figure className="no-upload-flow">
+          <svg viewBox="0 0 640 96" role="img" aria-label="Pay with your email, and sign in with that email later on any device to bring the plan back">
+            <rect className="fb" x="2" y="23" width="170" height="50" rx="10" />
+            <text x="87" y="53" textAnchor="middle">pay with your email</text>
+            <path className="fa" d="M178 48h40m-8-6 8 6-8 6" />
+            <rect className="fb" x="224" y="23" width="180" height="50" rx="10" />
+            <text x="314" y="53" textAnchor="middle">plan saved to that email</text>
+            <path className="fa" d="M410 48h40m-8-6 8 6-8 6" />
+            <rect className="fb" x="456" y="23" width="182" height="50" rx="10" />
+            <text x="547" y="53" textAnchor="middle">sign in → plan returns</text>
+          </svg>
+          <figcaption className="flow-none">Bought without an account? The payment email is your account.</figcaption>
+        </figure>
         <a className="btn btn-line" href="/api/pay/portal" data-shipsite-billing-portal>
           Manage or cancel subscription
         </a>
       </section>
-      {(page.sections ?? []).map((section) => (
-        <section key={section.id} id={section.id} className="prose-block">
-          <h2>{section.title}</h2>
-          {section.body ? <p>{renderCopy(section.body)}</p> : null}
-          {section.items?.map((item) => (
-            <div key={item.title} className="item">
-              <h3>{item.title}</h3>
-              <p>{renderCopy(item.body)}</p>
-            </div>
-          ))}
-        </section>
+      {(page.sections ?? []).filter((section) => section.id !== "compare").map((section) => (
+        <SectionBlock key={section.id} section={section} />
       ))}
       {page.faq && page.faq.length > 0 ? (
         <section className="faq">

@@ -27,7 +27,7 @@
     {
       "id": "no-upload",
       "title": "No upload: the file stays on your device",
-      "body": "The audio is decoded and re-encoded in your browser with the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Nothing is sent to a server, so there is no upload step, no waiting queue and no copy of your song sitting anywhere but your own machine. The shift keeps tempo unchanged: the song comes out the same speed and the same length."
+      "body": "The audio is decoded and re-encoded in your browser with the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Nothing is sent to a server, so there is no upload step, no waiting queue and no copy of your song sitting anywhere but your own machine. The shift is built to keep tempo unchanged: the song comes out the same speed and the same length."
     },
     {
       "id": "free-limits",
@@ -55,7 +55,7 @@
     {
       "id": "semitone-table",
       "title": "Change the key, not the tempo: semitone reference",
-      "body": "To change a song's key, each semitone is one step on the key chart, and the speed never moves with it. Common moves: +1 for a track that sits a little low, +2 to lift a whole song into a higher voice, -2 to bring a high original down to a comfortable range, +12 for a full octave. Pick the step that fits the voice you are singing with, not the one that fits the original singer. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
+      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Common moves: +1 for a track that sits a little low, +2 to lift a whole song into a higher voice, -2 to bring a high original down to a comfortable range, +12 for a full octave. Pick the step that fits the voice you are singing with, not the one that fits the original singer. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
     },
     {
       "id": "try-the-tool",

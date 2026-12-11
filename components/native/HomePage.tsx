@@ -61,11 +61,16 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {section.id === "no-upload" ? (
                 <figure className="no-upload-flow">
-                  <div className="flow-row" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
-                    <span>Your browser</span>
-                    <span>decode → shift key → encode</span>
-                    <span>saved file</span>
-                  </div>
+                  <svg viewBox="0 0 640 96" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
+                    <rect className="fb" x="2" y="23" width="150" height="50" rx="10" />
+                    <text x="77" y="53" textAnchor="middle">Your browser</text>
+                    <path className="fa" d="M158 48h34m-8-6 8 6-8 6" />
+                    <rect className="fb" x="198" y="23" width="244" height="50" rx="10" />
+                    <text x="320" y="53" textAnchor="middle">decode → shift key → encode</text>
+                    <path className="fa" d="M448 48h34m-8-6 8 6-8 6" />
+                    <rect className="fb" x="488" y="23" width="150" height="50" rx="10" />
+                    <text x="563" y="53" textAnchor="middle">saved file</text>
+                  </svg>
                   <figcaption className="flow-none">No server, no upload: nothing leaves this device.</figcaption>
                 </figure>
               ) : null}
