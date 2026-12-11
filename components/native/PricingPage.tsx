@@ -13,7 +13,6 @@ const TIERS = [
   { id: "pro", name: "Pro", price: "$1", period: "first month, then $4.99/month", href: "/api/pay/checkout?plan=pro", cta: "Get Pro — $1 first month, then $4.99/month", points: ["30 exports a month", "Whole song, up to 60 min / 200 MB", "MP3 320kbps and lossless WAV"], recommended: true, monthly: "pro", annual: "pro-annual" },
   { id: "studio", name: "Studio", price: "$12", period: "a month", href: "/api/pay/checkout?plan=studio", cta: "Get Studio — $12/month", points: ["120 exports a month", "Batch shifts", "Priority processing"], monthly: "studio", annual: "studio-annual" },
 ];
-const ENTRY = "Get Pro — $1 first month, then $4.99/month";
 
 const PACKS = [
   { id: "pack-3", name: "3-Export Pack", price: "$3.99 once", cta: "Buy 3 exports — $3.99 once" },
@@ -80,11 +79,10 @@ export function PricingPage({ config }: NativeRouteProps) {
             </ul>
             {tier.monthly ? (
               <div className="plan-buy">
-                <CheckoutLink plan="pro" label={ENTRY} />
+                <CheckoutLink plan={tier.monthly} label={tier.cta} />
                 {tier.id === "pro" ? <details className="offer-terms"><summary>Offer terms and limits</summary><p>{ui.offerTerms}</p></details> : null}
-                {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly`} /> : null}
+                {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly — ${tier.id === "pro" ? "$49 a year" : "$119 a year"}`} /> : null}
                 {tier.id === "pro" ? <p className="offer-terms">About $4.08/mo · save 18% · billed $49 yearly</p> : null}
-                {tier.id !== "pro" ? <CheckoutLink plan={tier.monthly} label={tier.cta} /> : null}
               </div>
             ) : (
               <a className="btn btn-primary" href={tier.href}>{tier.cta}</a>
@@ -103,7 +101,6 @@ export function PricingPage({ config }: NativeRouteProps) {
             <article key={pack.id} data-shipsite-plan={pack.id}>
               <h3>{pack.name}</h3>
               <p className="price"><strong>{pack.price}</strong></p>
-              <CheckoutLink plan="pro" label={ENTRY} />
               <CheckoutLink plan={pack.id} label={pack.cta} />
             </article>
           ))}
