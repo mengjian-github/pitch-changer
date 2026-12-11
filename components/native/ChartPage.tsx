@@ -15,6 +15,9 @@ function shiftFromC(index: number): number {
 }
 
 export function ChartPage({ config, content }: NativeRouteProps) {
+  const extraSections = (content.sections ?? []).filter(
+    (section) => section.id !== "how-to-read" && section.id !== "chart"
+  );
   return (
     <PageShell config={config} path="/semitone-key-chart/">
       <section className="page-head">
@@ -58,10 +61,21 @@ export function ChartPage({ config, content }: NativeRouteProps) {
           </table>
         </div>
       </section>
-      <section id="use-it" className="prose-block">
-        <h2>Use it on a song</h2>
-        <p>Find the key you sing in, note the semitone shift from the song&apos;s key, and open the <a href="/">pitch changer</a>. Set that shift, keep the tempo, and export. The file is processed in the browser and is not uploaded.</p>
-      </section>
+      {extraSections.map((section) => (
+        <section key={section.id} id={section.id} className="prose-block">
+          <h2>{section.title}</h2>
+          {section.body ? <p>{renderCopy(section.body)}</p> : null}
+          {section.items ? (
+            <ul className="plain-list">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}.</strong> {renderCopy(item.body)}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ))}
     </PageShell>
   );
 }

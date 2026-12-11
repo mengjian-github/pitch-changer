@@ -1,8 +1,8 @@
 {
   "title": "Semitone and key chart for singers",
-  "description": "A semitone key chart of all 12 major and minor keys, with the shift from C and the enharmonic spelling, so a singer can pick the new key before changing a song.",
+  "description": "A semitone key chart of all 12 major and minor keys, with the shift from C and the enharmonic spelling, so a singer can pick the new key before changing a song. Find the target key, set the semitones in the pitch changer in one step, keep the tempo, and export.",
   "h1": "Semitone and key chart for singers",
-  "heroText": "Every major and minor key, how many semitones it sits from C, and the other spelling of the same pitch. Pick the row, then change the song on the pitch changer.",
+  "heroText": "Every major and minor key, how many semitones it sits from C, and the other spelling of the same pitch. Pick the row, then change the song on the pitch changer in one step.",
   "primaryKeyword": "semitone key chart",
   "sections": [
     {
@@ -16,9 +16,46 @@
       "body": "Shift is the signed semitone distance from C. Positive is up, negative is down, and the pitch changer accepts any integer from −12 to +12."
     },
     {
-      "id": "use-it",
-      "title": "Use it on a song",
-      "body": "Find the key you sing in, note the semitone shift from the song's key, and open the [pitch changer](/). Set that shift, keep the tempo, and export. The file is processed in the browser and is not uploaded."
+      "id": "voice-ranges",
+      "title": "Which voice parts sit in which keys (bass to soprano)",
+      "body": "This key chart for singers pairs each voice part's usual range with the keys that keep the melody inside it. If you are wondering what key should I sing in, find your lowest and highest comfortable notes, then pick a key whose melody stays between them — these vocal range keys are where most songs sit comfortably for each voice.",
+      "items": [
+        {
+          "title": "Bass — about E2–E4",
+          "body": "C, D, E major and A minor keep most bass melodies off the ceiling."
+        },
+        {
+          "title": "Baritone — about A2–A4",
+          "body": "G, A and B♭ major sit the tune in the middle of the range."
+        },
+        {
+          "title": "Tenor — about C3–C5",
+          "body": "C, D, E♭ and E major leave the high notes reachable without strain."
+        },
+        {
+          "title": "Alto — about F3–F5",
+          "body": "F, G, A♭ and A major keep the tune around the speaking register."
+        },
+        {
+          "title": "Soprano — about C4–C6",
+          "body": "D♭, D, E♭ and F major carry the melody without pushing the top."
+        }
+      ]
+    },
+    {
+      "id": "two-examples",
+      "title": "From the song's key to the target key: two examples",
+      "body": "The shift is the gap between the song's key and the target key on the chart — count rows, sign and all. To shift a song's key down, the number is negative; up, positive.\n\n**Example 1 — G major to E major: −3.** The song sits in G and the singer is comfortable around E. Count down from G: F# (−1), F (−2), E (−3). Set the pitch changer to −3 semitones and the song lands in E at the same speed.\n\n**Example 2 — F major up to A♭ major: +3.** A chorus sits too low at F but the verse is fine. Count up from F: F# (−11 or, the short way, +1), G (+2), A♭ (+3). Set +3 and the chorus lifts into range while the whole track keeps its tempo and length."
+    },
+    {
+      "id": "one-step",
+      "title": "The tempo never changes: one step in the tool",
+      "body": "Once the chart gives you the number, it is one step to hear it: open the [pitch changer](/), set that semitone value (add cents if the voice sits between two keys), and play the preview against the original. The shift keeps the tempo and the length exactly as they were, and the file is processed in your browser, not uploaded. Export as MP3 or WAV when the key sits right."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Back to the tool",
+      "body": "Pick your row on the chart, [open the pitch changer](/), dial in the semitones and play the song back in its new key — you will know within seconds whether that is the key you sing in."
     }
   ]
 }

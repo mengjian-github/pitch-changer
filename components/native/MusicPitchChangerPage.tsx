@@ -6,6 +6,7 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
     id: string;
     title: string;
     body?: string;
+    type?: string;
     steps?: Array<{ title: string; body: string }>;
     items?: Array<{ title?: string; body?: string }>;
   }>;
@@ -26,7 +27,21 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
           </p>
         ) : null}
       </section>
-      {sections.map((section) => (
+      {sections.map((section) => {
+        if (section.type === "faq") {
+          return content.faq && content.faq.length > 0 ? (
+            <section key={section.id} id="faq" className="prose-block">
+              <h2>{content.faqTitle ?? "Questions"}</h2>
+              {content.faq.map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{renderCopy(item.answer)}</p>
+                </details>
+              ))}
+            </section>
+          ) : null;
+        }
+        return (
         <section key={section.id} id={section.id} className="prose-block">
           <h2>{section.title}</h2>
           {section.steps ? (
@@ -51,18 +66,8 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
           ) : null}
           {section.body ? <p>{renderCopy(section.body)}</p> : null}
         </section>
-      ))}
-      {content.faq && content.faq.length > 0 ? (
-        <section id="faq" className="prose-block">
-          <h2>Questions</h2>
-          {content.faq.map((item) => (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
-              <p>{renderCopy(item.answer)}</p>
-            </details>
-          ))}
-        </section>
-      ) : null}
+        );
+      })}
     </PageShell>
   );
 }

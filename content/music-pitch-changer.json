@@ -1,8 +1,8 @@
 {
   "title": "Music pitch changer — change a song's key online, free",
-  "description": "A free music pitch changer that shifts any song up or down in semitones in your browser. The tempo, length and words stay exactly as they are, and the file never leaves your device.",
+  "description": "A music pitch changer online: change pitch of music in your browser, semitone by semitone or by cents, hear it against the original, and export MP3 or WAV — same tempo, same length, nothing uploaded.",
   "h1": "Music pitch changer: shift any song's key online",
-  "heroText": "Upload a song, move the semitone slider and hear it in the new key — same tempo, same length, processed in your browser so nothing is uploaded to a server.",
+  "heroText": "A music pitch changer online that shifts a whole song up or down by semitones or fine cents, lets you compare it with the original, and exports MP3 or WAV — the speed and the length stay exactly as they were, and the file never leaves your device.",
   "primaryKeyword": "music pitch changer",
   "ctas": [
     {
@@ -19,78 +19,74 @@
   ],
   "sections": [
     {
-      "id": "what-it-does",
-      "title": "What a music pitch changer does",
-      "body": "A music pitch changer moves every note in a song up or down by whole semitones (and fine cents) while leaving the speed untouched. Singers use it to put a track in a key they can actually sing, instrumentalists use it to play along in a comfortable tuning, and DJs use it to line up the keys of two tracks. This one runs entirely in your browser: the audio is decoded, shifted and re-encoded on your own device, so the original file is never uploaded anywhere."
+      "id": "drop-in",
+      "title": "Drop your song in: MP3 or WAV starts right away",
+      "body": "This pitch shifter for songs takes a whole track, not a clip: drag an MP3 or a WAV file onto the tool, or pick it from a folder, and it opens on the spot. The decoding happens in your browser, so you see the song's name, length and waveform immediately and no copy of the file is uploaded to a server. No account, no install, no queue — you can go from a file on your desk to a song in a new key in under a minute."
     },
     {
       "id": "how-to-use",
-      "title": "How to change a song's pitch",
+      "title": "Three steps: add the song, choose the new key or semitones, export",
       "steps": [
         {
           "title": "Choose the song",
-        },\n        {\n          "title": "Choose the song",\n          "body": "Pick or drop an MP3 or WAV file. It opens locally — you will see its name and length in the tool."
+          "body": "Pick or drop an MP3 or WAV file. It opens locally — you will see its name and length in the tool."
         },
         {
-          "title": "Set the shift",
-          "body": "Move the semitone slider from −12 to +12; each step is one key on the piano. Use the cents slider for a fine nudge when you need to match a slightly off recording."
+          "title": "Choose the new key",
+          "body": "Move the semitone slider from −12 to +12; each step is one key on the piano. If you would rather think in key names, the [semitone and key chart](/semitone-key-chart/) gives you the number for the key you want."
         },
         {
-          "title": "Listen, then export",
-          "body": "Play the preview to hear the new key at the original tempo. Happy with it? Export the whole track as a high-quality WAV or MP3."
+          "title": "Export",
+          "body": "Play the preview to hear the song in its new key at the original tempo, compare it against the original, and export the track as WAV or MP3."
         }
       ]
     },
     {
-      "id": "how-many-semitones",
-      "title": "How many semitones to move",
-      "body": "Each semitone is one fret or one piano key. If you know the song's key and the key you want, the distance between them on the circle of keys is the shift to set. The [semitone and key chart](/semitone-key-chart/) lists all twelve keys with their shift from C, so you can read the number off instead of counting. Common cases: one key up is +1, a fourth down for a lower register is −5, and dropping a song an octave for practice is −12."
+      "id": "semitones-and-cents",
+      "title": "Semitones plus cents: fine-tune a song to the key the singer is comfortable in",
+      "body": "Whole semitones move a song from key to key — the change pitch of music move that puts a backing track inside a voice's range. When a key sits almost right but not quite — a recording tuned a little flat, or a voice that lands between two keys — the cents slider nudges the pitch in 100ths of a semitone, so you can sit a song exactly where the singer is comfortable instead of choosing between two keys that both strain. Set the semitones first, preview, then trim with cents until it sits."
     },
     {
-      "id": "who-uses",
-      "title": "Who uses a pitch changer",
-      "items": [
-        {
-          "title": "Singers",
-          "body": "Move a backing track into a range that suits your voice instead of straining or transposing by ear."
-        },
-        {
-          "title": "Instrumentalists and students",
-          "body": "Retune a recording to your instrument's key, or slow-free practice tracks into an easier key."
-        },
-        {
-          "title": "DJs and producers",
-          "body": "Line up the keys of two tracks for a mashup; pair this with a key finder for the source keys."
-        }
-      ]
+      "id": "tempo-preserved",
+      "title": "Pitch changes, speed does not: tempo and length stay as they were",
+      "body": "The one thing people check first about a pitch shifter for songs is whether the song slows down. Here it does not: the tool resamples the audio to the new pitch while keeping the sample count, so to pitch shift a song without changing speed is exactly what it does — a +3 semitone shift keeps the song at its original tempo, and the exported file has the same length to the second as the one you dropped in. Words, phrasing and groove are untouched."
     },
     {
-      "id": "quality",
-      "title": "Does changing the pitch hurt the sound?",
-      "body": "The tool shifts pitch without touching speed by resampling the audio to the new rate, so a small shift of a few semitones stays very close to the original sound, while very large shifts (a full octave or more) can thin the vocals. For best results keep the shift within a few semitones, work from the highest-quality source file you have, and export as WAV when you plan to edit the result further."
+      "id": "free-limits",
+      "title": "What free does: the 30-second export and the format edges",
+      "body": "Free covers the whole workflow in the browser: load any MP3 or WAV, shift it by any whole number of semitones between −12 and +12, fine-tune with cents, preview against the original, and export WAV or MP3 — free exports keep the first 30 seconds of the track. There is no account and nothing is uploaded, so the free tier costs nothing to run and shows no watermark."
     },
     {
-      "id": "free-and-private",
-      "title": "Free, and nothing is uploaded",
-      "body": "The tool is free to use and needs no account. Because the processing happens in your browser with Web Audio, your song never leaves your device — there is no upload progress to wait for and no copy of your file sitting on someone else's server."
+      "id": "faq",
+      "type": "faq"
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Back to the tool and try it once",
+      "body": "Reading about it is the slow way to know. [Open the pitch changer](/), drop one song in, move the slider a semitone or two and play it back — you will hear the new key at the original speed in seconds, and know straight away whether it is the right move for the voice you are working with."
     }
   ],
+  "faqTitle": "FAQ: does pitch shifting slow the song down, which formats, how does it sound",
   "faq": [
     {
-      "question": "Is this music pitch changer really free?",
-      "answer": "Yes. Changing the pitch of songs in your browser is free and needs no account; paid plans only add batch processing and high-quality full-track export for heavy use."
-    },
-    {
-      "question": "Will the tempo change when I shift the pitch?",
-      "answer": "No. The tool shifts pitch and tempo independently, so a +3 semitone change keeps the song at exactly its original speed and length."
+      "question": "Will the song slow down or change length after I change the pitch?",
+      "answer": "No. The tool shifts pitch and tempo independently, so a +3 semitone change keeps the song at exactly its original speed, and the export is the same length as the original file."
     },
     {
       "question": "Which file formats can I use?",
-      "answer": "MP3 and WAV both work. Export is available as WAV or MP3."
+      "answer": "MP3 and WAV both work as input, and you can export the shifted track as WAV or MP3. The audio is decoded and re-encoded in your browser."
+    },
+    {
+      "question": "Does changing the pitch hurt the sound?",
+      "answer": "A shift of a few semitones stays very close to the original sound; very large shifts (a full octave or more) can thin the vocals. Keep the shift within a few semitones, start from the highest-quality source file you have, and export as WAV when you plan to edit the result further."
+    },
+    {
+      "question": "Is this music pitch changer really free?",
+      "answer": "Yes. Changing the pitch of songs in your browser is free and needs no account: every semitone value, the cents fine-tune and the preview all work free, and free exports keep the first 30 seconds of the track."
     },
     {
       "question": "How do I know which semitone value to set?",
-      "answer": "Check the song's key with a key finder, then read the shift you need from the semitone and key chart — or just slide by ear and preview until it sits right."
+      "answer": "Check the song's key with a key finder, then read the shift you need from the [semitone and key chart](/semitone-key-chart/) — or just slide by ear and preview until it sits right."
     }
   ]
 }

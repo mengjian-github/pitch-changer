@@ -71,6 +71,7 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  faqTitle?: string;
   /** Short note shown under the tool, not in the first-screen explanation. */
   limitsNote?: string;
   ctas: PageCta[];
