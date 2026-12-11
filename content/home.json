@@ -54,15 +54,15 @@
       "steps": [
         {
           "title": "Add a song",
-          "body": "Drop an MP3 or WAV on the page, or pick one from your device. It loads and starts working straight away."
+          "body": "Drop an MP3 or WAV on the page above. It loads and starts working straight away."
         },
         {
           "title": "Pick a key",
-          "body": "The key is detected for you. Hear the changed version next to the original before you commit to an export."
+          "body": "The key is detected for you, so you know your starting point before you move."
         },
         {
           "title": "Export",
-          "body": "Download the changed version as MP3 or WAV. The tempo and the length stay exactly as they were."
+          "body": "Download the changed version as MP3 or WAV, with the tempo and the length exactly as they were."
         }
       ]
     },
@@ -75,21 +75,6 @@
       "id": "pitch-only",
       "title": "Pitch only, speed untouched: why there is no chipmunk effect here",
       "body": "Many a free audio pitch changer speeds the track up or down along with the key, so a song shifted up two or three semitones comes back with a chipmunk voice. This online pitch changer keeps pitch and time separate: the semitone shift moves only the key, and the tempo, the length and the rhythm stay exactly as they were. Change the pitch of an MP3 by +4 and the drums still land where they landed. That is the whole point of changing key rather than scrubbing speed — for sing-alongs, rehearsal tracks, karaoke backing and mashups, a chipmunk or a slow-motion take is not usable."
-    },
-    {
-      "id": "how-many-semitones",
-      "title": "How many semitones: pick by ear (with the semitone and key chart)",
-      "body": "Start from what you hear, not from a formula. +1 or +2 suits a song that sits slightly low for your voice; −2 or −3 brings a high original down into a comfortable range; +5 or +7 moves a whole verse into a different colour; +12 is a clean octave. Sing a line of the melody over the A/B preview — if the top note strains, take the shift down a semitone. When you want the exact key name instead of a feel, use the [semitone and key chart](/semitone-key-chart/): it maps every semitone count to the resulting major and minor key, so you can go from \"two up\" straight to \"E minor from D minor\"."
-    },
-    {
-      "id": "online-vs-desktop",
-      "title": "Online pitch changing vs desktop software: no install, no upload",
-      "body": "A desktop audio pitch changer asks for an installer, an account and often a subscription before you hear a single shifted note, and every file still travels to wherever the processing runs. Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow with a 30-second export; paid lifts the cap for full-length, high-quality output. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download."
-    },
-    {
-      "id": "try-the-tool",
-      "title": "Back to the tool and try it once",
-      "body": "Add your song at the top of this page, choose a key, and listen to the changed version straight away. When the preview sits right, export it free."
     },
     {
       "id": "faq-upload-format",
@@ -116,6 +101,21 @@
           "a": "Up to ±12 semitones (a full octave either way), with cent-level fine-tuning in between, or pick the target key directly and the tool sets the shift for you."
         }
       ]
+    },
+    {
+      "id": "how-many-semitones",
+      "title": "How many semitones: pick by ear (with the semitone and key chart)",
+      "body": "Start from what you hear, not from a formula. +1 or +2 suits a song that sits slightly low for your voice; −2 or −3 brings a high original down into a comfortable range; +5 or +7 moves a whole verse into a different colour; +12 is a clean octave. Sing a line of the melody over the A/B preview — if the top note strains, take the shift down a semitone. When you want the exact key name instead of a feel, use the [semitone and key chart](/semitone-key-chart/): it maps every semitone count to the resulting major and minor key, so you can go from \"two up\" straight to \"E minor from D minor\"."
+    },
+    {
+      "id": "online-vs-desktop",
+      "title": "Online pitch changing vs desktop software: no install, no upload",
+      "body": "A desktop audio pitch changer asks for an installer, an account and often a subscription before you hear a single shifted note, and every file still travels to wherever the processing runs. Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow with a 30-second export; paid lifts the cap for full-length, high-quality output. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download."
+    },
+    {
+      "id": "try-the-tool",
+      "title": "Back to the tool and try it once",
+      "body": "Add your song at the top of this page, choose a key, and listen to the changed version straight away. When the preview sits right, export it free."
     }
   ],
   "faq": [
