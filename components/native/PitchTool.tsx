@@ -374,26 +374,29 @@ export function PitchTool({ ui }: PitchToolProps) {
             <label><input type="radio" name="format" value="wav" checked={format === "wav"} onChange={() => setFormat("wav")} /> {ui.wav}</label>
           </div>
         </div>
-        <div className="shift-row">
-          <label className="semitone-label" htmlFor="target-key">{ui.targetKey}</label>
-          <select
-            id="target-key"
-            data-tool-input="targetKey"
-            value={targetKey}
-            onChange={(e) => {
-              const next = e.target.value;
-              setTargetKey(next);
-              if (!next || keyLabel === "—") return;
-              const delta = semitonesBetween(keyLabel, next);
-              if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
-            }}
-          >
-            <option value="">{ui.targetNone}</option>
-            {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].map((note) => (
-              <option key={note} value={`${note} major`}>{note} major</option>
-            ))}
-          </select>
-        </div>
+        <details className="more-options">
+          <summary>More options</summary>
+          <div className="shift-row">
+            <label className="semitone-label" htmlFor="target-key">{ui.targetKey}</label>
+            <select
+              id="target-key"
+              data-tool-input="targetKey"
+              value={targetKey}
+              onChange={(e) => {
+                const next = e.target.value;
+                setTargetKey(next);
+                if (!next || keyLabel === "—") return;
+                const delta = semitonesBetween(keyLabel, next);
+                if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
+              }}
+            >
+              <option value="">{ui.targetNone}</option>
+              {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].map((note) => (
+                <option key={note} value={`${note} major`}>{note} major</option>
+              ))}
+            </select>
+          </div>
+        </details>
 
         {hasFile ? (
           <div className="capability-actions">

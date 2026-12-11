@@ -44,12 +44,6 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
-            <nav className="on-this-page" aria-label="On this page">
-              <a href="#who-uses">Who uses it</a>
-              <a href="#how-it-works">How it works</a>
-              <a href="#why-this-one">Why this one</a>
-              <a href="#limits">What to expect</a>
-            </nav>
             <PitchTool ui={t} />
             {content.limitsNote ? <p className="below-tool">{renderCopy(content.limitsNote)}</p> : null}
           </div>
