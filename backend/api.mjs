@@ -74,7 +74,7 @@ export async function handleApi(request, env) {
   return null;
 }
 
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use"]);
 const EVENT_NAME = /^[a-z][a-z0-9_]{0,63}$/;
 const MAX_EVENTS_PER_VISIT = 30;
 
@@ -216,6 +216,13 @@ async function plan(request, env) {
   const used = owner.id && env.DB
     ? Number((await env.DB.prepare("SELECT COUNT(*) AS n FROM export_claims WHERE owner_kind = ? AND owner_id = ? AND utc_month = ? AND source = 'monthly'").bind(owner.kind, owner.id, monthNow()).first())?.n ?? 0)
     : 0;
+  const planLimits = {
+    free: { limits: { exports_per_month: LIMITS.free.exports, max_file_minutes: LIMITS.free.max_minutes, max_file_mb: LIMITS.free.max_bytes === null ? null : Math.round(LIMITS.free.max_bytes / 1048576), export_quality: `MP3 ${LIMITS.free.mp3_kbps}kbps`, batch_files: LIMITS.free.batch_max, key_bpm_detection: true } },
+    pro: { limits: { exports_per_month: LIMITS.pro.exports, max_file_minutes: LIMITS.pro.max_minutes, max_file_mb: Math.round(LIMITS.pro.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.pro.batch_max, key_bpm_detection: true } },
+    studio: { limits: { exports_per_month: LIMITS.studio.exports, max_file_minutes: LIMITS.studio.max_minutes, max_file_mb: Math.round(LIMITS.studio.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.studio.batch_max, key_bpm_detection: true } },
+    "pack-3": { limits: { exports: 3, subscription: false } },
+    "pack-10": { limits: { exports: 10, subscription: false } },
+  };
   return json({
     tier,
     signed_in: owner.kind === "account",
@@ -223,6 +230,7 @@ async function plan(request, env) {
     remaining_monthly: Math.max(0, LIMITS[tier].exports - used),
     remaining_pack: await packRemaining(env, owner),
     limits: limitsOf(tier),
+    plans: planLimits,
   });
 }
 
@@ -310,7 +318,7 @@ function siteOrigin(env, url) {
 }
 
 function safeReturnPath(raw) {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\") || raw.includes("://")) return "/";
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\") || raw.includes("://")) return "/pricing/";
   return raw;
 }
 
@@ -426,6 +434,14 @@ async function recordPurchase(env, obj, fallbackTier) {
   }
   const accountId = String(obj.client_reference_id || obj.metadata?.account_id || "");
   if (!accountId) return;
+  const paidBefore = await env.DB
+    .prepare("SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND props LIKE ?")
+    .bind(`%"account":"${accountId}"%`)
+    .first()
+    .catch(() => null);
+  if (!paidBefore) {
+    await insertEvent(env, "first_paid_use", "/pricing/", { plan: tierId, account: accountId }, obj.metadata?.shipsite_sid || null, "evs_").catch(() => undefined);
+  }
   await ensureCustomerColumn(env);
   if (tierId === "pack-3" || tierId === "pack-10") {
     const exports = tierId === "pack-3" ? 3 : 10;

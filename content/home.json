@@ -3,7 +3,7 @@
   "description": "Change a song's key in your browser, up to 12 semitones, tempo unchanged. Free, no sign-up, MP3 or WAV, and the file never leaves your device.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
   "heroText": "Upload a song, pick the new key, and download it.",
-  "limitsNote": "The file never leaves your device, there is no sign-up, and free exports come as MP3 or WAV.",
+  "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
       "label": "Change a key now",
@@ -25,7 +25,7 @@
       "steps": [
         {
           "title": "Add your song",
-          "body": "Drop an audio file onto the page or pick one from your device. Nothing is uploaded: the file stays in your browser while it works."
+          "body": "Drop an audio file onto the page or pick one from your device. It starts working straight away."
         },
         {
           "title": "The key is detected for you",

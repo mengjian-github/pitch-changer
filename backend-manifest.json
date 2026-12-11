@@ -48,7 +48,7 @@
       "path": "/api/pay/plan",
       "auth": false,
       "implementation": "handler",
-      "responseKeys": ["tier", "signed_in", "monthly_allowance", "remaining_monthly", "remaining_pack", "limits"],
+      "responseKeys": ["tier", "signed_in", "monthly_allowance", "remaining_monthly", "remaining_pack", "limits", "plans"],
       "samples": [{ "name": "anonymous", "request": {} }]
     },
     {

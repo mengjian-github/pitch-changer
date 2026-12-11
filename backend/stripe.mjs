@@ -203,7 +203,7 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
   if (!plan) throw new Error("unknown_plan");
   const catalog = await ensureCatalog(key, project);
   const entry = catalog[planId];
-  const back = returnPath && returnPath.startsWith("/") && !returnPath.startsWith("//") ? returnPath : "/";
+  const back = returnPath && returnPath.startsWith("/") && !returnPath.startsWith("//") && !returnPath.includes("\\") ? returnPath : "/pricing/";
   const success = `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`;
   const cancel = `${origin}${back}${back.includes("?") ? "&" : "?"}checkout=canceled&plan=${encodeURIComponent(planId)}`;
   const metadata = {
@@ -222,6 +222,8 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
     cancel_url: cancel,
     metadata,
     line_items: [{ price: entry.priceId, quantity: 1 }],
+    after_expiration: { recovery: { enabled: "true" } },
+    consent_collection: { promotions: "auto" },
   };
   if (email) body.customer_email = email;
   if (plan.interval) body.subscription_data = { metadata };
