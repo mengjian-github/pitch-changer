@@ -72,7 +72,7 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 .plain-list li p{margin:4px 0 0}
 .split{display:grid;gap:16px;align-items:start;margin:16px 0 0}
 .split .plain-list{margin:0}
-@media(min-width:900px){.split{grid-template-columns:1.1fr 0.9fr;column-gap:48px}}
+@media(min-width:900px){.split{grid-template-columns:1.1fr 0.9fr;column-gap:48px}.split>p{max-width:100%;margin:0}}
 .steps.scan{counter-reset:step}
 @media(min-width:900px){.steps.scan{grid-template-columns:repeat(3,1fr);gap:16px}}
 .steps.scan li{counter-increment:step;position:relative;padding-top:38px}

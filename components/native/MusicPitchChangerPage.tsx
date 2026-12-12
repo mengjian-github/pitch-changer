@@ -33,12 +33,14 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
             <section key={section.id} id="faq" className="prose-block">
               <h2>{content.faqTitle ?? "Questions"}</h2>
               {content.faq.map((item) => (
-                <details key={item.question} className="faq-item">
-                  <summary>{item.question}</summary>
-                  <div className="faq-a">
-                    <p>{renderCopy(item.answer)}</p>
-                  </div>
-                </details>
+                <div key={item.question} className="faq-list">
+                  <details className="faq-item">
+                    <summary>{item.question}</summary>
+                    <div className="faq-a">
+                      <p>{renderCopy(item.answer)}</p>
+                    </div>
+                  </details>
+                </div>
               ))}
             </section>
           ) : null;

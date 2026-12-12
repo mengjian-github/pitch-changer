@@ -29,15 +29,15 @@
       "steps": [
         {
           "title": "Choose the song",
-          "body": "Pick or drop an MP3 or WAV file. It opens locally — you will see its name and length in the tool."
+          "body": "Pick or drop an MP3 or WAV — it opens in your browser, no upload."
         },
         {
           "title": "Choose the new key",
-          "body": "Move the semitone slider from −12 to +12; each step is one key on the piano. If you would rather think in key names, the [semitone and key chart](/semitone-key-chart/) gives you the number for the key you want."
+          "body": "Move the semitone slider from −12 to +12; each step is one key. The [semitone and key chart](/semitone-key-chart/) names them."
         },
         {
           "title": "Export",
-          "body": "Play the preview to hear the song in its new key at the original tempo, compare it against the original, and export the track as WAV or MP3."
+          "body": "Preview against the original, then export WAV or MP3 — same tempo, same length."
         }
       ]
     },
