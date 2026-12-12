@@ -148,7 +148,6 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <p>
             {(content.ctas ?? []).map((cta, index) => (
               <Fragment key={cta.href + cta.label}>
-                {index > 0 ? " · " : null}
                 <a href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
               </Fragment>
             ))}

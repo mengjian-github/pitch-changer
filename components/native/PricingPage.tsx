@@ -32,7 +32,7 @@ function SectionBlock({ section }: { section: PageContent["sections"] extends (i
     <section key={section.id} id={section.id} className="prose-block">
       <h2>{section.title}</h2>
       {section.table ? (
-        <div className="chart-scroll">
+        <div className="ss-scroll">
           <table className={section.id === "compare" ? "key-chart compare-table" : "key-chart"}>
             <caption>{section.table.caption}</caption>
             <thead>
