@@ -99,6 +99,18 @@
         {
           "q": "How far can I shift the key?",
           "a": "Up to ±12 semitones (a full octave either way), with cent-level fine-tuning in between, or pick the target key directly and the tool sets the shift for you."
+        },
+        {
+          "q": "Is Pitch Changer free to use?",
+          "a": "Yes. Uploading, key detection, preview and MP3 or WAV export all work free, with no account. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week. Compare the plans on the free-vs-paid page if you are deciding."
+        },
+        {
+          "q": "What if the detected key looks wrong?",
+          "a": "Key detection reads the key from the mix, and ambiguous songs can fool any reading. It never blocks you: you can ignore the detection and set the shift in semitones yourself, then trust your ears on the preview before you export."
+        },
+        {
+          "q": "Can I shift by less than a whole semitone?",
+          "a": "Yes. Besides full semitone steps you can fine-tune the pitch by cents, so a backing track that is slightly sharp against another recording can be nudged into tune without jumping a full note."
         }
       ]
     },

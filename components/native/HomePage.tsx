@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PitchTool } from "./PitchTool";
@@ -62,20 +63,18 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {section.id === "no-upload" ? (
                 <figure className="no-upload-flow">
-                  <svg viewBox="0 0 640 96" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
-                    <rect className="fb" x="2" y="23" width="150" height="50" rx="10" />
-                    <text x="77" y="53" textAnchor="middle">Your browser</text>
-                    <path className="fa" d="M158 48h34m-8-6 8 6-8 6" />
-                    <rect className="fb" x="198" y="23" width="244" height="50" rx="10" />
-                    <text x="320" y="53" textAnchor="middle">decode → shift key → encode</text>
-                    <path className="fa" d="M448 48h34m-8-6 8 6-8 6" />
-                    <rect className="fb" x="488" y="23" width="150" height="50" rx="10" />
-                    <text x="563" y="53" textAnchor="middle">saved file</text>
-                  </svg>
+                  <div className="flow-steps" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
+                    <span className="flow-box">Your browser</span>
+                    <span className="flow-arrow" aria-hidden="true">→</span>
+                    <span className="flow-box">decode → shift key → encode</span>
+                    <span className="flow-arrow" aria-hidden="true">→</span>
+                    <span className="flow-box">saved file</span>
+                  </div>
                   <figcaption className="flow-none">No server, no upload: nothing leaves this device.</figcaption>
                 </figure>
               ) : null}
               {section.id === "semitone-table" ? (
+                <div className="ss-scroll">
                 <table className="key-chart">
                   <caption>Semitone chart: what each slider step does, starting from C</caption>
                   <thead>
@@ -91,6 +90,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                     ))}
                   </tbody>
                 </table>
+                </div>
               ) : null}
               {section.id === "why-this-one" ? (
                 <div className="listen-compare" role="group" aria-label="Before and after">
@@ -139,30 +139,20 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             </div>
           </section>
         ))}
-        {content.faq && content.faq.length > 0 ? (
-          <section className="band" id="faq" aria-label="Questions">
-            <div className="band-inner faq">
-              {content.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderCopy(item.answer)}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        ) : null}
         <div className="band-inner">
           <p className="updated">
             Last updated <time dateTime="2026-12-09">9 December 2026</time>
           </p>
         </div>
         <div className="back-to-tool">
-          {(content.ctas ?? []).map((cta, index) => (
-            <p key={cta.href + cta.label}>
-              {index > 0 ? " · " : null}
-              <a href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
-            </p>
-          ))}
+          <p>
+            {(content.ctas ?? []).map((cta, index) => (
+              <Fragment key={cta.href + cta.label}>
+                {index > 0 ? " · " : null}
+                <a href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
+              </Fragment>
+            ))}
+          </p>
         </div>
       </main>
       <SiteFooter config={config} />
