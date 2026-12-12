@@ -113,16 +113,13 @@ export function PricingPage({ config }: NativeRouteProps) {
           Bought without signing in? Your plan is saved against the email you paid with — sign in with that email (Google) on any device and your purchase comes back.
         </p>
         <figure className="no-upload-flow">
-          <svg viewBox="0 0 640 96" role="img" aria-label="Pay with your email, and sign in with that email later on any device to bring the plan back">
-            <rect className="fb" x="2" y="23" width="170" height="50" rx="10" />
-            <text x="87" y="53" textAnchor="middle">pay with your email</text>
-            <path className="fa" d="M178 48h40m-8-6 8 6-8 6" />
-            <rect className="fb" x="224" y="23" width="180" height="50" rx="10" />
-            <text x="314" y="53" textAnchor="middle">plan saved to that email</text>
-            <path className="fa" d="M410 48h40m-8-6 8 6-8 6" />
-            <rect className="fb" x="456" y="23" width="182" height="50" rx="10" />
-            <text x="547" y="53" textAnchor="middle">sign in → plan returns</text>
-          </svg>
+          <div className="flow-steps" role="img" aria-label="Pay with your email, and sign in with that email later on any device to bring the plan back">
+            <span className="flow-box">pay with your email</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-box">plan saved to that email</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-box">sign in → plan returns</span>
+          </div>
           <figcaption className="flow-none">Bought without an account? The payment email is your account.</figcaption>
         </figure>
         <a className="btn btn-line" href="/api/pay/portal" data-shipsite-billing-portal>
