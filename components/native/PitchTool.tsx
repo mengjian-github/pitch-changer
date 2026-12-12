@@ -428,7 +428,30 @@ export function PitchTool({ ui }: PitchToolProps) {
         <div className="result" data-tool-output="pitch" data-state={phase === "done" ? "answered" : "waiting"} hidden={phase !== "done"}>
             <div className="slip" role="group" aria-label={newKey !== "—" ? `${ui.originalKey} ${keyLabel}, ${ui.newKey} ${newKey}` : ui.originalKey}>
               <div className="tape" />
-              <div><span className="k">{ui.originalKey}</span><strong>{keyLabel}</strong></div>
+              <div>
+                <label className="k" htmlFor="detected-key">{ui.originalKey}</label>
+                <select
+                  id="detected-key"
+                  className="slip-select"
+                  data-tool-input="detectedKey"
+                  value={keyLabel || "—"}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setKeyLabel(next);
+                    // The target-key control follows the corrected key: an
+                    // already-picked target is re-read against the new key.
+                    if (next && next !== "—" && targetKey) {
+                      const delta = semitonesBetween(next, targetKey);
+                      if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
+                    }
+                  }}
+                >
+                  <option value="—">—</option>
+                  {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].flatMap((note) => [`${note} major`, `${note} minor`]).map((k) => (
+                    <option key={k} value={k}>{k}</option>
+                  ))}
+                </select>
+              </div>
               <div><span className="k">{ui.shift}</span><strong>{semitones > 0 ? `+${semitones}` : semitones}</strong></div>
               {newKey !== "—" ? <div className="new"><span className="k">{ui.newKey}</span><strong>{newKey}</strong></div> : null}
             </div>

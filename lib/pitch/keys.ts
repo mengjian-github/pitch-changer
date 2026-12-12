@@ -57,35 +57,58 @@ export function semitonesBetween(from: string, to: string): number | null {
   return delta;
 }
 
-/** Rough chromagram from a mono buffer (energy per pitch class). */
+/**
+ * Chromagram from a mono buffer: DFT magnitude summed per pitch class over
+ * every frame of the file (C3–C6 band, Hann-windowed), each frame normalised
+ * so loud passages do not dominate. Estimating the key needs this whole-file
+ * profile; picking one peak bin per frame (the old approach) tracked single
+ * partials of triad notes and misread clear tonal input.
+ */
 export function chromagram(mono: Float32Array, sampleRate: number): number[] {
   const chroma = new Array(12).fill(0);
-  const n = Math.min(mono.length, sampleRate * 30);
+  const n = Math.min(mono.length, sampleRate * 180);
   const frame = 4096;
   const hop = 2048;
-  for (let start = 0; start + frame < n; start += hop) {
-    let peak = 0;
-    let peakBin = 1;
-    for (let bin = 2; bin < 80; bin++) {
+  const binHz = sampleRate / frame;
+  const lo = Math.max(2, Math.ceil(130 / binHz));
+  const hi = Math.min(frame / 2 - 1, Math.floor(Math.min(1046, sampleRate / 2 - binHz) / binHz));
+  if (hi < lo) return chroma;
+  // Per-bin pitch class and cos/sin tables, computed once.
+  const pitchClass: number[] = [];
+  const cosTable: Float32Array[] = [];
+  const sinTable: Float32Array[] = [];
+  for (let bin = lo; bin <= hi; bin++) {
+    const midi = 69 + 12 * Math.log2((bin * binHz) / 440);
+    pitchClass.push(((Math.round(midi) % 12) + 12) % 12);
+    const w = (2 * Math.PI * bin) / frame;
+    const cosT = new Float32Array(frame);
+    const sinT = new Float32Array(frame);
+    for (let i = 0; i < frame; i++) {
+      cosT[i] = Math.cos(w * i);
+      sinT[i] = Math.sin(w * i);
+    }
+    cosTable.push(cosT);
+    sinTable.push(sinT);
+  }
+  const win = new Float32Array(frame);
+  for (let i = 0; i < frame; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / frame);
+  const frameChroma = new Array(12).fill(0);
+  for (let start = 0; start + frame <= n; start += hop) {
+    frameChroma.fill(0);
+    for (let b = 0; b < pitchClass.length; b++) {
+      const cosT = cosTable[b];
+      const sinT = sinTable[b];
       let re = 0;
       let im = 0;
-      const w = (2 * Math.PI * bin) / frame;
       for (let i = 0; i < frame; i += 4) {
-        const s = mono[start + i];
-        re += s * Math.cos(w * i);
-        im -= s * Math.sin(w * i);
+        const s = mono[start + i] * win[i];
+        re += s * cosT[i];
+        im -= s * sinT[i];
       }
-      const mag = re * re + im * im;
-      if (mag > peak) {
-        peak = mag;
-        peakBin = bin;
-      }
+      frameChroma[pitchClass[b]] += Math.sqrt(re * re + im * im);
     }
-    const freq = (peakBin * sampleRate) / frame;
-    if (freq < 60 || freq > 2000 || peak < 1) continue;
-    const midi = 69 + 12 * Math.log2(freq / 440);
-    const pc = ((Math.round(midi) % 12) + 12) % 12;
-    chroma[pc] += Math.sqrt(peak);
+    const norm = Math.max(...frameChroma);
+    if (norm > 1e-6) for (let i = 0; i < 12; i++) chroma[i] += frameChroma[i] / norm;
   }
   return chroma;
 }

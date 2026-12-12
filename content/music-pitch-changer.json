@@ -53,8 +53,8 @@
     },
     {
       "id": "free-limits",
-      "title": "What free does: the 30-second export and the format edges",
-      "body": "Free covers the whole workflow in the browser: load any MP3 or WAV, shift it by any whole number of semitones between −12 and +12, fine-tune with cents, preview against the original, and export WAV or MP3 — free exports keep the first 30 seconds of the track. There is no account and nothing is uploaded, so the free tier costs nothing to run and shows no watermark."
+      "title": "What free does: the export ceiling and the format edges",
+      "body": "Free covers the whole workflow in the browser: load any MP3 or WAV, shift it by any whole number of semitones between −12 and +12, fine-tune with cents, preview against the original, and export WAV or MP3 — free exports keep the whole track, up to 10 minutes or 40 MB. There is no account and nothing is uploaded, so the free tier costs nothing to run and shows no watermark."
     },
     {
       "id": "faq",
@@ -82,7 +82,7 @@
     },
     {
       "question": "Is this music pitch changer really free?",
-      "answer": "Yes. Changing the pitch of songs in your browser is free and needs no account: every semitone value, the cents fine-tune and the preview all work free, and free exports keep the first 30 seconds of the track."
+      "answer": "Yes. Changing the pitch of songs in your browser is free and needs no account: every semitone value, the cents fine-tune, the preview and the export of the whole track (up to 10 minutes or 40 MB) all work free."
     },
     {
       "question": "How do I know which semitone value to set?",

@@ -2,7 +2,7 @@
   "title": "Online Pitch Changer: Change a Song's Key Free in Your Browser",
   "description": "Free online pitch changer: change a song's key by up to 12 semitones, tempo unchanged, right in your browser. No upload, no sign-up, MP3 or WAV export.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
-  "heroText": "Add a song, shift it up to ±12 semitones with cent fine-tuning or pick the target key directly, A/B the original against the changed version, and export 30 seconds free as MP3 or WAV — all done on your own device.",
+  "heroText": "Add a song, shift it up to ±12 semitones with cent fine-tuning or pick the target key directly, A/B the original against the changed version, and export 10 minutes free as MP3 or WAV — all done on your own device.",
   "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
@@ -45,8 +45,8 @@
     },
     {
       "id": "free-limits",
-      "title": "What free covers, and where it stops: 30-second export and formats",
-      "body": "Free covers the whole workflow: adding a song, key detection, semitone or cent shifts, full-length preview, and MP3 WAV export. The free export is capped at 30 seconds and at standard MP3 quality; a paid plan lifts the cap so the full song comes out at MP3 320kbps or lossless WAV. That cap is the one place the free path stops, and it is where the upgrade is offered."
+      "title": "What free covers: the whole song, up to 10 minutes, in standard quality",
+      "body": "Free covers the whole workflow: adding a song, key detection, semitone or cent shifts, full-length preview, and MP3 WAV export of the whole song, up to 10 minutes or 40 MB, at standard MP3 quality. A paid plan lifts that ceiling: files up to 60 minutes or 200 MB, and the full song comes out at MP3 320kbps or lossless WAV. That file size is the one place the free path stops, and it is where the upgrade is offered."
     },
     {
       "id": "three-steps",
@@ -94,7 +94,7 @@
         },
         {
           "q": "What does the free export include, and where does it stop?",
-          "a": "Free covers everything up to the saved file: add a song, detect its key, shift it by semitones or cents, and preview the whole result at full length. It stops at the export — the saved MP3 or WAV keeps the first 30 seconds, so the preview is how you check the shift before you commit."
+          "a": "Free covers everything: add a song, detect its key, shift it by semitones or cents, preview the whole result at full length, and export the whole song as MP3 or WAV, up to 10 minutes or 40 MB. Preview before you export so the file is how you want it when you commit."
         },
         {
           "q": "How far can I shift the key?",
@@ -122,7 +122,7 @@
     {
       "id": "online-vs-desktop",
       "title": "Online pitch changing vs desktop software: no install, no upload",
-      "body": "A desktop audio pitch changer asks for an installer, an account and often a subscription before you hear a single shifted note, and every file still travels to wherever the processing runs. Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow with a 30-second export; paid lifts the cap for full-length, high-quality output. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download."
+      "body": "A desktop audio pitch changer asks for an installer, an account and often a subscription before you hear a single shifted note, and every file still travels to wherever the processing runs. Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow, including exporting the whole song as MP3 or WAV (up to 10 minutes or 40 MB); paid lifts the ceiling for longer files, higher quality and more monthly exports. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download."
     },
     {
       "id": "try-the-tool",
