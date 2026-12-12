@@ -60,32 +60,149 @@ function hann(n: number, i: number): number {
   return 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1));
 }
 
-/** Shift one mono channel in place-return. ratio > 1 raises pitch. */
+/** In-place radix-2 FFT (decimation in time, N a power of two).
+ * inverse=true scales by 1/N and flips the sign of the imaginary part. */
+function fftInPlace(re: Float32Array, im: Float32Array, inverse = false): void {
+  const n = re.length;
+  // Bit-reversal permutation.
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      let t = re[i]; re[i] = re[j]; re[j] = t;
+      t = im[i]; im[i] = im[j]; im[j] = t;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = ((inverse ? 2 : -2) * Math.PI) / len;
+    const wRe = Math.cos(ang);
+    const wIm = Math.sin(ang);
+    for (let start = 0; start < n; start += len) {
+      let curRe = 1;
+      let curIm = 0;
+      for (let k = 0; k < len >> 1; k++) {
+        const a = start + k;
+        const b = a + (len >> 1);
+        const tRe = re[b] * curRe - im[b] * curIm;
+        const tIm = re[b] * curIm + im[b] * curRe;
+        re[b] = re[a] - tRe;
+        im[b] = im[a] - tIm;
+        re[a] += tRe;
+        im[a] += tIm;
+        const nextRe = curRe * wRe - curIm * wIm;
+        curIm = curRe * wIm + curIm * wRe;
+        curRe = nextRe;
+      }
+    }
+  }
+  if (inverse) {
+    for (let i = 0; i < n; i++) {
+      re[i] /= n;
+      im[i] /= n;
+    }
+  }
+}
+
+function wrapPhase(x: number): number {
+  return x - 2 * Math.PI * Math.round(x / (2 * Math.PI));
+}
+
+/** Shift one mono channel in place-return. ratio > 1 raises pitch.
+ * Two exact steps: resample by 1/ratio (raises pitch, changes duration), then
+ * overlap-add time-stretch by ratio (restores the original duration, pitch
+ * untouched). Resampling first — not the other order — is what makes both the
+ * preview and the exported WAV land on f * 2^(n/12). */
 export function shiftChannel(input: Float32Array, ratio: number, onProgress?: ProgressFn): Float32Array {
   if (Math.abs(ratio - 1) < 0.0005) return input.slice();
   const n = input.length;
+
+  // Step 1 — resample: play the source back at rate `ratio`. A sample at
+  // output index i comes from input index i * ratio, so pitch scales by
+  // `ratio` and length becomes n / ratio.
+  const m = Math.max(2, Math.round(n / ratio));
+  const resampled = new Float32Array(m);
+  for (let i = 0; i < m; i++) {
+    const x = i * ratio;
+    const j = Math.floor(x);
+    const frac = x - j;
+    const a = input[j] ?? 0;
+    const b = input[j + 1] ?? a;
+    resampled[i] = a + (b - a) * frac;
+  }
+  if (onProgress) onProgress(0.5, "shifting");
+
+  // Step 2 — phase-vocoder time-stretch from m samples back to n, so pitch is
+  // scaled by `ratio` while duration stays n/sr. Analysis advances hopIn =
+  // hopOut / ratio on the resampled signal; per-bin phases are propagated so
+  // consecutive frames stay coherent (no time-compression sidebands).
   const out = new Float32Array(n);
   const win = 2048;
-  // Read the source faster to raise pitch; synthesis hop stays fixed so length holds.
-  const hopOut = 512;
-  const hopIn = Math.max(32, Math.round(hopOut * ratio));
+  // Keep the analysis hop at win/8 (75%+ overlap) so large stretch factors
+  // (small ratio) stay phase-coherent; synthesis hop scales with ratio and is
+  // rounded to a whole sample (a fractional typed-array index is dropped).
+  const hopOut = Math.max(1, Math.round(Math.min(512, (win / 8) * ratio)));
+  const hopIn = hopOut / ratio; // fractional, accumulated as a float
   const window = new Float32Array(win);
   for (let i = 0; i < win; i++) window[i] = hann(win, i);
   const norm = new Float32Array(n);
+  const bins = win / 2;
+  const omega = new Float64Array(bins);
+  for (let k = 0; k < bins; k++) omega[k] = (2 * Math.PI * k) / win;
+  const lastPhase = new Float64Array(bins);
+  const sumPhase = new Float64Array(bins);
+  let first = true;
+  const re = new Float32Array(win);
+  const im = new Float32Array(win);
   let pos = 0;
   let outPos = 0;
   let steps = 0;
-  const total = Math.ceil(n / hopIn) + 1;
-  while (pos + win < n && outPos + win < n) {
+  const total = Math.ceil(n / hopOut) + 1;
+  while (outPos + win <= n) {
+    // Analysis frame (linear interp read so hopIn stays exact).
     for (let i = 0; i < win; i++) {
-      const s = input[pos + i] * window[i];
-      out[outPos + i] += s;
+      const x = pos + i;
+      const j = Math.floor(x);
+      const frac = x - j;
+      const a = resampled[j] ?? 0;
+      const b = resampled[j + 1] ?? a;
+      re[i] = (a + (b - a) * frac) * window[i];
+      im[i] = 0;
+    }
+    fftInPlace(re, im, false);
+    for (let k = 0; k < bins; k++) {
+      const mag = Math.hypot(re[k], im[k]);
+      const phase = Math.atan2(im[k], re[k]);
+      let newPhase: number;
+      if (first) {
+        newPhase = phase;
+      } else {
+        let delta = phase - lastPhase[k] - omega[k] * hopIn;
+        delta = delta - 2 * Math.PI * Math.round(delta / (2 * Math.PI));
+        // `delta` is the deviation from the bin's nominal frequency measured
+        // over one analysis hop, so it must be scaled to the synthesis hop.
+        newPhase = sumPhase[k] + omega[k] * hopOut + delta * (hopOut / hopIn);
+      }
+      lastPhase[k] = phase;
+      sumPhase[k] = newPhase;
+      re[k] = mag * Math.cos(newPhase);
+      im[k] = mag * Math.sin(newPhase);
+      if (k > 0 && k < bins - 1) {
+        // mirror to the negative frequencies
+        re[win - k] = re[k];
+        im[win - k] = -im[k];
+      }
+    }
+    fftInPlace(re, im, true);
+    for (let i = 0; i < win; i++) {
+      out[outPos + i] += re[i] * window[i];
       norm[outPos + i] += window[i];
     }
+    first = false;
     pos += hopIn;
     outPos += hopOut;
     steps++;
-    if (onProgress && steps % 40 === 0) onProgress(Math.min(0.95, steps / total), "shifting");
+    if (onProgress && steps % 8 === 0) onProgress(Math.min(0.95, 0.5 + 0.5 * (steps / total)), "shifting");
   }
   for (let i = 0; i < n; i++) {
     if (norm[i] > 1e-6) out[i] /= norm[i];

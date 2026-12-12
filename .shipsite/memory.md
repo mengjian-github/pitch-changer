@@ -20,6 +20,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-12 · Free tier exports the whole song (up to 10 min / 40 MB) — no 30-second cap exists or may be added; paid adds file size/quality (60 min / 200 MB, MP3 320, WAV) and monthly export counts, not length. — why: pricing.md contract and the pricing page's Free card give Free full-length exports; owner said 免费使用的规则不变. The owner's conversion audit wrongly cited a 30 s limit; copy now says 10 min / 40 MB everywhere (home.json, music-pitch-changer.json, ui-strings.ts). (from run_f07b40d0-eb5)
 - 2026-12-11 · Guest checkout recovery: entitlements bind to buyer:<payment email> via the webhook; claimGuestEntitlements in backend/auth.mjs (called from startSession) moves them to google:<sub> on any sign-in with that email, and /p — why: Owner ask O1/O2: guest buys without signing in, payment email is the account, plan must be recoverable on another device; platform re-check of ver_6966c3b3 flagged the missing recovery path. (from run_29356844-7cb)
 - 2026-12-09 · Pitch Changer 首屏是一整块酒红场，标题一行压在上面，工具通栏在下面；结果画面是原调、半音数、新调三格印，底下一条与原曲等长的波形。空态不预填示例，工具不挤进标题旁的窄栏。 — why: 站长要求首屏即工具且电脑端工具要宽；竞品要么把工具藏在注册后，要么用侧栏挤占。三格印是这个站独有的答案，不是可复用的模板壳。 (from run_6c7120c1-802)
 - 2026-12-09 · 导流策略：与 owner 的 Key Finder、BPM Finder、Mashup Maker、Slowed and Reverb 互相导流，用户先查调（Key Finder）再换调（本站）。付费点：整首高音质导出、批量处理、保持音色的高质量算法；免费层浏览器本地处理、零成本。 — why: 规划定价与页面结构时要落实这些付费点和站群互链 (from dijiang:turn_c9d241003cde4b6b944c)
