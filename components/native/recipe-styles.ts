@@ -70,6 +70,14 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 .plain-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .plain-list li{background:var(--surface);border-radius:10px;padding:12px 18px}
 .plain-list li p{margin:4px 0 0}
+.split{display:grid;gap:16px;align-items:start;margin:16px 0 0}
+.split .plain-list{margin:0}
+@media(min-width:900px){.split{grid-template-columns:1.1fr 0.9fr;column-gap:48px}}
+.steps.scan{counter-reset:step}
+@media(min-width:900px){.steps.scan{grid-template-columns:repeat(3,1fr);gap:16px}}
+.steps.scan li{counter-increment:step;position:relative;padding-top:38px}
+.steps.scan li::before{content:counter(step);position:absolute;top:14px;left:18px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 13px/1 var(--font)}
+.steps.scan li strong{display:block;margin-top:2px}
 .listen-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;max-width:60ch}
 .listen-compare>div{background:var(--surface);border-radius:10px;padding:14px 18px}
 .listen-compare h3{margin:0;font-family:var(--heading-font);font-size:21px}

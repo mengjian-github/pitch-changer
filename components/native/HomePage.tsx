@@ -104,7 +104,20 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                   </div>
                 </div>
               ) : null}
-              {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.body && section.items ? (
+                <div className="split">
+                  <p>{renderCopy(section.body)}</p>
+                  <ul className="plain-list">
+                    {section.items.map((item, index) => (
+                      <li key={item.title ?? item.q ?? index}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        <p>{renderCopy(item.body ?? "")}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {section.body && !section.items ? <p>{renderCopy(section.body)}</p> : null}
               {section.steps ? (
                 <ol className="steps">
                   {section.steps.map((step) => (
@@ -125,7 +138,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                   ))}
                 </div>
               ) : null}
-              {section.items ? (
+              {section.items && !section.body ? (
                 <ul className="plain-list">
                   {section.items.map((item, index) => (
                     <li key={item.title ?? item.q ?? index}>

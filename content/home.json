@@ -69,7 +69,7 @@
     {
       "id": "semitone-table",
       "title": "Change the key, not the tempo: semitone reference",
-      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Common moves: +1 for a track that sits a little low, +2 to lift a whole song into a higher voice, -2 to bring a high original down to a comfortable range, +12 for a full octave. Pick the step that fits the voice you are singing with, not the one that fits the original singer. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
+      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
     },
     {
       "id": "pitch-only",
@@ -94,7 +94,7 @@
         },
         {
           "q": "What does the free export include, and where does it stop?",
-          "a": "Free covers everything: add a song, detect its key, shift it by semitones or cents, preview the whole result at full length, and export the whole song as MP3 or WAV, up to 10 minutes or 40 MB. Preview before you export so the file is how you want it when you commit."
+          "a": "Preview before you export so the file is how you want it when you commit — the export itself is free up to the ceiling described under \"What free covers\" above: 10 minutes or 40 MB per file, standard MP3 quality."
         },
         {
           "q": "How far can I shift the key?",
