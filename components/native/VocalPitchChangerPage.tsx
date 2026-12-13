@@ -1,7 +1,10 @@
 import { PageShell } from "@/components/site/SiteChrome";
+import { PitchTool } from "./PitchTool";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
+  const ui = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Array<{
     id: string;
     title: string;
@@ -11,51 +14,55 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
 
   return (
     <PageShell config={config} path="/vocal-pitch-changer/">
-      <section className="page-head">
-        <h1>{content.h1}</h1>
-        {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
-        {content.ctas?.length ? (
-          <p className="cta-row">
-            {content.ctas.map((cta, index) => (
-              <span key={cta.href + cta.label}>
-                {index > 0 ? " · " : null}
-                <a href={cta.href}>{cta.label}</a>
-              </span>
-            ))}
-          </p>
-        ) : null}
+      <h1>{content.h1}</h1>
+      <section id="tool" aria-label={content.h1}>
+        <PitchTool ui={ui} />
       </section>
-      {sections.map((section) => (
-        <section key={section.id} id={section.id} className="prose-block">
-          <h2>{section.title}</h2>
-          {section.items ? (
-            <ul className="plain-list">
-              {section.items.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <p>{renderCopy(item.body ?? "")}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {section.body ? <p>{renderCopy(section.body)}</p> : null}
-        </section>
-      ))}
-      {content.faq && content.faq.length > 0 ? (
-        <section id="faq" className="prose-block">
-          <h2>{content.faqTitle ?? "Questions"}</h2>
-          {content.faq.map((item) => (
-            <div key={item.question} className="faq-list">
-              <details className="faq-item">
-                <summary>{item.question}</summary>
-                <div className="faq-a">
-                  <p>{renderCopy(item.answer)}</p>
-                </div>
-              </details>
-            </div>
+      {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
+      {content.ctas?.length ? (
+        <p className="cta-row">
+          {content.ctas.map((cta, index) => (
+            <span key={cta.href + cta.label}>
+              {index > 0 ? " · " : null}
+              <a href={cta.href}>{cta.label}</a>
+            </span>
           ))}
-        </section>
+        </p>
       ) : null}
+      {sections.map((section) => (
+          <section key={section.id} id={section.id} className="prose-block">
+            <h2>{section.title}</h2>
+            {section.items ? (
+              <ul className="plain-list">
+                {section.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <p>{renderCopy(item.body ?? "")}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.body ? <p>{renderCopy(section.body)}</p> : null}
+          </section>
+        ))}
+        {content.faq && content.faq.length > 0 ? (
+          <section id="faq" className="prose-block">
+            <h2>{content.faqTitle ?? "Questions"}</h2>
+            {content.faq.map((item) => (
+              <div key={item.question} className="faq-list">
+                <details className="faq-item">
+                  <summary>{item.question}</summary>
+                  <div className="faq-a">
+                    <p>{renderCopy(item.answer)}</p>
+                  </div>
+                </details>
+              </div>
+            ))}
+          </section>
+        ) : null}
+        <p className="updated">
+          Last updated <time dateTime="2026-12-15">15 December 2026</time>
+        </p>
     </PageShell>
   );
 }

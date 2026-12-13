@@ -2,7 +2,7 @@
   "title": "Vocal Pitch Changer: Change Vocal Key, Speed Unchanged",
   "description": "Shift vocal tracks to your key right in the browser — by semitones or target key. Tempo and length stay the same, no upload, free.",
   "h1": "Vocal Pitch Changer: Shift Your Vocals to Any Key",
-  "heroText": "This page changes the pitch of a vocal or sung track so it sits in your range, while the tempo, length and groove stay exactly as they were. Singers use it to bring a practice track down into a comfortable key; producers use it to move a lead, harmony or choir take without re-recording it. The tool below is preset for vocals: drop in a file and shift it.",
+  "heroText": "This page changes the pitch of a vocal or sung track so it sits in your range, while the tempo, length and groove stay exactly as they were. Singers use it to bring a practice track down into a comfortable key; producers use it to move a lead, harmony or choir take without re-recording it. The tool above is preset for vocals: drop in a file and shift it.",
   "ctas": [
     {
       "label": "Semitone key chart",
