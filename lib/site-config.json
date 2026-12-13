@@ -268,12 +268,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/vocal-pitch-changer/",
+      "contentKey": "vocal-pitch-changer",
+      "role": "tool_variant",
+      "title": "Vocal Pitch Changer: Change Vocal Key, Speed Unchanged",
+      "description": "Shift vocal tracks to your key right in the browser — by semitones or target key. Tempo and length stay the same, no upload, free.",
+      "index": true,
+      "navLabel": "Vocal Pitch Changer",
+      "lastModified": "2026-12-13",
+      "canonical": "/vocal-pitch-changer/"
     }
   ],
   "nav": [
     {
       "label": "Key chart",
       "href": "/semitone-key-chart/"
+    },
+    {
+      "label": "Vocal pitch changer",
+      "href": "/vocal-pitch-changer/"
     },
     {
       "label": "Pricing",

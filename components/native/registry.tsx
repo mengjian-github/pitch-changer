@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import { ChartPage } from "./ChartPage";
 import { MusicPitchChangerPage } from "./MusicPitchChangerPage";
+import { VocalPitchChangerPage } from "./VocalPitchChangerPage";
 import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
@@ -33,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/semitone-key-chart/": ChartPage,
   "/music-pitch-changer/": MusicPitchChangerPage,
+  "/vocal-pitch-changer/": VocalPitchChangerPage,
   "/terms/": TermsPage,
 };
 

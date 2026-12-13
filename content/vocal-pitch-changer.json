@@ -1,0 +1,67 @@
+{
+  "title": "Vocal Pitch Changer: Change Vocal Key, Speed Unchanged",
+  "description": "Shift vocal tracks to your key right in the browser — by semitones or target key. Tempo and length stay the same, no upload, free.",
+  "h1": "Vocal Pitch Changer: Shift Your Vocals to Any Key",
+  "heroText": "This page changes the pitch of a vocal or sung track so it sits in your range, while the tempo, length and groove stay exactly as they were. Singers use it to bring a practice track down into a comfortable key; producers use it to move a lead, harmony or choir take without re-recording it. The tool below is preset for vocals: drop in a file and shift it.",
+  "ctas": [
+    {
+      "label": "Semitone key chart",
+      "href": "/semitone-key-chart/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how",
+      "title": "How to change a vocal's key",
+      "body": "Add your vocal file to the tool above. Then set the shift either way: drag the control up or down within ±12 semitones, with a cents control for fine-tuning, or pick the target key directly and let the tool work out the distance. Play it back, compare against the original with the A/B switch, and export when it sits right."
+    },
+    {
+      "id": "no-chipmunk",
+      "title": "Why the voice stays natural",
+      "body": "The classic failure of a vocal pitch changer is the chipmunk effect: the voice speeds up as it rises and slows down as it falls. This tool processes pitch and time separately, so only the pitch moves. The delivery, the phrasing and the timing of every syllable stay exactly where the singer put them, at the new key."
+    },
+    {
+      "id": "common-shifts",
+      "title": "Common vocal shift amounts",
+      "body": "Most singers land within a few semitones of the original. These starting points cover the usual cases — fine-tune from there with the cents control if a setting sits between notes.",
+      "items": [
+        {
+          "title": "Male vocals",
+          "body": "Shifting a male lead down 2 to 4 semitones takes a track out of the strain zone for a lower voice; up 1 to 2 semitones suits a tenor covering a baritone original."
+        },
+        {
+          "title": "Female vocals",
+          "body": "A female take over a male original often wants 4 to 5 semitones down; raising by 2 to 3 semitones lifts a mid-range take into a brighter, higher placement."
+        },
+        {
+          "title": "Choir and ensemble",
+          "body": "Choir settings usually need smaller moves — 1 to 2 semitones — so the blend between sections holds. Shift the whole choir track as one file rather than per singer to keep the tuning intact."
+        }
+      ]
+    },
+    {
+      "id": "harmony",
+      "title": "Keep harmony and backing vocals in tune",
+      "body": "If your harmony parts and backing vocals were recorded against the lead, shift them by the same interval and the same direction. Because they move together by one interval, the relationships between the parts stay exactly as sung, and the stack stays in tune with the shifted lead."
+    },
+    {
+      "id": "export",
+      "title": "Export in three steps",
+      "body": "One: drop the file in and let the tool decode it. Two: set the shift and preview with the A/B switch. Three: export as MP3 for practice tracks or WAV for the mix, straight from the browser. The file never touches a server — everything runs on your device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which file formats can I load?",
+      "answer": "MP3, WAV, FLAC, OGG, M4A, AAC and WEBM all work as input. Exports come out as MP3 or WAV."
+    },
+    {
+      "question": "Is there a limit on file length?",
+      "answer": "Whole songs are fine. Very long files are bounded by your device's memory, since processing happens locally in the browser."
+    },
+    {
+      "question": "How far can I shift before quality suffers?",
+      "answer": "Shifts of a few semitones usually sound clean. At large shifts, toward the full ±12, artifacts become audible — formants stretch and the tone thins. Honest advice: for more than about 5 or 6 semitones, re-recording in the new key often beats any pitch shifter."
+    }
+  ]
+}
