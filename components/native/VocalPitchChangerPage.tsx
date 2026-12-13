@@ -60,6 +60,10 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
             ))}
           </section>
         ) : null}
+        <section className="back-to-tool" aria-label="Back to the tool">
+          <p>Ready to hear it on your own vocal? The tool is at the top of this page.</p>
+          <a href="#pitch-tool">Choose a song</a>
+        </section>
         <p className="updated">
           Last updated <time dateTime="2026-12-15">15 December 2026</time>
         </p>
