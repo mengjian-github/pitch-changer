@@ -86,7 +86,7 @@ export default function NotFound() {
             site's own Header and Footer and the message on the content column,
             so a visitor can go on from the brand link and the nav. */}
         <SiteHeader config={siteConfig} currentPath="/" />
-        <main id="content" className="page">
+        <main id="content" className="page" tabIndex={-1}>
           <section className="page-head">
             <h1>{copy.heading}</h1>
             <p>{copy.body}</p>

@@ -31,7 +31,7 @@ export function PageShell({ config, path = "/", children }: { config: SiteConfig
   return (
     <>
       <SiteHeader config={config} currentPath={path} />
-      <main id="content" className="page">{children}</main>
+      <main id="content" className="page" tabIndex={-1}>{children}</main>
       <SiteFooter config={config} />
     </>
   );

@@ -41,7 +41,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="content" className="wine">
+      <main id="content" className="wine" tabIndex={-1}>
         <section className="stage" id="tool" aria-labelledby="page-title">
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
