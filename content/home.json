@@ -2,7 +2,7 @@
   "title": "Online Pitch Changer: Change a Song's Key Free in Your Browser",
   "description": "Free online pitch changer: change a song's key by up to 12 semitones, tempo unchanged, right in your browser. No upload, no sign-up, MP3 or WAV export.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
-  "heroText": "Add a song, shift it up to ±12 semitones with cent fine-tuning or pick the target key directly, A/B the original against the changed version, and export 10 minutes free as MP3 or WAV — all done on your own device.",
+  "heroText": "Add a song, shift it up to ±12 semitones with cent fine-tuning or pick the target key directly, A/B the original against the changed version, and export free as MP3 or WAV — all done on your own device.",
   "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
@@ -88,7 +88,21 @@
     {
       "id": "pitch-only",
       "title": "Pitch only, speed untouched: why there is no chipmunk effect here",
-      "body": "Many a free audio pitch changer speeds the track up or down along with the key, so a song shifted up two or three semitones comes back with a chipmunk voice. This online pitch changer keeps pitch and time separate: the semitone shift moves only the key, and the tempo, the length and the rhythm stay exactly as they were. Change the pitch of an MP3 by +4 and the drums still land where they landed. That is the whole point of changing key rather than scrubbing speed — for sing-alongs, rehearsal tracks, karaoke backing and mashups, a chipmunk or a slow-motion take is not usable."
+      "body": "Many a free audio pitch changer speeds the track up or down along with the key, so a song shifted up two or three semitones comes back with a chipmunk voice. This online pitch changer keeps pitch and time separate.",
+      "items": [
+        {
+          "title": "Only the key moves",
+          "body": "the semitone shift leaves the tempo, the length and the rhythm exactly as they were."
+        },
+        {
+          "title": "+4 in practice",
+          "body": "change the pitch of an MP3 by +4 and the drums still land where they landed."
+        },
+        {
+          "title": "Where it matters",
+          "body": "sing-alongs, rehearsal tracks, karaoke backing and mashups — a chipmunk or a slow-motion take is not usable."
+        }
+      ]
     },
     {
       "id": "faq-upload-format",
@@ -108,7 +122,7 @@
         },
         {
           "q": "What does the free export include, and where does it stop?",
-          "a": "Preview before you export so the file is how you want it when you commit — the export itself is free up to the ceiling described under \"What free covers\" above: 10 minutes or 40 MB per file, standard MP3 quality."
+          "a": "Preview before you export so the file is how you want it when you commit — the export itself is free up to the ceiling described under \"What free covers\" above, at standard MP3 quality."
         },
         {
           "q": "How far can I shift the key?",
@@ -154,7 +168,7 @@
     {
       "id": "online-vs-desktop",
       "title": "Online pitch changing vs desktop software: no install, no upload",
-      "body": "Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow, including exporting the whole song as MP3 or WAV (up to 10 minutes or 40 MB); paid lifts the ceiling for longer files, higher quality and more monthly exports. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download.",
+      "body": "Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow, including exporting the whole song as MP3 or WAV (the ceiling is under \"What free covers\" above); paid lifts the ceiling for longer files, higher quality and more monthly exports. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download.",
       "items": [
         {
           "title": "A desktop audio pitch changer",

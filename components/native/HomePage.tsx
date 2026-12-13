@@ -118,9 +118,9 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                 </figure>
               ) : null}
               {section.body && section.items ? (
-                <div className="split">
+                <>
                   <p>{renderCopy(section.body)}</p>
-                  <ul className="plain-list">
+                  <ul className="plain-list split-list">
                     {section.items.map((item, index) => (
                       <li key={item.title ?? item.q ?? index}>
                         {item.title ? <strong>{item.title}</strong> : null}
@@ -128,7 +128,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </>
               ) : null}
               {section.steps ? (
                 <ol className="steps">

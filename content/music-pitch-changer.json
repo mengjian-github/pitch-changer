@@ -54,7 +54,7 @@
     {
       "id": "free-limits",
       "title": "What free does: the export ceiling and the format edges",
-      "body": "Free covers the whole workflow in the browser: load any MP3 or WAV, shift it by any whole number of semitones between −12 and +12, fine-tune with cents, preview against the original, and export WAV or MP3 — free exports keep the whole track, up to 10 minutes or 40 MB. There is no account and nothing is uploaded, so the free tier costs nothing to run and shows no watermark. Taking a sung take down into a comfortable key instead of a whole song? The [vocal pitch changer](/vocal-pitch-changer/) page covers the same shift tuned for voice."
+      "body": "Free covers the whole workflow in the browser: load any MP3 or WAV, shift it by any whole number of semitones between −12 and +12, fine-tune with cents, and save the result — free exports keep the whole track, up to 10 minutes or 40 MB, as WAV or MP3. There is no account and nothing is uploaded, so the free tier costs nothing to run and shows no watermark. Taking a sung take down into a comfortable key instead of a whole song? The [vocal pitch changer](/vocal-pitch-changer/) page covers the same shift tuned for voice."
     },
     {
       "id": "faq",
