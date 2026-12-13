@@ -19,42 +19,131 @@
   ],
   "sections": [
     {
-      "id": "drop-in",
-      "title": "Drop your song in: MP3 or WAV starts right away",
-      "body": "This pitch shifter for songs takes a whole track, not a clip: drag an MP3 or a WAV file onto the tool, or pick it from a folder, and it opens on the spot. The decoding happens in your browser, so you see the song's name, length and waveform immediately and no copy of the file is uploaded to a server. No account, no install, no queue — you can go from a file on your desk to a song in a new key in under a minute."
-    },
-    {
-      "id": "how-to-use",
-      "title": "Three steps: add the song, choose the new key or semitones, export",
-      "steps": [
+      "id": "when-to-change-key",
+      "title": "Common situations where a song needs its key changed",
+      "body": "A song almost always arrives in the key the original singer or arranger chose, not the key you need. The [music pitch changer](/) on this site's home page takes the whole track and moves it without touching the speed, so the same file serves every one of these jobs:",
+      "items": [
         {
-          "title": "Choose the song",
-          "body": "Pick or drop an MP3 or WAV — it opens in your browser, no upload."
+          "title": "Sing-along and rehearsal tracks",
+          "body": "move a backing track up or down until the melody sits inside your own range, then rehearse in the key you will actually perform in."
         },
         {
-          "title": "Choose the new key",
-          "body": "Move the semitone slider from −12 to +12; each step is one key. The [semitone and key chart](/semitone-key-chart/) names them."
+          "title": "Karaoke nights",
+          "body": "one key never fits every voice in the room — shift each song a couple of semitones so the whole group can join."
         },
         {
-          "title": "Export",
-          "body": "Preview against the original, then export WAV or MP3 — same tempo, same length."
+          "title": "Dance and fitness classes",
+          "body": "a track that drags at its original key can be lifted a step to read brighter without re-cutting the tempo."
+        },
+        {
+          "title": "Mashups and medleys",
+          "body": "nudge two songs into the same key with semitones, then fine-tune with cents until the harmonies line up."
+        },
+        {
+          "title": "Transposing practice",
+          "body": "players learning a tune by ear can hear it in the key their instrument is written in."
         }
       ]
     },
     {
-      "id": "semitones-and-cents",
-      "title": "Semitones plus cents: fine-tune a song to the key the singer is comfortable in",
-      "body": "Whole semitones move a song from key to key — the change pitch of music move that puts a backing track inside a voice's range. When a key sits almost right but not quite — a recording tuned a little flat, or a voice that lands between two keys — the cents slider nudges the pitch in 100ths of a semitone, so you can sit a song exactly where the singer is comfortable instead of choosing between two keys that both strain. Set the semitones first, preview, then trim with cents until it sits."
+      "id": "three-ways-to-set-the-shift",
+      "title": "Semitones, cents and the target key: three ways to set the shift",
+      "body": "The tool gives you three ways to arrive at the same result, and which one you reach for depends on what you know about the song:",
+      "items": [
+        {
+          "title": "By semitones",
+          "body": "slide from −12 to +12 in whole steps; each step is one key on the [semitone and key chart](/semitone-key-chart/). Use it when you know the count — \"two up from D minor\" — or when you are exploring by ear."
+        },
+        {
+          "title": "By cents",
+          "body": "after the semitones, trim in hundredths of a semitone. Use it when the song was recorded slightly sharp or flat, or when two tracks must sit exactly in tune with each other."
+        },
+        {
+          "title": "By target key",
+          "body": "pick the key you want to land in and the tool works out the shift itself. Use it when you already know the destination — the song must be in E for the singer, whatever it started in."
+        }
+      ]
     },
     {
-      "id": "tempo-preserved",
-      "title": "Pitch changes, speed does not: tempo and length stay as they were",
-      "body": "The one thing people check first about a pitch shifter for songs is whether the song slows down. Here it does not: the tool resamples the audio to the new pitch while keeping the sample count, so to pitch shift a song without changing speed is exactly what it does — a +3 semitone shift keeps the song at its original tempo, and the exported file has the same length to the second as the one you dropped in. Words, phrasing and groove are untouched."
+      "id": "pitch-without-tempo",
+      "title": "How the pitch moves while the tempo stays put",
+      "body": "Resampling audio to a new pitch normally drags the speed with it: shift up and the song runs faster, shift down and it drags. A music pitch changer that keeps the two separate resamples the audio and re-pitch-shifts each frame so the sample count — and therefore the length — never changes. That is why a +3 semitone export here has the same length to the second as the file you dropped in: the drums still land where they landed, the words keep their phrasing, and the groove is untouched. It is the difference between a usable shifted track and the chipmunk effect cheaper pitch shifters leave behind."
     },
     {
-      "id": "free-limits",
-      "title": "What free does: the export ceiling and the format edges",
-      "body": "Free covers the whole workflow in the browser: load any MP3 or WAV, shift it by any whole number of semitones between −12 and +12, fine-tune with cents, and save the result — free exports keep the whole track, up to 10 minutes or 40 MB, as WAV or MP3. There is no account and nothing is uploaded, so the free tier costs nothing to run and shows no watermark. Taking a sung take down into a comfortable key instead of a whole song? The [vocal pitch changer](/vocal-pitch-changer/) page covers the same shift tuned for voice."
+      "id": "harmony-and-tone",
+      "title": "What shifting a whole song does to harmony and sound",
+      "body": "Every note in the mix moves together, so the song stays in tune with itself — the chord relationships, the melody against the bass, none of it changes shape. What does change is the colour. A song lifted several semitones reads brighter and slightly thinner; one taken down reads darker and fuller. Two practical consequences:",
+      "items": [
+        {
+          "title": "Keep the shift modest and the voice stays natural",
+          "body": "small shifts leave the timbre almost untouched; extreme shifts are where any resampling artefact would show, so the tool's ±12 semitone range is there for the rare edge case, not for everyday use."
+        },
+        {
+          "title": "Instrument ranges move with the song",
+          "body": "a track pushed up five semitones may put a guitar line into a register it was never played in — worth one listen on the A/B preview before you export."
+        }
+      ]
+    },
+    {
+      "id": "safe-shift-range",
+      "title": "How many semitones is sensible: the safe range",
+      "body": "The tool allows ±12 semitones, a full octave either way, but the shifts people actually keep are much smaller. Work from the voice, not from a formula:",
+      "items": [
+        {
+          "title": "+1 to +3",
+          "body": "lifts a song that sits slightly low for your voice — the most common shift, and effectively inaudible as a change of tone."
+        },
+        {
+          "title": "−1 to −3",
+          "body": "brings a high original down into a comfortable range for most singers."
+        },
+        {
+          "title": "+4 to +7",
+          "body": "moves the song into a genuinely different key — audible colour change, still fine for backing tracks and karaoke."
+        },
+        {
+          "title": "Beyond ±7",
+          "body": "reserve for instrumentals or special effects; on a lead vocal you will hear it."
+        }
+      ]
+    },
+    {
+      "id": "ab-and-export",
+      "title": "A/B listening and getting the export right",
+      "body": "Deciding by ear beats deciding by number. The tool plays the changed version against the original so you can compare them directly before anything is saved:",
+      "items": [
+        {
+          "title": "A/B the shift",
+          "body": "play the original, then the shifted version, on the same waveform — if the top note strains, come down a semitone and listen again."
+        },
+        {
+          "title": "Commit only when it sits",
+          "body": "the preview is the whole track, not a clip, so what you approve is what you export."
+        },
+        {
+          "title": "Export WAV for further editing",
+          "body": "pick WAV when the file heads into another editor; MP3 when it goes straight to a player or a set list."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "File formats, limits and the questions that come up",
+      "body": "Everything on this page runs in your browser: load a whole MP3 or WAV, shift it between −12 and +12 semitones with cent fine-tuning or straight to a target key, A/B it against the original and export — the file never leaves your device, there is no account and no upload step, and the tempo and length come out exactly as they went in. Free exports keep the whole track, up to 10 minutes or 40 MB, as WAV or MP3. The shorter answers below cover the details people ask next; the full list sits in the FAQ under this section.",
+      "items": [
+        {
+          "title": "Formats",
+          "body": "MP3 and WAV both work as input and export."
+        },
+        {
+          "title": "Where the work happens",
+          "body": "decoded and re-encoded on your own device — nothing uploaded."
+        },
+        {
+          "title": "Vocals rather than full mixes",
+          "body": "the [vocal pitch changer](/vocal-pitch-changer/) page covers the same shift tuned for voice."
+        }
+      ]
     },
     {
       "id": "faq",
