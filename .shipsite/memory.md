@@ -26,7 +26,7 @@ _(none yet)_
 - 2026-12-09 · 导流策略：与 owner 的 Key Finder、BPM Finder、Mashup Maker、Slowed and Reverb 互相导流，用户先查调（Key Finder）再换调（本站）。付费点：整首高音质导出、批量处理、保持音色的高质量算法；免费层浏览器本地处理、零成本。 — why: 规划定价与页面结构时要落实这些付费点和站群互链 (from dijiang:turn_c9d241003cde4b6b944c)
 
 ## Open issues
-_(none yet)_
+- 2026-12-13 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_4a158eb7-cdb-infra-qa)
 
 ## Lessons
 - 2026-12-12 · Native pages (components/native/*) load styles from two sheets: recipe-styles.ts and app/globals.css; a new class must be checked in both or the rule silently does nothing on those pages. — why: Turn-1 fix for the 390 flow-diagram arrows failed until the rules were added to globals.css; recipe-styles.ts already held flow-steps/ss-scroll rules that masked the gap. (from run_25022bb7-db8)

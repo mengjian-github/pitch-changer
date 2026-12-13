@@ -61,6 +61,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             <div className="band-inner">
               {ANCHORS[section.id] ? <span id={ANCHORS[section.id]} className="anchor" aria-hidden="true" /> : null}
               <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.body && !section.items ? <p>{renderCopy(section.body)}</p> : null}
               {section.id === "no-upload" ? (
                 <figure className="no-upload-flow">
                   <div className="flow-steps" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
@@ -104,6 +105,18 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                   </div>
                 </div>
               ) : null}
+              {section.id === "pitch-only" ? (
+                <figure className="no-upload-flow">
+                  <div className="flow-steps" role="img" aria-label="With the shift applied, the key moves while the tempo and the length stay exactly as they were">
+                    <span className="flow-box">Key: moves ±12</span>
+                    <span className="flow-arrow" aria-hidden="true">→</span>
+                    <span className="flow-box">Tempo: stays</span>
+                    <span className="flow-arrow" aria-hidden="true">→</span>
+                    <span className="flow-box">Length: stays</span>
+                  </div>
+                  <figcaption className="flow-none">Only the key moves; the tempo and the length never do.</figcaption>
+                </figure>
+              ) : null}
               {section.body && section.items ? (
                 <div className="split">
                   <p>{renderCopy(section.body)}</p>
@@ -117,7 +130,6 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                   </ul>
                 </div>
               ) : null}
-              {section.body && !section.items ? <p>{renderCopy(section.body)}</p> : null}
               {section.steps ? (
                 <ol className="steps">
                   {section.steps.map((step) => (
