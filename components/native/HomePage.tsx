@@ -61,7 +61,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             <div className="band-inner">
               {ANCHORS[section.id] ? <span id={ANCHORS[section.id]} className="anchor" aria-hidden="true" /> : null}
               <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {section.body && !section.items ? <p>{renderCopy(section.body)}</p> : null}
+              {section.body && !section.items ? <BodyParas text={section.body} /> : null}
               {section.id === "no-upload" ? (
                 <figure className="no-upload-flow">
                   <div className="flow-steps" role="img" aria-label="Your browser decodes the audio, shifts the key and encodes the saved file; no server is involved">
@@ -181,6 +181,17 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
         </div>
       </main>
       <SiteFooter config={config} />
+    </>
+  );
+}
+
+function BodyParas({ text }: { text: string }) {
+  const paras = String(text ?? "").split(/\n\n+/).filter(Boolean);
+  return (
+    <>
+      {paras.map((p, index) => (
+        <p key={index}>{renderCopy(p)}</p>
+      ))}
     </>
   );
 }

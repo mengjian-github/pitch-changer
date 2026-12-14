@@ -64,7 +64,7 @@ export function ChartPage({ config, content }: NativeRouteProps) {
       {extraSections.map((section) => (
         <section key={section.id} id={section.id} className="prose-block">
           <h2>{section.title}</h2>
-          {section.body ? <p>{renderCopy(section.body)}</p> : null}
+          {section.body ? <BodyParas text={section.body} /> : null}
           {section.items ? (
             <ul className="plain-list">
               {section.items.map((item) => (
@@ -80,6 +80,17 @@ export function ChartPage({ config, content }: NativeRouteProps) {
   );
 }
 
+
+function BodyParas({ text }: { text: string }) {
+  const paras = String(text ?? "").split(/\n\n+/).filter(Boolean);
+  return (
+    <>
+      {paras.map((p, index) => (
+        <p key={index}>{renderCopy(p)}</p>
+      ))}
+    </>
+  );
+}
 
 function renderCopy(value: string) {
   const text = String(value ?? "");
