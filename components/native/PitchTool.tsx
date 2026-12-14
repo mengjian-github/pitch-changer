@@ -74,6 +74,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [phase, setPhase] = useState<Phase>("empty");
   const [fileName, setFileName] = useState("");
+  const takingRef = useRef<string>("");
   const [semitones, setSemitones] = useState(0);
   const [cents, setCents] = useState(0);
   const [targetKey, setTargetKey] = useState("");
@@ -139,6 +140,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   }, []);
 
   function reset() {
+    takingRef.current = "";
     cancelRef.current = true;
     if (wavUrl) URL.revokeObjectURL(wavUrl);
     if (origUrl) URL.revokeObjectURL(origUrl);
@@ -160,6 +162,11 @@ export function PitchTool({ ui }: PitchToolProps) {
   }
 
   async function takeFile(file: File) {
+    // The change handler and the poll effect can both deliver the same file;
+    // decode it once, or the two decodes race on the shared refs.
+    const mark = `${file.name}:${file.size}:${file.lastModified}`;
+    if (takingRef.current === mark && decodeRef.current) return;
+    takingRef.current = mark;
     setError("");
     setLimitHit(false);
     if (file.size > MAX_BYTES) {
@@ -367,6 +374,7 @@ export function PitchTool({ ui }: PitchToolProps) {
             onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
           />
         </div>
+        <div className="tool-settings">
         <div className="shift-row">
           <span className="semitone-label" id="format-label">{ui.format}</span>
           <div role="radiogroup" aria-labelledby="format-label" data-tool-input="format">
@@ -393,6 +401,7 @@ export function PitchTool({ ui }: PitchToolProps) {
               <option key={note} value={`${note} major`}>{note} major</option>
             ))}
           </select>
+        </div>
         </div>
 
         {hasFile ? (
