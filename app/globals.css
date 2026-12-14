@@ -220,12 +220,8 @@ main h2 { max-width: 60ch; }
 .tool .shift-row.pitch > label { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; }
 .tool .shift-row.pitch > input[type="range"] { grid-column: 2; grid-row: 1; width: 100%; min-width: 0; }
 .tool .shift-row.pitch > output { grid-column: 3; grid-row: 1; justify-self: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (max-width: 480px) {
-  .tool .shift-row.pitch { grid-template-columns: minmax(78px, 1fr) minmax(0, 1.6fr) auto; column-gap: 10px; max-width: none; }
-}
-
 /* Clear control groups inside the tool: drop, settings, preview, primary action */
-.tool-settings { margin: 20px 0 0; display: grid; gap: 12px; }
+.tool-settings { margin: 20px 0 0; display: grid; gap: 12px; max-width: 720px; }
 .tool .result { margin: 20px 0 0; }
 .tool .result[hidden] { display: none; }
 .tool .capability-actions { margin-top: 20px; }
@@ -238,5 +234,51 @@ main h2 { max-width: 60ch; }
 @media (max-width: 480px) {
   .pack-row { grid-template-columns: 1fr; }
   .plan-buy .btn, .plan-buy .btn-primary { width: 100%; min-width: 0; }
+}
+
+/* Result slip: the tape decoration runs across the top row and never takes a
+   result cell; the three stamps are three columns on desktop, one on mobile. */
+.tool .result .slip { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.tool .result .slip .tape { grid-column: 1 / -1; margin: -12px 0 10px; }
+.tool .result .slip > div:not(.tape) { display: grid; gap: 6px; justify-items: start; }
+@media (max-width: 560px) {
+  .tool .result .slip { grid-template-columns: 1fr; }
+}
+
+/* A/B hear buttons and exports wrap as even chips; downloads stack full-width on phones */
+.tool .result .ab { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool .result > .exports { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+@media (max-width: 560px) {
+  .tool .result > .exports { flex-direction: column; align-items: stretch; }
+  .tool .result > .exports > .btn { width: 100%; }
+}
+
+/* Settings rows share the pitch rows' 720px measure: label column fixed at 140px,
+   control follows immediately, left-aligned (no 815px label column in the empty state) */
+.tool .tool-settings .shift-row {
+  grid-template-columns: 140px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+}
+.tool .tool-settings .shift-row > .semitone-label { grid-column: 1; }
+.tool .tool-settings .shift-row > [role="radiogroup"],
+.tool .tool-settings .shift-row > select { grid-column: 2; min-width: 0; }
+
+/* Narrow screens: label and reading share the first row, the slider takes the
+   second row full width (the desktop grid-area:1/2 must not shrink the track) */
+@media (max-width: 560px) {
+  .tool .shift-row.pitch { grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+  .tool .shift-row.pitch > .semitone-label,
+  .tool .shift-row.pitch > label { grid-column: 1; grid-row: 1; }
+  .tool .shift-row.pitch > output { grid-column: 2; grid-row: 1; justify-self: end; }
+  .tool .shift-row.pitch > input[type="range"] {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+  .tool .tool-settings .shift-row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .tool .tool-settings .shift-row > .semitone-label,
+  .tool .tool-settings .shift-row > [role="radiogroup"],
+  .tool .tool-settings .shift-row > select { grid-column: 1; }
 }
 
