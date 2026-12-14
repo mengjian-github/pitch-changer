@@ -87,7 +87,7 @@
     {
       "id": "safe-shift-range",
       "title": "How many semitones is sensible: the safe range",
-      "body": "The tool allows ±12 semitones, a full octave either way, but the shifts people actually keep are much smaller. Work from the voice, not from a formula:",
+      "body": "The tool allows ±12 semitones, a full octave either way, but the shifts people actually keep are much smaller. Work from the voice, not from a formula (a vocal-only take has its own page, the [vocal pitch changer](/vocal-pitch-changer/), where the shift is tuned for voice):",
       "items": [
         {
           "title": "+1 to +3",

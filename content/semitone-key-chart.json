@@ -18,7 +18,7 @@
     {
       "id": "voice-ranges",
       "title": "Which voice parts sit in which keys (bass to soprano)",
-      "body": "This key chart for singers pairs each voice part's usual range with the keys that keep the melody inside it. If you are wondering what key should I sing in, find your lowest and highest comfortable notes, then pick a key whose melody stays between them — these vocal range keys are where most songs sit comfortably for each voice.",
+      "body": "This key chart for singers pairs each voice part's usual range with the keys that keep the melody inside it. If you are wondering what key should I sing in, find your lowest and highest comfortable notes, then pick a key whose melody stays between them — these vocal range keys are where most songs sit comfortably for each voice. When you are moving a full mix instead of singing over it, the [vocal pitch changer](/vocal-pitch-changer/) takes the whole track into your chosen key in one step.",
       "items": [
         {
           "title": "Bass — about E2–E4",

@@ -83,7 +83,7 @@
     {
       "id": "semitone-table",
       "title": "Change the key, not the tempo: semitone reference",
-      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
+      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer. If the track is an isolated vocal take rather than a full mix, the [vocal pitch changer](/vocal-pitch-changer/) does the same tempo-safe shift on the voice alone. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
     },
     {
       "id": "pitch-only",
