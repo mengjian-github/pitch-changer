@@ -22,13 +22,17 @@ a:hover { color: var(--text); }
 .skip { position: absolute; left: 24px; top: 8px; transform: translateY(-160%); }
 .skip:focus { transform: none; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 9; }
 main[tabindex="-1"]:focus { outline: none; }
-.stage, .band, .back-to-tool, main.page > section, main.page > form {
+.stage, .band, .back-to-tool, main.page > section, main.page > form, main.page > p.cta-row {
   width: min(var(--content), 100%);
   margin-left: auto;
   margin-right: auto;
   padding-left: 24px;
   padding-right: 24px;
   box-sizing: border-box;
+}
+main.page > p.cta-row {
+  max-width: none;
+  text-wrap: normal;
 }
 .site-header {
   width: min(var(--content), 100%);
@@ -80,7 +84,7 @@ p.updated { max-width: 1120px; box-sizing: border-box; }
 .band + .band { margin-top: var(--space-section); }
 .lede { max-width: 60ch; margin: 0 0 16px; }
 .below-tool { max-width: 60ch; margin: 16px 0 0; font-size: 16px; }
-.tool { background: var(--surface); border-radius: 12px; padding: 20px; }
+.tool { background: var(--surface); border-radius: 12px; padding: 20px 0; }
 .page { box-sizing: border-box; }
 	.page > section, .page > form { margin-bottom: 0; }
 .page > * + * { margin-top: var(--space-section, 96px); }
