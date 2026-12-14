@@ -114,6 +114,38 @@ async function insertEvent(env, name, path, props, sid, prefix = "evt_") {
   return id;
 }
 
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Records checkout_started with a stable server-side order key (SHA-256 of the
+ * Stripe checkout session id). If the same order key already has a row within
+ * 24h, that row is updated instead of a duplicate insert.
+ */
+async function recordCheckoutStarted(env, props, sid) {
+  const orderKey = String(props.order_key || "");
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  let existing = null;
+  if (orderKey) {
+    // A LIKE pattern carrying the 64-char hex key is rejected by D1; match in JS.
+    const { results } = await env.DB.prepare(
+      "SELECT id, props FROM shipsite_events WHERE name = 'checkout_started' AND occurred_at >= ? ORDER BY occurred_at DESC LIMIT 200",
+    ).bind(since).all();
+    existing = (results || []).find((row) => {
+      try { return JSON.parse(row.props)?.order_key === orderKey; } catch { return false; }
+    }) || null;
+  }
+  if (existing?.id) {
+    await env.DB.prepare(
+      "UPDATE shipsite_events SET props = ?, occurred_at = ?, sid = COALESCE(?, sid) WHERE id = ?",
+    ).bind(JSON.stringify(props), new Date().toISOString(), sid, existing.id).run();
+    return existing.id;
+  }
+  return insertEvent(env, "checkout_started", "/pricing/", props, sid, "evs_");
+}
+
 /**
  * Stores a single event or a {events:[…]} batch. Server-only names are refused
  * with 400 and nothing stored. The visit key is the QA header or the connecting
@@ -375,9 +407,11 @@ async function checkout(request, env, url) {
   const returnPath = safeReturnPath(url.searchParams.get("return"));
   const user = await currentUser(request, env);
   const sid = cookie(request, "shipsite_sid");
-  if (env.DB) {
-    await insertEvent(env, "checkout_started", "/pricing/", { plan: planCode, plan_id: planCode }, /^[0-9a-f]{16}$/.test(sid) ? sid : null, "evs_").catch(() => undefined);
-  }
+  const tag = /^[\w:.-]{1,40}$/.test(String(url.searchParams.get("offer") || "")) ? String(url.searchParams.get("offer")) : "";
+  const moment = /^[\w:.-]{1,40}$/.test(String(url.searchParams.get("moment") || "")) ? String(url.searchParams.get("moment")) : "";
+  const ref = /^[0-9a-f]{16}$/.test(String(url.searchParams.get("ref") || "")) ? String(url.searchParams.get("ref"))
+    : /^[0-9a-f]{16}$/.test(String(url.searchParams.get("sfr") || "")) ? String(url.searchParams.get("sfr")) : "";
+  const synthetic = url.searchParams.get("synthetic") === "1";
   await ensureCustomerColumn(env);
   try {
     const session = await createCheckoutSession(key, project, planCode, {
@@ -387,6 +421,17 @@ async function checkout(request, env, url) {
       returnPath,
       sid: /^[0-9a-f]{16}$/.test(sid) ? sid : "",
     });
+    if (env.DB) {
+      const props = { plan: planCode, plan_id: planCode };
+      if (tag) props.offer_id = tag;
+      if (moment) props.moment = moment;
+      if (ref) props.ref = ref;
+      if (!props.offer_id) props.offer_id = planCode;
+      // Synthetic/test-mode runs are excluded from real conversion counts.
+      if (synthetic || session.livemode === false) props.synthetic = true;
+      if (session.id) props.order_key = await sha256Hex(session.id);
+      await recordCheckoutStarted(env, props, /^[0-9a-f]{16}$/.test(sid) ? sid : null).catch(() => undefined);
+    }
     if (!session.url) return Response.redirect(new URL("/pricing/?pay=checkout_failed", url), 302);
     return new Response(null, { status: 303, headers: payHeaders({ Location: session.url }) });
   } catch (error) {
