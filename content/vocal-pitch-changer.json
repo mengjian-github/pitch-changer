@@ -13,7 +13,7 @@
     {
       "id": "how",
       "title": "How to change a vocal's key",
-      "body": "Add your vocal file to the tool above. Then set the shift either way: drag the control up or down within ±12 semitones, with a cents control for fine-tuning, or pick the target key directly and let the tool work out the distance. Play it back, compare against the original with the A/B switch, and export when it sits right."
+      "body": "Add your vocal file to the tool above. Then set the shift either way: drag the control up or down within ±12 semitones, with a cents control for fine-tuning, or pick the target key directly and let the tool work out the distance. Play it back, compare against the original with the A/B switch, and export when it sits right. The same [free pitch changer](/) handles full mixes too, so one tool covers a whole song and a vocal take."
     },
     {
       "id": "no-chipmunk",

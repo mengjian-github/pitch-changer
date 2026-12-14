@@ -188,6 +188,14 @@
   ],
   "faq": [
     {
+      "question": "Does this work as an MP3 pitch changer?",
+      "answer": "Yes. MP3 is the most common input here: add the file, change pitch of the MP3 by semitones or by target key, and export it back to MP3 or WAV, with the tempo and the length untouched. Nothing is converted to another format behind your back, and the audio never leaves your device."
+    },
+    {
+      "question": "Can I change the pitch of an MP3 without installing anything?",
+      "answer": "Yes. This pitch changer online free of installs and accounts runs entirely in your browser tab: no download, no sign-up and no upload. As an audio pitch changer it works on MP3, WAV, M4A, FLAC and OGG, so whatever format the song arrived in, you shift its key and export in one pass."
+    },
+    {
       "question": "Is Pitch Changer free to use?",
       "answer": "Yes. Uploading, key detection, preview and MP3 or WAV export all work free, with no account. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week. Compare the plans on the free-vs-paid page if you are deciding."
     },
