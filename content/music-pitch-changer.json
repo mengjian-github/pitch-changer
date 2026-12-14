@@ -133,7 +133,7 @@
       "items": [
         {
           "title": "Formats",
-          "body": "MP3 and WAV both work as input and export."
+          "body": "MP3, WAV, FLAC, OGG, M4A, AAC and WEBM load as input; export picks WAV or MP3."
         },
         {
           "title": "Where the work happens",

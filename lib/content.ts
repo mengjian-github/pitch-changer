@@ -74,6 +74,7 @@ export type PageContent = {
   faqTitle?: string;
   /** Short note shown under the tool, not in the first-screen explanation. */
   limitsNote?: string;
+  toolHandoff?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

@@ -2,6 +2,7 @@
   "title": "Vocal Pitch Changer: Change Vocal Key, Speed Unchanged",
   "description": "Shift vocal tracks to your key right in the browser — by semitones or target key. Tempo and length stay the same, no upload, free.",
   "h1": "Vocal Pitch Changer: Shift Your Vocals to Any Key",
+  "toolHandoff": "In the browser, this vocal pitch changer shifts a whole song or a vocal track by semitones and cents while the speed stays unchanged — preview it, then export MP3 or WAV.",
   "heroText": "This page changes the pitch of a vocal or sung track so it sits in your range, while the tempo, length and groove stay exactly as they were. Singers use it to bring a practice track down into a comfortable key; producers use it to move a lead, harmony or choir take without re-recording it. The tool above is preset for vocals: drop in a file and shift it.",
   "ctas": [
     {
@@ -48,6 +49,144 @@
       "id": "export",
       "title": "Export in three steps",
       "body": "One: drop the file in and let the tool decode it. Two: set the shift and preview with the A/B switch. Three: export as MP3 for practice tracks or WAV for the mix, straight from the browser. The file never touches a server — everything runs on your device."
+    },
+    {
+      "id": "hear-one-semitone",
+      "title": "Vocal pitch shifting: hear one semitone first",
+      "body": "Before any maths, load your take and move the shift to **+1 semitone**. Play the original and the shifted version back to back with the A/B switch. A semitone is the smallest named step in Western music — the distance from E to F, or C to C-sharp — and hearing one on a real voice is the fastest way to change voice pitch on a recording and know exactly what one step sounds like. Most decisions a vocal pitch shift asks you to make are just multiples of that first step: 2 semitones is a whole tone, 12 is an octave. Once you can hear one clearly, shifting a vocal to another key stops being a guess and becomes a dial you turn while listening.",
+      "items": [
+        {
+          "title": "+1 or −1 semitone",
+          "body": "The step you feel but barely notice. This is the range where a vocal key change fixes a near-miss: the take was almost in your key."
+        },
+        {
+          "title": "±2 to ±3 semitones",
+          "body": "The everyday range for a voice pitch changer. Enough to move a song into a comfortable register while the vocal still sounds entirely like the singer."
+        },
+        {
+          "title": "±5 semitones and beyond",
+          "body": "Where a vocal pitch shift starts to be audible as an effect rather than a correction. Useful, but listen critically — see the section below on how far a voice can go."
+        }
+      ]
+    },
+    {
+      "id": "how-many-semitones",
+      "title": "How many semitones: judge by your own vocal range",
+      "body": "The right amount comes from your voice, not from a formula. Find the highest note of the original melody, find the highest note you sing comfortably, and the distance between them — in semitones — is your shift. A voice pitch changer can only move the recording; it cannot move your range. So the honest order is: know your comfortable range first, then turn the shift control until the melody's peak lands inside it. Sing the first chorus along with the preview at a few settings; the one where you stop reaching is the right one.",
+      "items": [
+        {
+          "title": "Find the peak note",
+          "body": "Hum the highest note the melody reaches. If you strain or flip into falsetto, the track sits above your range and needs to come down."
+        },
+        {
+          "title": "Find your ceiling",
+          "body": "Sing your highest comfortable sustained note. The gap between that note and the melody's peak, counted on a keyboard or with the key chart, is the semitones you need to change the key of the vocal."
+        },
+        {
+          "title": "Preview, then commit",
+          "body": "Play the chorus at the computed shift. If it now feels too low at the bottom of your range, split the difference — a vocal key change rarely has to be exact, only comfortable."
+        }
+      ]
+    },
+    {
+      "id": "cents-fine-tuning",
+      "title": "Cents fine-tuning: use it when vocal and backing track need to align",
+      "body": "One semitone divides into 100 cents, and the cents control moves a vocal pitch shift by that fine a step. You reach for it in two situations. First, reference tuning: a backing track or a karaoke mix tuned to A = 432 Hz or 435 Hz sits slightly flat against a vocal recorded at the modern standard A = 440 Hz — a nudge of roughly ±32 or ±20 cents brings them into tune. Second, creative placement: shifting a double-tracked lead by +10 to +15 cents widens it, and detuning a harmony by a few cents thickens a stack. For a plain vocal key change that has to match nothing but your own voice, leave cents at zero.",
+      "items": [
+        {
+          "title": "432 Hz reference",
+          "body": "Music tuned to A = 432 Hz runs about 32 cents flat of A = 440 Hz. Shift the track by +32 cents to bring it up to concert pitch."
+        },
+        {
+          "title": "435 Hz reference",
+          "body": "Older French-style tuning sits about 20 cents flat of A = 440 Hz; +20 cents aligns it."
+        },
+        {
+          "title": "Tape and vinyl warble",
+          "body": "A transfer that drifts a few cents across its length is normal; judge the cents setting on the loudest, most sustained section, not the intro."
+        }
+      ]
+    },
+    {
+      "id": "how-far-natural",
+      "title": "How far a vocal can shift before it stops sounding human",
+      "body": "Pitch-shift algorithms move the vibration rate of every partial in the voice, including the formant resonances that make a tenor a tenor and an alto an alto. The farther you push, the more those resonances drift away from the vocal shape that produced them. The practical bands, from cleanest to most artificial:",
+      "items": [
+        {
+          "title": "Up to ±3 semitones",
+          "body": "Effectively invisible. Formant drift is small enough that listeners hear a singer who simply chose a different key."
+        },
+        {
+          "title": "±4 to ±6 semitones",
+          "body": "Usable but audible on solo exposed vocals. Tone thickens going down and thins going up; backing vocals and dense mixes hide it better than a naked lead."
+        },
+        {
+          "title": "Beyond ±7 semitones",
+          "body": "The chipmunk or growl zone. Still a legitimate effect, but no longer a transparent vocal pitch shift — re-recording the take in the new key beats any setting here."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a male vocal from the original key to the target key",
+      "body": "Say you want to move a male vocal into a new key for a baritone practising against an original sung by a tenor. The song sits in E major; its melody peaks at the G-sharp above the tenor's middle register. The baritone's comfortable ceiling is D. The distance from G-sharp down to D is 6 semitones — more than the transparent band, so instead of the full move, split it: shift the track **−3 semitones**, which lands the peak at E, inside the baritone's range, and keeps the vocal sounding natural. If a different part of the range then feels bottom-heavy, finish with the cents control, not another whole semitone. This is the whole method: count the gap, cap the shift where the voice stays human, and bridge what remains with cents.",
+      "items": [
+        {
+          "title": "Count the gap",
+          "body": "Peak note G-sharp, ceiling D: six semitone steps down on a keyboard, or read it off the semitone key chart."
+        },
+        {
+          "title": "Cap for naturalness",
+          "body": "Full shift would be −6. Capped at −3, the move stays inside the transparent band."
+        },
+        {
+          "title": "Fine-tune the rest",
+          "body": "Preview, and if the low end sits uncomfortably, a small cents adjustment closes the last of the gap without another formant stretch."
+        }
+      ]
+    },
+    {
+      "id": "voice-parts-keys",
+      "title": "Voice parts and common keys: the semitone key table at a glance",
+      "body": "A vocal key change is easiest to plan on paper first. The table pairs each voice part with the keys it typically sings in, and the intervals that move a song between them. Read your row, find the target key, and the crossing cell is the semitone setting to dial in — then confirm with your ears in the tool.",
+      "items": [
+        {
+          "title": "Bass and baritone",
+          "body": "Comfort zone roughly G2–D4. Songs in E, F, G and A suit them directly; a tenor original usually comes down 3 to 5 semitones."
+        },
+        {
+          "title": "Tenor and alto",
+          "body": "Comfort zone roughly C3–A4. Pop originals in C, D, E and G sit well; a baritone original comes up 3 to 4 semitones."
+        },
+        {
+          "title": "Soprano",
+          "body": "Comfort zone roughly C4–C6. An alto-led original comes up 4 to 5 semitones; check the top-of-chorus notes at that setting before committing."
+        }
+      ]
+    },
+    {
+      "id": "export-mp3-wav",
+      "title": "Export: MP3 or WAV for vocals",
+      "body": "Both formats leave the tool with the pitch shift fully rendered and the tempo untouched. Choose by what happens to the file next:",
+      "items": [
+        {
+          "title": "MP3 (320 kbps)",
+          "body": "Practice tracks, rehearsal playlists, sending a song key to a band. Small, universal, and indistinguishable from WAV through phone or laptop speakers."
+        },
+        {
+          "title": "WAV (16-bit, 44.1 kHz or higher)",
+          "body": "Vocals headed for a DAW, a mix session or further processing. Lossless, so a later compressor or de-esser works on exactly the audio you previewed."
+        },
+        {
+          "title": "One rule of thumb",
+          "body": "Export WAV once the vocal pitch shift is final and you plan to keep editing; export MP3 once it is final and you plan to listen. Both are one click in the tool above."
+        }
+      ]
+    },
+    {
+      "id": "try-your-own",
+      "title": "Back to the tool: try it once with your own recording",
+      "body": "Every number on this page becomes obvious in about thirty seconds with a real file. Scroll back to the tool at the top, drop in a take — a verse is enough — and turn the shift control while the A/B switch alternates. Count semitones against your own range, use cents only when something else must stay in tune, and export the setting that lets you sing the whole song without reaching. That is all a voice pitch changer needs to do, and it does it without leaving your browser."
     }
   ],
   "faq": [

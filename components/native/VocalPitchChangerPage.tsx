@@ -18,6 +18,7 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
       <section id="tool" aria-label={content.h1}>
         <PitchTool ui={ui} />
       </section>
+      {content.toolHandoff ? <p className="lede">{renderCopy(content.toolHandoff)}</p> : null}
       {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
       {content.ctas?.length ? (
         <p className="cta-row">
