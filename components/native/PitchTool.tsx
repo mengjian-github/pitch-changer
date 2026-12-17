@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { shiftPitchKeepTempo } from "@/lib/pitch/engine";
 import { chromagram, detectKey, transposeLabel, semitonesBetween } from "@/lib/pitch/keys";
 import { encodeMp3, encodeWav } from "@/lib/pitch/encode";
@@ -118,6 +118,16 @@ export function PitchTool({ ui }: PitchToolProps) {
   const decodeRef = useRef<Promise<AudioBuffer | null> | null>(null);
   const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
   const cancelRef = useRef(false);
+  const busy = decoding || phase === "working";
+  const semitoneMin = -12;
+  const semitoneMax = 12;
+  const pitchFill = ((semitones - semitoneMin) / (semitoneMax - semitoneMin)) * 100;
+  const signedSemitones = semitones > 0 ? `+${semitones}` : String(semitones);
+  const adjustSemitones = (amount: number) => {
+    if (busy) return;
+    setTargetKey("");
+    setSemitones((value) => Math.max(semitoneMin, Math.min(semitoneMax, value + amount)));
+  };
 
   useEffect(() => () => {
     if (wavUrl) URL.revokeObjectURL(wavUrl);
@@ -366,18 +376,28 @@ export function PitchTool({ ui }: PitchToolProps) {
 
         <div className="shift-row pitch">
           <label className="semitone-label" htmlFor="semitones">{ui.semitones}</label>
-          <output htmlFor="semitones">{formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}</output>
-          <input
-            id="semitones"
-            data-tool-input="semitones"
-            type="range"
-            min={-12}
-            max={12}
-            step={1}
-            value={semitones}
-            aria-valuetext={formatMessage(ui.semitoneValue, { n: semitones > 0 ? `+${semitones}` : semitones })}
-            onChange={(e) => { setSemitones(Number(e.target.value)); jobNext("adjust"); }}
-          />
+          <div className="pitch-adjust">
+            <button type="button" className="pitch-step" aria-label={ui.decreaseSemitone} disabled={busy || semitones <= semitoneMin} onClick={() => adjustSemitones(-1)}>−</button>
+            <input
+              id="semitones"
+              data-tool-input="semitones"
+              type="range"
+              min={semitoneMin}
+              max={semitoneMax}
+              step={1}
+              value={semitones}
+              disabled={busy}
+              aria-describedby="semitone-feedback"
+              style={{ "--pitch-fill": `${pitchFill}%` } as CSSProperties}
+              aria-valuetext={formatMessage(ui.semitoneValue, { n: signedSemitones })}
+              onChange={(e) => { setSemitones(Number(e.target.value)); setTargetKey(""); jobNext("adjust"); }}
+            />
+            <button type="button" className="pitch-step" aria-label={ui.increaseSemitone} disabled={busy || semitones >= semitoneMax} onClick={() => adjustSemitones(1)}>+</button>
+          </div>
+          <output id="semitone-feedback" className="pitch-reading" htmlFor="semitones" aria-live="polite" aria-atomic="true" aria-label={formatMessage(ui.semitoneValue, { n: signedSemitones })}>
+            <span className="pitch-value">{signedSemitones} <span className="pitch-unit">{Math.abs(semitones) === 1 ? ui.semitoneUnit : ui.semitonesUnit}</span></span>
+            {newKey !== "—" ? <span className="pitch-next">{ui.newKey}: <strong>{newKey}</strong></span> : null}
+          </output>
         </div>
         <details className="pitch-options" open={hasFile}>
           <summary>More options</summary>
@@ -462,11 +482,14 @@ export function PitchTool({ ui }: PitchToolProps) {
               <div className="tape" />
               <div>
                 <label className="k" htmlFor="detected-key">{ui.originalKey}</label>
+                <div className="key-select-wrap">
                 <select
                   id="detected-key"
                   className="slip-select"
                   data-tool-input="detectedKey"
                   value={keyLabel || "—"}
+                  disabled={busy}
+                  title="Correct the detected key"
                   onChange={(e) => {
                     const next = e.target.value;
                     setKeyLabel(next);
@@ -483,6 +506,7 @@ export function PitchTool({ ui }: PitchToolProps) {
                     <option key={k} value={k}>{k}</option>
                   ))}
                 </select>
+                </div>
               </div>
               <div><span className="k">{ui.shift}</span><strong>{semitones > 0 ? `+${semitones}` : semitones}</strong></div>
               {newKey !== "—" ? <div className="new"><span className="k">{ui.newKey}</span><strong>{newKey}</strong></div> : null}

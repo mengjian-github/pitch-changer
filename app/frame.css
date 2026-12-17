@@ -286,6 +286,19 @@
   .ss-field > .ss-field-control { grid-column: 1; min-inline-size: 0; }
   .ss-field > .ss-field-value { grid-column: 2; font-variant-numeric: tabular-nums; text-align: end; }
   .ss-field > .ss-field-control:last-child { grid-column: 1 / -1; }
+  /* A contact form can use bare label/control pairs without a Fields grid.
+     Keep each label closer to its own control than to the previous one. */
+  :where(form.ss-contact[data-shipsite-contact]:has(> .ss-field + .ss-field)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-related);
+    justify-items: start;
+  }
+  :where(form.ss-contact[data-shipsite-contact]) > .ss-field:where(:has(> label + :is(input, select, textarea))) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-self: stretch;
+    min-inline-size: 0;
+  }
   /* A newly revealed label should not move the existing controls. Take the shared label
      width from the available space, so separate settings groups use the same edge. */
   @container ss-form (min-width: 32rem) {
@@ -367,6 +380,8 @@
   .ss-plan[data-featured] { border-color: var(--accent, currentColor); box-shadow: 0 0 0 1px var(--accent, currentColor); }
   .ss-plan > * { margin-block: 0; }
   .ss-plan-name { font-size: var(--step-1); }
+  :where(.ss-plan-name:has(> .ss-plan-rec)) { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2xs); }
+  :where(.ss-plan-name > .ss-plan-rec) { font-size: var(--step--1); overflow-wrap: anywhere; }
   .ss-plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs); }
   .ss-plan-amount { font-size: var(--step-4); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
   .ss-plan-period, .ss-plan-terms { font-size: var(--step--1); color: var(--text-muted, inherit); }
@@ -437,6 +452,23 @@
     .ss-header-row > a:first-child > span:not(.ss-brand-mark) { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ss-header-actions { margin-inline-start: auto; max-inline-size: 65%; white-space: normal; overflow-wrap: anywhere; gap: var(--space-2xs); }
     .ss-header-menu { display: block; }
+  }
+  /* Narrow account headers already have the page gutter. Older sites add
+     another inset here and set the login label's font, padding and wrapping
+     inline. Keep the complete disabled message, with room for the drawer. */
+  @container ss-header (width < 26rem) {
+    .ss-header-row:has(> .ss-header-actions > [data-shipsite-account]) { padding-inline: 0 !important; gap: 6px; }
+  }
+  @container ss-nav (width < 26rem) {
+    .ss-header-row:has(> .ss-header-actions > [data-shipsite-account]) > .ss-brand { gap: 4px; font-size: 0.875rem; }
+    .ss-header-actions:has(> [data-shipsite-account]) { gap: 6px; }
+    .ss-header-actions:has(> [data-shipsite-account]) .ss-header-menu > summary { min-inline-size: 40px; justify-content: center; }
+    .ss-header-actions > [data-shipsite-account] > [data-shipsite-google-login] {
+      box-sizing: border-box; max-inline-size: 6.25rem; justify-content: center; text-align: center;
+      font-size: var(--step--1) !important; line-height: 1.2 !important; padding: 4px 6px !important;
+      white-space: normal !important; text-wrap: balance;
+    }
+    .ss-header-actions > [data-shipsite-account] > button[aria-expanded] { max-inline-size: 6.25rem !important; }
   }
   .ss-footer { padding-block: var(--ss-section) var(--ss-group); }
   .ss-footer > .ss-container { grid-column: feature; display: flex; flex-direction: column; gap: var(--ss-group); }
