@@ -145,7 +145,7 @@
     {
       "id": "how-many-semitones",
       "title": "How many semitones: pick by ear (with the semitone and key chart)",
-      "body": "Start from what you hear, not from a formula. Sing a line of the melody over the A/B preview — if the top note strains, take the shift down a semitone. When you want the exact key name instead of a feel, use the [semitone and key chart](/semitone-key-chart/): it maps every semitone count to the resulting major and minor key, so you can go from \"two up\" straight to \"E minor from D minor\". For a music-first walkthrough, the [music pitch changer](/music-pitch-changer/) page shows the three steps on a whole song.",
+      "body": "Start from what you hear, not from a formula. Sing a line of the melody over the A/B preview — if the top note strains, take the shift down a semitone.\n\n When you want the exact key name instead of a feel, use the [semitone and key chart](/semitone-key-chart/): it maps every semitone count to the resulting major and minor key, so you can go from \"two up\" straight to \"E minor from D minor\".\n\n For a music-first walkthrough, the [music pitch changer](/music-pitch-changer/) page shows the three steps on a whole song.",
       "items": [
         {
           "title": "+1 or +2",
@@ -168,7 +168,7 @@
     {
       "id": "online-vs-desktop",
       "title": "Online pitch changing vs desktop software: no install, no upload",
-      "body": "Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine. Free covers the full workflow, including exporting the whole song as MP3 or WAV (the ceiling is under \"What free covers\" above); paid lifts the ceiling for longer files, higher quality and more monthly exports. For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download.",
+      "body": "Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine.\n\n Free covers the full workflow, including exporting the whole song as MP3 or WAV (the ceiling is under \"What free covers\" above); paid lifts the ceiling for longer files, higher quality and more monthly exports.\n\n For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download.",
       "items": [
         {
           "title": "A desktop audio pitch changer",

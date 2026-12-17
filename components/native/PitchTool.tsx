@@ -69,11 +69,32 @@ function peaksOf(mono: Float32Array, bars: number): number[] {
   return out.map((p) => p / max);
 }
 
+// Use the strongest channel in the analysis window. Quiet or hard-panned
+// tracks can have a silent first channel, and summing can cancel opposite
+// phases. Keep the original PCM intact and avoid a second track-sized buffer.
+function analysisChannel(buffer: AudioBuffer): Float32Array {
+  let best = buffer.getChannelData(0);
+  if (buffer.numberOfChannels === 1) return best;
+  const end = Math.min(buffer.length, buffer.sampleRate * 180);
+  let strongest = -1;
+  for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+    const data = buffer.getChannelData(channel);
+    let energy = 0;
+    for (let i = 0; i < end; i++) energy += data[i] * data[i];
+    if (energy > strongest) {
+      strongest = energy;
+      best = data;
+    }
+  }
+  return best;
+}
+
 export function PitchTool({ ui }: PitchToolProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [phase, setPhase] = useState<Phase>("empty");
   const [fileName, setFileName] = useState("");
+  const takingRef = useRef<string>("");
   const [semitones, setSemitones] = useState(0);
   const [cents, setCents] = useState(0);
   const [targetKey, setTargetKey] = useState("");
@@ -139,6 +160,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   }, []);
 
   function reset() {
+    takingRef.current = "";
     cancelRef.current = true;
     if (wavUrl) URL.revokeObjectURL(wavUrl);
     if (origUrl) URL.revokeObjectURL(origUrl);
@@ -160,6 +182,11 @@ export function PitchTool({ ui }: PitchToolProps) {
   }
 
   async function takeFile(file: File) {
+    // The change handler and the poll effect can both deliver the same file;
+    // decode it once, or the two decodes race on the shared refs.
+    const mark = `${file.name}:${file.size}:${file.lastModified}`;
+    if (takingRef.current === mark && decodeRef.current) return;
+    takingRef.current = mark;
     setError("");
     setLimitHit(false);
     if (file.size > MAX_BYTES) {
@@ -187,7 +214,7 @@ export function PitchTool({ ui }: PitchToolProps) {
         }
         sourceRef.current = buf;
         setDuration(buf.duration);
-        const mono = buf.getChannelData(0);
+        const mono = analysisChannel(buf);
         setPeaks(peaksOf(mono, 64));
         const key = detectKey(chromagram(mono, buf.sampleRate));
         setKeyLabel(key.confidence > 0.15 ? key.label : "—");
@@ -352,48 +379,53 @@ export function PitchTool({ ui }: PitchToolProps) {
             onChange={(e) => { setSemitones(Number(e.target.value)); jobNext("adjust"); }}
           />
         </div>
-        <div className="shift-row pitch">
-          <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
-          <output htmlFor="cents">{cents}</output>
-          <input
-            id="cents"
-            data-tool-input="cents"
-            type="range"
-            min={-50}
-            max={50}
-            step={1}
-            value={cents}
-            aria-valuetext={`${cents} cents`}
-            onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
-          />
-        </div>
-        <div className="shift-row">
-          <span className="semitone-label" id="format-label">{ui.format}</span>
-          <div role="radiogroup" aria-labelledby="format-label" data-tool-input="format">
-            <label><input type="radio" name="format" value="mp3" checked={format === "mp3"} onChange={() => setFormat("mp3")} /> {ui.mp3}</label>
-            <label><input type="radio" name="format" value="wav" checked={format === "wav"} onChange={() => setFormat("wav")} /> {ui.wav}</label>
+        <details className="pitch-options" open={hasFile}>
+          <summary>More options</summary>
+          <div className="shift-row pitch">
+            <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
+            <output htmlFor="cents">{cents}</output>
+            <input
+              id="cents"
+              data-tool-input="cents"
+              type="range"
+              min={-50}
+              max={50}
+              step={1}
+              value={cents}
+              aria-valuetext={`${cents} cents`}
+              onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
+            />
           </div>
-        </div>
-        <div className="shift-row">
-          <label className="semitone-label" htmlFor="target-key">{ui.targetKey}</label>
-          <select
-            id="target-key"
-            data-tool-input="targetKey"
-            value={targetKey}
-            onChange={(e) => {
-              const next = e.target.value;
-              setTargetKey(next);
-              if (!next || keyLabel === "—") return;
-              const delta = semitonesBetween(keyLabel, next);
-              if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
-            }}
-          >
-            <option value="">{ui.targetNone}</option>
-            {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].map((note) => (
-              <option key={note} value={`${note} major`}>{note} major</option>
-            ))}
-          </select>
-        </div>
+          <div className="tool-settings">
+          <div className="shift-row">
+            <span className="semitone-label" id="format-label">{ui.format}</span>
+            <div role="radiogroup" aria-labelledby="format-label" data-tool-input="format">
+              <label><input type="radio" name="format" value="mp3" checked={format === "mp3"} onChange={() => setFormat("mp3")} /> {ui.mp3}</label>
+              <label><input type="radio" name="format" value="wav" checked={format === "wav"} onChange={() => setFormat("wav")} /> {ui.wav}</label>
+            </div>
+          </div>
+          <div className="shift-row">
+            <label className="semitone-label" htmlFor="target-key">{ui.targetKey}</label>
+            <select
+              id="target-key"
+              data-tool-input="targetKey"
+              value={targetKey}
+              onChange={(e) => {
+                const next = e.target.value;
+                setTargetKey(next);
+                if (!next || keyLabel === "—") return;
+                const delta = semitonesBetween(keyLabel, next);
+                if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
+              }}
+            >
+              <option value="">{ui.targetNone}</option>
+              {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].map((note) => (
+                <option key={note} value={`${note} major`}>{note} major</option>
+              ))}
+            </select>
+          </div>
+          </div>
+        </details>
 
         {hasFile ? (
           <div className="capability-actions">

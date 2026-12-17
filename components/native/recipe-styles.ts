@@ -34,8 +34,8 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 .tier .badge{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;padding:4px 8px;border-radius:6px;align-self:flex-start}
 .tier .btn-primary{min-width:0;width:100%;white-space:normal}
 .plan-buy{display:flex;flex-direction:column;gap:10px;margin-top:auto;min-height:11.75rem;justify-content:flex-start}
-.offer-terms{font-size:13px;color:var(--secondary);margin:0}
-.offer-terms summary{cursor:pointer;color:var(--secondary);font-size:13px;min-height:32px;display:flex;align-items:center}
+.offer-terms{font-size:14px;color:var(--secondary);margin:0}
+.offer-terms summary{cursor:pointer;color:var(--secondary);font-size:14px;min-height:32px;display:flex;align-items:center}
 .pack-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .packs article{background:var(--surface);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .packs article .btn,.packs article .btn-line{margin-top:auto;align-self:stretch;justify-content:center}
@@ -83,7 +83,7 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 .listen-compare h3{margin:0;font-family:var(--heading-font);font-size:21px}
 .listen-compare p{margin:4px 0 0}
 /* plan grid: three cards on the shared left edge, rows aligned */
-.plans.band-edge{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;padding-left:4px;padding-right:4px}
+.plans.band-edge{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:var(--space-section);padding-left:4px;padding-right:4px}
 .tier{position:relative}
 .tier .badge{position:absolute;top:20px;right:20px}
 .tier .price{margin:0}

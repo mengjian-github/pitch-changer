@@ -216,8 +216,8 @@
     {
       "path": "/semitone-key-chart/",
       "contentKey": "semitone-key-chart",
-      "title": "Semitone and key chart for singers",
-      "description": "A semitone key chart of all 12 major and minor keys, with the shift from C and the enharmonic spelling, so a singer can pick the new key before changing a song.",
+      "title": "Semitone chart: how many semitones between two keys",
+      "description": "Count the semitones between any two keys on the 12-key chart, then shift the track in the pitch changer with tempo kept. A shift keeps the mode.",
       "index": true,
       "canonical": "/semitone-key-chart/",
       "navLabel": "Key chart",
@@ -239,7 +239,7 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-16"
     },
     {
       "path": "/music-pitch-changer/",
