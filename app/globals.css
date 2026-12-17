@@ -211,7 +211,7 @@ main h2 { max-width: 60ch; }
 
 /* Semitones and Cents rows: label | slider | reading on one aligned grid, capped width */
 .tool .shift-row.pitch {
-  grid-template-columns: minmax(92px, 140px) minmax(0, 1fr) minmax(84px, 96px);
+  grid-template-columns: minmax(92px, 140px) minmax(0, 1fr) auto;
   column-gap: 16px;
   max-width: 720px;
   margin-left: 0;
@@ -219,7 +219,7 @@ main h2 { max-width: 60ch; }
 .tool .shift-row.pitch > .semitone-label,
 .tool .shift-row.pitch > label { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; }
 .tool .shift-row.pitch > input[type="range"] { grid-column: 2; grid-row: 1; width: 100%; min-width: 0; }
-.tool .shift-row.pitch > output { grid-column: 3; grid-row: 1; justify-self: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tool .shift-row.pitch > output { grid-column: 3; grid-row: 1; justify-self: end; min-width: 0; max-width: 100%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Clear control groups inside the tool: drop, settings, preview, primary action */
 .tool-settings { margin: 20px 0 0; display: grid; gap: 12px; max-width: 720px; }
 .tool .result { margin: 20px 0 0; }
@@ -381,16 +381,6 @@ main h2 { max-width: 60ch; }
   }
   #pitch-tool > .pitch-options { margin-top: -14px; }
   #pitch-tool > .pitch-options .tool-settings { margin-top: 12px; }
-  #pitch-tool > .shift-row.pitch {
-    grid-template-columns: minmax(0, 1fr) auto;
-    margin: 0;
-  }
-  #pitch-tool > .shift-row.pitch > output {
-    grid-area: 1 / 2;
-  }
-  #pitch-tool > .shift-row.pitch > input[type=range] {
-    grid-area: 2 / 1 / 3 / -1;
-  }
   #pitch-tool > .tool-settings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px;
