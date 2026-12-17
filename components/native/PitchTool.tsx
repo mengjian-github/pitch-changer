@@ -98,7 +98,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [semitones, setSemitones] = useState(0);
   const [cents, setCents] = useState(0);
   const [targetKey, setTargetKey] = useState("");
-  const [format, setFormat] = useState<"mp3" | "wav">("mp3");
+  const [format, setFormat] = useState<"mp3" | "wav">("wav");
   const [error, setError] = useState("");
   const [progress, setProgress] = useState(0);
   const [over, setOver] = useState(false);
@@ -517,13 +517,24 @@ export function PitchTool({ ui }: PitchToolProps) {
                 }}
               />
               <div className="ab">
-                <button type="button" className={hear === "original" ? "btn on" : "btn"} onClick={() => setHear("original")}>{ui.abOriginal}</button>
-                <button type="button" className={hear === "shifted" ? "btn on" : "btn"} onClick={() => setHear("shifted")}>{ui.abShifted}</button>
+                <button type="button" className="btn on" aria-pressed={hear === "original"} onClick={() => setHear(hear === "shifted" ? "original" : "shifted")}>
+                  {hear === "original" ? ui.abOriginal : ui.abShifted}
+                </button>
               </div>
             </div>
             <div className="exports" data-shipsite-moment="export">
-              <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); downloadWav(); }}>{ui.downloadWav}</button>
-              <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
+              <button
+                type="button"
+                className="btn"
+                data-tool-download={format}
+                onClick={() => {
+                  recordEvent("export", { format, tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
+                  if (format === "wav") downloadWav();
+                  else void downloadMp3();
+                }}
+              >
+                {format === "wav" ? ui.downloadWav : ui.downloadMp3}
+              </button>
             </div>
             <p className="local-note">{ui.localNote}</p>
             {limitHit ? (
