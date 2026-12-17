@@ -82,7 +82,8 @@ export function PricingPage({ config }: NativeRouteProps) {
                 <CheckoutLink plan={tier.monthly} label={tier.cta} />
                 {tier.annual ? <CheckoutLink plan={tier.annual} label={`${tier.name} yearly — ${tier.id === "pro" ? "$49 a year" : "$119 a year"}`} /> : null}
                 {tier.id === "pro" ? <details className="offer-terms"><summary>Offer terms and limits</summary><p>{ui.offerTerms}</p></details> : null}
-                {tier.id === "pro" ? <p className="offer-terms">About $4.08/mo · save 18% · billed $49 yearly</p> : null}
+                {tier.id === "pro" ? <p className="offer-terms">About $4.08/mo · save 12% in your first year · billed $49 yearly</p> : null}
+                {tier.id === "pro" ? <p className="offer-terms">Year one compared with $55.89 ($1 first month + 11 × $4.99). Renewals save 18% against the regular $4.99/month price.</p> : null}
               </div>
             ) : (
               <div className="plan-buy"><a className="btn btn-primary" href={tier.href}>{tier.cta}</a></div>
@@ -108,9 +109,11 @@ export function PricingPage({ config }: NativeRouteProps) {
       </section>
       <section className="band" id="manage">
         <h2>Manage or cancel</h2>
+        <p><a className="btn btn-line" href="/api/auth/google/start?returnTo=%2Fpricing%2F%23manage" data-shipsite-restore-purchase>Restore a guest purchase</a></p>
         <p>
           Subscribers cancel or update a card in the billing portal; the question below explains what cancelling changes.
           Bought without signing in? Your plan is saved against the email you paid with — sign in with that email (Google) on any device and your purchase comes back.
+          If you cannot sign in with that email, contact <a href="/contact/">support</a> with your receipt or order id.
         </p>
         <figure className="no-upload-flow">
           <div className="flow-steps" role="img" aria-label="Pay with your email, and sign in with that email later on any device to bring the plan back">

@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-14 · 联系页在宽屏下图文与表单并排，窄屏时改为纵向排列。 — owner's words: "联系页在宽屏下图文与表单并排，窄屏纵向。" — why: 这是针对本站联系页的具体版式决定，供后续轮次保持。 (from owner)
 - 2026-12-11 · Pitch Changer is fixed by editing the live source in place: no re-plan, no rebuild, prices, plan names and checkout untouched. — owner's words: "Change the source of the current live version directly: do not re-plan and do not rebuild the site from the plan. Edit the existing pages and components in place. Prices, plan names and checkout stay exactly as they are live." — examples, not rules: the repeated "The plans" prose is the only copy to cut — why: The operator wants only a layout clean-up of the current live version, preserving the commercial setup. (from owner)
 - 2026-12-11 · Tool-first on the home page: only the one-line H1 above the tool; the intro paragraph, anchor links and everything else sit below it. — owner's words: "Tool-first on the home page and every tool page: only the one-line H1 above the tool, everything else below it." — examples, not rules: the anchor links may go below the tool or be dropped — why: The operator set a standing layout intent for this site's tool pages. (from owner)
 - 2026-12-11 · 把付款流程改为免登录直接付款：付款邮箱即账号，付款后自动登录并把权益绑定到该邮箱，之后可用该邮箱或 Google 登录找回；免费使用规则保持不变。 — owner's words: "访客直接去付款，付款邮箱就是账号，付完自动登录、权益绑定到这个邮箱；之后可以用这个邮箱或 Google 登录找回。免费使用的规则不变。改完直接上线。" — examples, not rules: 免费卡片上写着「No account」 — why: 原来付款前强制 Google 登录与免费卡片「No account」的说法矛盾，挡住了付费转化。 (from owner)
@@ -26,6 +27,7 @@ _(none yet)_
 - 2026-12-09 · 导流策略：与 owner 的 Key Finder、BPM Finder、Mashup Maker、Slowed and Reverb 互相导流，用户先查调（Key Finder）再换调（本站）。付费点：整首高音质导出、批量处理、保持音色的高质量算法；免费层浏览器本地处理、零成本。 — why: 规划定价与页面结构时要落实这些付费点和站群互链 (from dijiang:turn_c9d241003cde4b6b944c)
 
 ## Open issues
+- 2026-12-15 · holdGoLive 预览仍被发到正式站：ver_61e2f093-7b6（排版优化预览，主人要求验收前绝不发布）于 12-14 17:22 UTC 被自动发布到正式环境，发布闸门不是主人本人批准。凡主人要求「只预览不发布」的版本，发布前必须再核对正式环境实际版本，不能只看队列备注里的 hold 字样。 — why: 主人 12-14 明确要求排版优化只出预览、验收前绝不发布，但系统当天仍把该版本发布到正式站；需要防止同类违背再次发生并提醒后续核对正式版本。 (from dijiang:turn_08abe484c1f546f49920)
 - 2026-12-13 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_37ea2d59-8a2-infra-qa)
 
 ## Lessons
