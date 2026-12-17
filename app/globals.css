@@ -146,7 +146,7 @@ body:has([data-shipsite-plan]) .faq p { max-width: 60ch; }
 .shift-row.pitch { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .shift-row.pitch .semitone-label { grid-column: 1; }
 .shift-row.pitch output { grid-column: 2; grid-row: 1; min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
-.shift-row.pitch input[type="range"] { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.shift-row.pitch > input[type="range"] { grid-column: 1 / -1; width: 100%; min-width: 0; }
 .shift-row input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
 .capability-actions { margin-top: 16px; }
 .capability-actions .btn-primary { min-width: 360px; width: auto; max-width: 100%; align-self: flex-start; }
@@ -285,12 +285,7 @@ main h2 { max-width: 60ch; }
 
 /* Pitch controls: explicit step targets, a filled track and immediate key feedback. */
 .tool .shift-row.pitch > .pitch-adjust { grid-column: 2; grid-row: 1; }
-.pitch-adjust { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 12px; min-width: 0; }
-.pitch-step { width: 44px; height: 44px; padding: 0; border: 2px solid var(--secondary); border-radius: 8px; background: #3A0E20; color: var(--accent); font: 700 28px/1 var(--font); cursor: pointer; }
-.pitch-step:hover:not(:disabled) { border-color: var(--accent); background: #5C1830; }
-.pitch-step:active:not(:disabled) { background: var(--accent); color: var(--on-accent); transform: translateY(1px); }
-.pitch-step:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.pitch-step:disabled { opacity: .45; cursor: not-allowed; }
+.pitch-adjust { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-width: 0; }
 .pitch-adjust input[type="range"] { background: linear-gradient(to right, var(--accent) 0 var(--range-progress, 50%), #E7D3A8 var(--range-progress, 50%) 100%); }
 .pitch-adjust input[type="range"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .pitch-adjust input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--text); }
@@ -366,9 +361,9 @@ main h2 { max-width: 60ch; }
 @media (min-width: 900px) {
   #pitch-tool {
     display: grid;
-    gap: 24px 48px;
+    gap: 14px 48px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 28px 32px 32px;
+    padding: 20px 32px 16px;
   }
   #pitch-tool > :not(.shift-row.pitch) {
     grid-column: 1 / -1;
@@ -392,6 +387,21 @@ main h2 { max-width: 60ch; }
     grid-template-columns: max-content minmax(0, 1fr);
     margin-top: 0;
   }
+  /* Result fits the fold: slip on the left, waveform + player + exports on the right */
+  #pitch-tool > .result:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 40px;
+    row-gap: 8px;
+    align-items: start;
+  }
+  #pitch-tool > .result > .slip { grid-column: 1; grid-row: 1; }
+  #pitch-tool > .result > .format-read { grid-column: 1; grid-row: 2; margin: 0; }
+  #pitch-tool > .result > .wave { grid-column: 2; grid-row: 1; margin-top: 0; align-self: center; }
+  #pitch-tool > .result > .transport { grid-column: 2; grid-row: 2; }
+  #pitch-tool > .result > .exports { grid-column: 2; grid-row: 3; margin-top: 4px; }
+  #pitch-tool > .result > .local-note,
+  #pitch-tool > .result > .limit-note { grid-column: 1 / -1; grid-row: 4; margin: 0; }
 }
 @media (max-width: 560px) {
   .ss-header .ss-header-row { padding-inline: 0; }

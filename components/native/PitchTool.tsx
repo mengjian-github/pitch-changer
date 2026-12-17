@@ -123,12 +123,6 @@ export function PitchTool({ ui }: PitchToolProps) {
   const semitoneMax = 12;
   const pitchFill = ((semitones - semitoneMin) / (semitoneMax - semitoneMin)) * 100;
   const signedSemitones = semitones > 0 ? `+${semitones}` : String(semitones);
-  const adjustSemitones = (amount: number) => {
-    if (busy) return;
-    setTargetKey("");
-    setSemitones((value) => Math.max(semitoneMin, Math.min(semitoneMax, value + amount)));
-  };
-
   useEffect(() => () => {
     if (wavUrl) URL.revokeObjectURL(wavUrl);
     if (origUrl) URL.revokeObjectURL(origUrl);
@@ -169,27 +163,7 @@ export function PitchTool({ ui }: PitchToolProps) {
     return () => window.clearInterval(id);
   }, []);
 
-  function reset() {
-    takingRef.current = "";
-    cancelRef.current = true;
-    if (wavUrl) URL.revokeObjectURL(wavUrl);
-    if (origUrl) URL.revokeObjectURL(origUrl);
-    setWavUrl("");
-    setOrigUrl("");
-    setPhase("empty");
-    setFileName("");
-    setError("");
-    setKeyLabel("");
-    setPeaks([]);
-    setLimitHit(false);
-    setBadAudio(false);
-    setDecoding(false);
-    setPlaying(false);
-    sourceRef.current = null;
-    decodeRef.current = null;
-    shiftedRef.current = null;
-    if (inputRef.current) inputRef.current.value = "";
-  }
+
 
   async function takeFile(file: File) {
     // The change handler and the poll effect can both deliver the same file;
@@ -377,7 +351,6 @@ export function PitchTool({ ui }: PitchToolProps) {
         <div className="shift-row pitch">
           <label className="semitone-label" htmlFor="semitones">{ui.semitones}</label>
           <div className="pitch-adjust">
-            <button type="button" className="pitch-step" aria-label={ui.decreaseSemitone} disabled={busy || semitones <= semitoneMin} onClick={() => adjustSemitones(-1)}>−</button>
             <input
               id="semitones"
               data-tool-input="semitones"
@@ -392,14 +365,13 @@ export function PitchTool({ ui }: PitchToolProps) {
               aria-valuetext={formatMessage(ui.semitoneValue, { n: signedSemitones })}
               onChange={(e) => { setSemitones(Number(e.target.value)); setTargetKey(""); jobNext("adjust"); }}
             />
-            <button type="button" className="pitch-step" aria-label={ui.increaseSemitone} disabled={busy || semitones >= semitoneMax} onClick={() => adjustSemitones(1)}>+</button>
           </div>
           <output id="semitone-feedback" className="pitch-reading" htmlFor="semitones" aria-live="polite" aria-atomic="true" aria-label={formatMessage(ui.semitoneValue, { n: signedSemitones })}>
             <span className="pitch-value">{signedSemitones} <span className="pitch-unit">{Math.abs(semitones) === 1 ? ui.semitoneUnit : ui.semitonesUnit}</span></span>
             {newKey !== "—" ? <span className="pitch-next">{ui.newKey}: <strong>{newKey}</strong></span> : null}
           </output>
         </div>
-        <details className="pitch-options" open={hasFile}>
+        <details className="pitch-options">
           <summary>More options</summary>
           <div className="shift-row pitch">
             <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
@@ -552,7 +524,6 @@ export function PitchTool({ ui }: PitchToolProps) {
             <div className="exports" data-shipsite-moment="export">
               <button type="button" className="btn" data-tool-download="wav" onClick={() => { recordEvent("export", { format: "wav", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); downloadWav(); }}>{ui.downloadWav}</button>
               <button type="button" className="btn" data-tool-download="mp3" onClick={() => { recordEvent("export", { format: "mp3", tool: "pitch-shift", attempt_id: currentAttempt() ?? "" }); void downloadMp3(); }}>{ui.downloadMp3}</button>
-              <button type="button" className="quiet" onClick={() => { jobNext("another"); reset(); }}>{ui.startOver}</button>
             </div>
             <p className="local-note">{ui.localNote}</p>
             {limitHit ? (
