@@ -541,7 +541,7 @@ export function PitchTool({ ui }: PitchToolProps) {
               <div className="limit-note" data-shipsite-moment="export">
                 <p>{ui.offerTitle}</p>
                 <p>{ui.offerFree}. {ui.offerPro}.</p>
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
+                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro&offer=pro-intro" data-shipsite-cta data-shipsite-moment="export" data-shipsite-offer="pro-intro" data-shipsite-checkout data-product="pro">{ui.offerButton}</a>
                 <p className="offer-terms">{ui.offerTerms}</p>
               </div>
             ) : null}

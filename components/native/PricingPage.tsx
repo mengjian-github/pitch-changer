@@ -21,7 +21,7 @@ const PACKS = [
 
 function CheckoutLink({ plan, label }: { plan: string; label: string }) {
   return (
-    <a className="btn btn-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
+    <a className="btn btn-primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-cta data-shipsite-moment="pricing" data-shipsite-offer={plan} data-shipsite-checkout data-product={plan}>
       {label}
     </a>
   );
