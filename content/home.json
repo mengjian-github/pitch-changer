@@ -3,6 +3,8 @@
   "description": "Free online pitch changer: change a song's key by up to 12 semitones, tempo unchanged, right in your browser. No upload, no sign-up, MP3 or WAV export.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
   "heroText": "Add a song, shift it up to ±12 semitones with cent fine-tuning or pick the target key directly, A/B the original against the changed version, and export free as MP3 or WAV — all done on your own device.",
+  "toolDefinition": "A pitch changer is an audio tool that transposes a recording from one musical key to another by moving its pitch in semitones, with cents for finer steps.",
+  "workedExample": "Worked semitone example: a song in G major shifted down 3 semitones lands in E major (G → F♯ → F → E); one semitone is a frequency ratio of 2^(1/12) ≈ 1.0595, so 440 Hz moved +2 semitones is about 493.9 Hz (B4).",
   "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
@@ -83,7 +85,7 @@
     {
       "id": "semitone-table",
       "title": "Change the key, not the tempo: semitone reference",
-      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer. If the track is an isolated vocal take rather than a full mix, the [vocal pitch changer](/vocal-pitch-changer/) does the same tempo-safe shift on the voice alone. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
+      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer. For shifting a whole song — a complete mix, not a single stem — the [music pitch changer](/music-pitch-changer/) applies the same semitone shift to the full track. If the track is an isolated vocal take rather than a full mix, the [vocal pitch changer](/vocal-pitch-changer/) does the same tempo-safe shift on the voice alone. That is pitch shifting that keeps tempo: the key moves, the speed does not ([how pitch scaling works](https://en.wikipedia.org/wiki/Audio_time-stretching_and_pitch_scaling))."
     },
     {
       "id": "pitch-only",
