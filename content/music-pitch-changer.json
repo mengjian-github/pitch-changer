@@ -67,7 +67,21 @@
     {
       "id": "pitch-without-tempo",
       "title": "How the pitch moves while the tempo stays put",
-      "body": "Resampling audio to a new pitch normally drags the speed with it: shift up and the song runs faster, shift down and it drags. A music pitch changer that keeps the two separate resamples the audio and re-pitch-shifts each frame so the sample count — and therefore the length — never changes. That is why a +3 semitone export here has the same length to the second as the file you dropped in: the drums still land where they landed, the words keep their phrasing, and the groove is untouched. It is the difference between a usable shifted track and the chipmunk effect cheaper pitch shifters leave behind.",
+      "body": "Resampling audio to a new pitch normally drags the speed with it: shift up and the song runs faster, shift down and it drags. A music pitch changer that keeps the two separate resamples the audio and re-pitch-shifts each frame so the sample count — and therefore the length — never changes.",
+      "items": [
+        {
+          "title": "Same length to the second",
+          "body": "A +3 semitone export here has the same length to the second as the file you dropped in."
+        },
+        {
+          "title": "Groove untouched",
+          "body": "The drums still land where they landed, the words keep their phrasing, and the groove is untouched."
+        },
+        {
+          "title": "No chipmunk effect",
+          "body": "It is the difference between a usable shifted track and the chipmunk effect cheaper pitch shifters leave behind."
+        }
+      ],
       "table": {
         "columns": ["Property", "Original", "After pitch shift"],
         "rows": [

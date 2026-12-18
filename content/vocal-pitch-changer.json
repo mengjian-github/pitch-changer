@@ -27,16 +27,28 @@
       "body": "Most singers land within a few semitones of the original. These starting points cover the usual cases — fine-tune from there with the cents control if a setting sits between notes.",
       "items": [
         {
-          "title": "Male vocals",
-          "body": "Shifting a male lead down 2 to 4 semitones takes a track out of the strain zone for a lower voice; up 1 to 2 semitones suits a tenor covering a baritone original."
+          "title": "Male vocals — down",
+          "body": "Shifting a male lead down 2 to 4 semitones takes a track out of the strain zone for a lower voice."
         },
         {
-          "title": "Female vocals",
-          "body": "A female take over a male original often wants 4 to 5 semitones down; raising by 2 to 3 semitones lifts a mid-range take into a brighter, higher placement."
+          "title": "Male vocals — up",
+          "body": "Up 1 to 2 semitones suits a tenor covering a baritone original."
         },
         {
-          "title": "Choir and ensemble",
-          "body": "Choir settings usually need smaller moves — 1 to 2 semitones — so the blend between sections holds. Shift the whole choir track as one file rather than per singer to keep the tuning intact."
+          "title": "Female vocals — down",
+          "body": "A female take over a male original often wants 4 to 5 semitones down."
+        },
+        {
+          "title": "Female vocals — up",
+          "body": "Raising by 2 to 3 semitones lifts a mid-range take into a brighter, higher placement."
+        },
+        {
+          "title": "Choir — how far",
+          "body": "Choir settings usually need smaller moves — 1 to 2 semitones — so the blend between sections holds."
+        },
+        {
+          "title": "Choir — how",
+          "body": "Shift the whole choir track as one file rather than per singer to keep the tuning intact."
         }
       ]
     },
@@ -53,8 +65,20 @@
     {
       "id": "hear-one-semitone",
       "title": "Vocal pitch shifting: hear one semitone first",
-      "body": "Before any maths, load your take and move the shift to **+1 semitone**. Play the original and the shifted version back to back with the A/B switch. A semitone is the smallest named step in Western music — the distance from E to F, or C to C-sharp — and hearing one on a real voice is the fastest way to change voice pitch on a recording and know exactly what one step sounds like. Most decisions a vocal pitch shift asks you to make are just multiples of that first step: 2 semitones is a whole tone, 12 is an octave. Once you can hear one clearly, shifting a vocal to another key stops being a guess and becomes a dial you turn while listening.",
+      "body": "Before any maths, load your take and move the shift to **+1 semitone**. Play the original and the shifted version back to back with the A/B switch.",
       "items": [
+        {
+          "title": "What one semitone is",
+          "body": "A semitone is the smallest named step in Western music — the distance from E to F, or C to C-sharp — and hearing one on a real voice is the fastest way to change voice pitch on a recording and know exactly what one step sounds like."
+        },
+        {
+          "title": "Everything is a multiple",
+          "body": "Most decisions a vocal pitch shift asks you to make are just multiples of that first step: 2 semitones is a whole tone, 12 is an octave."
+        },
+        {
+          "title": "From guess to dial",
+          "body": "Once you can hear one clearly, shifting a vocal to another key stops being a guess and becomes a dial you turn while listening."
+        },
         {
           "title": "+1 or −1 semitone",
           "body": "The step you feel but barely notice. This is the range where a vocal key change fixes a near-miss: the take was almost in your key."
@@ -129,11 +153,23 @@
     {
       "id": "worked-example",
       "title": "A worked example: a male vocal from the original key to the target key",
-      "body": "Say you want to move a male vocal into a new key for a baritone practising against an original sung by a tenor. The song sits in E major; its melody peaks at the G-sharp above the tenor's middle register. The baritone's comfortable ceiling is D. The distance from G-sharp down to D is 6 semitones — more than the transparent band, so instead of the full move, split it: shift the track **−3 semitones**, which lands the peak at E, inside the baritone's range, and keeps the vocal sounding natural. If a different part of the range then feels bottom-heavy, finish with the cents control, not another whole semitone. This is the whole method: count the gap, cap the shift where the voice stays human, and bridge what remains with cents.",
+      "body": "Say you want to move a male vocal into a new key for a baritone practising against an original sung by a tenor. The song sits in E major; its melody peaks at the G-sharp above the tenor's middle register. The baritone's comfortable ceiling is D. The distance from G-sharp down to D is 6 semitones — more than the transparent band, so instead of the full move, split it.",
       "items": [
         {
           "title": "Count the gap",
           "body": "Peak note G-sharp, ceiling D: six semitone steps down on a keyboard, or read it off the semitone key chart."
+        },
+        {
+          "title": "Split the move: −3 semitones",
+          "body": "Shift the track **−3 semitones**, which lands the peak at E, inside the baritone's range, and keeps the vocal sounding natural."
+        },
+        {
+          "title": "Finish with cents, not another semitone",
+          "body": "If a different part of the range then feels bottom-heavy, finish with the cents control, not another whole semitone."
+        },
+        {
+          "title": "The whole method",
+          "body": "Count the gap, cap the shift where the voice stays human, and bridge what remains with cents."
         },
         {
           "title": "Cap for naturalness",
