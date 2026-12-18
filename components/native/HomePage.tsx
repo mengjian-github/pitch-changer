@@ -46,6 +46,8 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
             <PitchTool ui={t} />
+            {content.toolDefinition ? <p className="below-tool">{renderCopy(content.toolDefinition)}</p> : null}
+            {content.workedExample ? <p className="below-tool">{renderCopy(content.workedExample)}</p> : null}
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
             <nav className="on-this-page" aria-label="On this page">
               <a href="#who-uses">Who uses it</a>
