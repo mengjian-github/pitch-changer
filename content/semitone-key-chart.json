@@ -48,9 +48,24 @@
       "body": "The shift is the gap between the song's key and the target key on the chart — count rows, sign and all. To shift a song's key down, the number is negative; up, positive.\n\n**Example 1 — G major to E major: −3.** The song sits in G and the singer is comfortable around E. Count down from G: F# (−1), F (−2), E (−3). Set the pitch changer to −3 semitones and the song lands in E at the same speed.\n\n**Example 2 — F major up to A♭ major: +3.** A chorus sits too low at F but the verse is fine. Count up from F: F# (−11 or, the short way, +1), G (+2), A♭ (+3). Set +3 and the chorus lifts into range while the whole track keeps its tempo and length."
     },
     {
+      "id": "any-two-keys",
+      "title": "Any two keys: subtract their shift-from-C values",
+      "body": "The semitone key chart gives every key one number: its signed distance from C (0). To find how many semitones sit between any two keys, subtract the shift-from-C value of the starting key from the target key's value, then wrap the result into −12 to +12.\n\n**How many semitones between G minor and C minor?** G minor sits 7 semitones above C, and C minor is 0, so 0 − 7 = −7: seven semitones down, the same gap as +5 up. Because both keys are minor, the mode stays minor — only the pitch moves.\n\nThe same subtraction works for every row on this semitone key chart. Once the tool detects the song's key, the target key menu does the subtraction for you."
+    },
+    {
+      "id": "going-down",
+      "title": "Going down instead of up: choose the direction for the voice",
+      "body": "Every interval has two names: the same shift can go up or down. G minor to C minor is +5 up or −7 down; both land on C minor, and both keep the tempo and length. Which one to pick depends on the voice, not the maths.\n\nChoose the direction that keeps the melody inside the singer's range, then check the extremes. Shifting up moves the highest note up by the same amount; shifting down moves the lowest note down. Look at the top note and the bottom note of the song and pick the side with room left. If the top is already near the singer's ceiling, go down; if the bottom is already at the floor, go up. The pitch changer accepts both values between −12 and +12, so a direction is never out of reach."
+    },
+    {
+      "id": "changing-mode",
+      "title": "Changing mode is not transposition: F minor to F major",
+      "body": "**F minor to F major semitones: 0.** Both keys share the tonic F, so the shift-from-C value is the same (+5) and the difference is 0 semitones. Nothing is transposed: the root stays F and the third moves from minor to major. The semitone slider moves pitch only, so it cannot change a minor recording into a major one — changing mode is a rearrangement of the notes, not a shift.\n\nWhen the two keys have different roots and different modes, count the root distance only. **B major to F minor semitones: 6.** B sits at −1 from C and F at +5, so 5 − (−1) = +6 (or −6). **D major to A minor semitones: −5 or +7.** D sits at +2 and A at −3, so −3 − 2 = −5 down, the same gap as +7 up. In both mixed-mode pairs the number is the distance between the roots; it transposes the whole song and leaves each chord's mode exactly as it was."
+    },
+    {
       "id": "one-step",
       "title": "The tempo never changes: one step in the tool",
-      "body": "Once the chart gives you the number, it is one step to hear it: open the [pitch changer](/), set that semitone value (add cents if the voice sits between two keys), and play the preview against the original. The shift keeps the tempo and the length exactly as they were, and the file is processed in your browser, not uploaded. Export as MP3 or WAV when the key sits right."
+      "body": "Once the chart gives you the number, it is one step to hear it: open the [pitch changer](/), set that semitone value (add cents if the voice sits between two keys), and play the preview against the original. The shift keeps the tempo and the length exactly as they were, and the file is processed in your browser, not uploaded. Export as MP3 or WAV when the key sits right.\n\n**Setting the number in the browser tool.** Move the semitone slider anywhere from −12 to +12, or pick the target key in More options and let the tool fill the semitones from the detected key. If the singer sits between two keys, nudge the cents slider (up to ±50 cents) for fine tuning. Choose MP3 or WAV under Format, press the main button, and export when the preview sounds right.\n\nNothing about the tempo or the length changes: the song comes out the same speed and the same number of seconds, only in the new key. All of it runs in your browser, so the file is never uploaded."
     },
     {
       "id": "back-to-tool",
