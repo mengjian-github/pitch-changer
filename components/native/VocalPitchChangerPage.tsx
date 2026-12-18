@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/site/SiteChrome";
 import { PitchTool } from "./PitchTool";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { PageTable } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
 export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
@@ -10,6 +11,7 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
     title: string;
     body?: string;
     items?: Array<{ title?: string; body?: string }>;
+    table?: PageTable;
   }>;
 
   return (
@@ -44,6 +46,34 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
               </ul>
             ) : null}
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
+            {section.table ? (
+              <div className="ss-scroll">
+                <table
+                  className="compare key-chart"
+                  aria-label={section.table.caption ?? `${section.title} comparison`}
+                >
+                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {section.table.columns.map((column) => (
+                        <th key={column} scope="col">{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, rowIndex) => (
+                      <tr key={`${section.id}-${rowIndex}`}>
+                        {row.cells.map((cell, cellIndex) => cellIndex === 0 ? (
+                          <th key={cellIndex} scope="row">{renderCopy(cell)}</th>
+                        ) : (
+                          <td key={cellIndex}>{renderCopy(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </section>
         ))}
         {content.faq && content.faq.length > 0 ? (
