@@ -493,3 +493,5 @@ header.ss-header .ss-header-row [data-shipsite-account][data-shipsite-account="s
  header.ss-header .ss-header-row .ss-header-nav > :is(a,details) {white-space:nowrap;font-size:16px}
  header.ss-header .ss-header-row .ss-header-nav > a {display:inline-flex;align-items:center;min-height:44px}
 }
+
+.back-to-tool p a{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}.back-to-tool p{ text-wrap:balance }
