@@ -1,4 +1,5 @@
 import { PageShell } from "@/components/site/SiteChrome";
+import type { PageTable } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
 export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
@@ -9,6 +10,7 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
     type?: string;
     steps?: Array<{ title: string; body: string }>;
     items?: Array<{ title?: string; body?: string }>;
+    table?: PageTable;
   }>;
 
   return (
@@ -49,26 +51,68 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
         <section key={section.id} id={section.id} className="prose-block">
           <h2>{section.title}</h2>
           {section.steps ? (
-            <ol className="steps scan">
-              {section.steps.map((step) => (
-                <li key={step.title}>
-                  <strong>{step.title}</strong>
-                  <p>{renderCopy(step.body)}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="ss-scroll">
+              <table className="compare key-chart" aria-label={`${section.title} steps`}>
+                <thead>
+                  <tr>
+                    <th scope="col">Step</th>
+                    <th scope="col">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.steps.map((step, index) => (
+                    <tr key={step.title}>
+                      <th scope="row">{index + 1}. {step.title}</th>
+                      <td>{renderCopy(step.body)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
           {section.items ? (
-            <ul className="plain-list">
-              {section.items.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <p>{renderCopy(item.body ?? "")}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="ss-scroll">
+              <table className="compare key-chart" aria-label={`${section.title} reference`}>
+                <thead>
+                  <tr>
+                    <th scope="col">Point</th>
+                    <th scope="col">What to know</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.items.map((item) => (
+                    <tr key={item.title}>
+                      <th scope="row">{item.title}</th>
+                      <td>{renderCopy(item.body ?? "")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
           {section.body ? <p>{renderCopy(section.body)}</p> : null}
+          {section.table ? (
+            <div className="ss-scroll">
+              <table className="compare key-chart" aria-label={`${section.title} comparison`}>
+                <thead>
+                  <tr>
+                    {section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, rowIndex) => (
+                    <tr key={`${section.id}-${rowIndex}`}>
+                      {row.cells.map((cell, cellIndex) => cellIndex === 0 ? (
+                        <th key={cellIndex} scope="row">{renderCopy(cell)}</th>
+                      ) : (
+                        <td key={cellIndex}>{renderCopy(cell)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
         </section>
         );
       })}

@@ -6,7 +6,7 @@
   "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
   "ctas": [
     {
-      "label": "Change a key now",
+      "label": "Choose a song and set the semitones",
       "href": "/",
       "primary": true,
       "action": "link"

@@ -464,7 +464,7 @@
         {
           "type": "actions",
           "variant": "underlined verb",
-          "label": "Change a key now"
+          "label": "Choose a song and set the semitones"
         },
         {
           "type": "footer"
@@ -737,7 +737,7 @@
           {
             "type": "actions",
             "variant": "underlined verb",
-            "label": "Change a key now"
+            "label": "Choose a song and set the semitones"
           },
           {
             "type": "footer"

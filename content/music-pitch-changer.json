@@ -67,7 +67,15 @@
     {
       "id": "pitch-without-tempo",
       "title": "How the pitch moves while the tempo stays put",
-      "body": "Resampling audio to a new pitch normally drags the speed with it: shift up and the song runs faster, shift down and it drags. A music pitch changer that keeps the two separate resamples the audio and re-pitch-shifts each frame so the sample count — and therefore the length — never changes. That is why a +3 semitone export here has the same length to the second as the file you dropped in: the drums still land where they landed, the words keep their phrasing, and the groove is untouched. It is the difference between a usable shifted track and the chipmunk effect cheaper pitch shifters leave behind."
+      "body": "Resampling audio to a new pitch normally drags the speed with it: shift up and the song runs faster, shift down and it drags. A music pitch changer that keeps the two separate resamples the audio and re-pitch-shifts each frame so the sample count — and therefore the length — never changes. That is why a +3 semitone export here has the same length to the second as the file you dropped in: the drums still land where they landed, the words keep their phrasing, and the groove is untouched. It is the difference between a usable shifted track and the chipmunk effect cheaper pitch shifters leave behind.",
+      "table": {
+        "columns": ["Property", "Original", "After pitch shift"],
+        "rows": [
+          { "cells": ["Key", "Detected key", "Detected key plus the chosen semitone shift"] },
+          { "cells": ["Tempo", "Original BPM", "Same BPM"] },
+          { "cells": ["Length", "Original duration", "Same duration"] }
+        ]
+      }
     },
     {
       "id": "harmony-and-tone",
@@ -138,10 +146,6 @@
         {
           "title": "Where the work happens",
           "body": "decoded and re-encoded on your own device — nothing uploaded."
-        },
-        {
-          "title": "Vocals rather than full mixes",
-          "body": "the [vocal pitch changer](/vocal-pitch-changer/) page covers the same shift tuned for voice."
         }
       ]
     },
