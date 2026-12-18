@@ -162,7 +162,106 @@
           "title": "Soprano",
           "body": "Comfort zone roughly C4–C6. An alto-led original comes up 4 to 5 semitones; check the top-of-chorus notes at that setting before committing."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Semitone setting from the song’s current key to the target key",
+        "columns": [
+          "Song’s key",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "A",
+          "B"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "C",
+              "0",
+              "+2",
+              "+4",
+              "+5",
+              "−5",
+              "−3",
+              "−1"
+            ]
+          },
+          {
+            "cells": [
+              "D",
+              "−2",
+              "0",
+              "+2",
+              "+3",
+              "+5",
+              "−5",
+              "−3"
+            ]
+          },
+          {
+            "cells": [
+              "E",
+              "−4",
+              "−2",
+              "0",
+              "+1",
+              "+3",
+              "+5",
+              "−5"
+            ]
+          },
+          {
+            "cells": [
+              "F",
+              "−5",
+              "−3",
+              "−1",
+              "0",
+              "+2",
+              "+4",
+              "+6"
+            ]
+          },
+          {
+            "cells": [
+              "G",
+              "+5",
+              "−5",
+              "−3",
+              "−2",
+              "0",
+              "+2",
+              "+4"
+            ]
+          },
+          {
+            "cells": [
+              "A",
+              "+3",
+              "+5",
+              "−5",
+              "−4",
+              "−2",
+              "0",
+              "+2"
+            ]
+          },
+          {
+            "cells": [
+              "B",
+              "+1",
+              "+3",
+              "+5",
+              "+6",
+              "−4",
+              "−2",
+              "0"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "export-mp3-wav",
