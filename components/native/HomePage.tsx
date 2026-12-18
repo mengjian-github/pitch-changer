@@ -121,7 +121,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
               ) : null}
               {section.body && section.items ? (
                 <>
-                  <p>{renderCopy(section.body)}</p>
+                  <BodyParas text={section.body} />
                   <ul className="plain-list split-list">
                     {section.items.map((item, index) => (
                       <li key={item.title ?? item.q ?? index}>

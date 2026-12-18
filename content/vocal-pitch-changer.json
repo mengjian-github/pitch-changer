@@ -25,32 +25,18 @@
       "id": "common-shifts",
       "title": "Common vocal shift amounts",
       "body": "Most singers land within a few semitones of the original. These starting points cover the usual cases — fine-tune from there with the cents control if a setting sits between notes.",
-      "items": [
-        {
-          "title": "Male vocals — down",
-          "body": "Shifting a male lead down 2 to 4 semitones takes a track out of the strain zone for a lower voice."
-        },
-        {
-          "title": "Male vocals — up",
-          "body": "Up 1 to 2 semitones suits a tenor covering a baritone original."
-        },
-        {
-          "title": "Female vocals — down",
-          "body": "A female take over a male original often wants 4 to 5 semitones down."
-        },
-        {
-          "title": "Female vocals — up",
-          "body": "Raising by 2 to 3 semitones lifts a mid-range take into a brighter, higher placement."
-        },
-        {
-          "title": "Choir — how far",
-          "body": "Choir settings usually need smaller moves — 1 to 2 semitones — so the blend between sections holds."
-        },
-        {
-          "title": "Choir — how",
-          "body": "Shift the whole choir track as one file rather than per singer to keep the tuning intact."
-        }
-      ]
+      "table": {
+        "caption": "Common vocal shift amounts",
+        "columns": ["Voice part", "Direction", "Suggested shift"],
+        "rows": [
+          ["Male vocals", "Down", "2 to 4 semitones — takes a male lead out of the strain zone for a lower voice."],
+          ["Male vocals", "Up", "1 to 2 semitones — suits a tenor covering a baritone original."],
+          ["Female vocals", "Down", "4 to 5 semitones — a female take over a male original often wants this much."],
+          ["Female vocals", "Up", "2 to 3 semitones — lifts a mid-range take into a brighter, higher placement."],
+          ["Choir", "Down or up", "Only 1 to 2 semitones, so the blend between sections holds."],
+          ["Choir", "How", "Shift the whole choir track as one file rather than per singer to keep the tuning intact."]
+        ]
+      }
     },
     {
       "id": "harmony",

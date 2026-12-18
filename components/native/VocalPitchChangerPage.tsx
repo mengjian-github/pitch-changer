@@ -11,7 +11,7 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
     title: string;
     body?: string;
     items?: Array<{ title?: string; body?: string }>;
-    table?: PageTable;
+    table?: { caption?: string; columns: string[]; rows: Array<string[] | PageTable["rows"][number]> };
   }>;
 
   return (
@@ -61,15 +61,18 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
                     </tr>
                   </thead>
                   <tbody>
-                    {section.table.rows.map((row, rowIndex) => (
+                    {section.table.rows.map((row, rowIndex) => {
+                      const cells: string[] = Array.isArray(row) ? row : row.cells;
+                      return (
                       <tr key={`${section.id}-${rowIndex}`}>
-                        {row.cells.map((cell, cellIndex) => cellIndex === 0 ? (
+                        {cells.map((cell, cellIndex) => cellIndex === 0 ? (
                           <th key={cellIndex} scope="row">{renderCopy(cell)}</th>
                         ) : (
                           <td key={cellIndex}>{renderCopy(cell)}</td>
                         ))}
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
