@@ -85,7 +85,7 @@
     {
       "id": "semitone-table",
       "title": "Change the key, not the tempo: semitone reference",
-      "body": "To change song key, each semitone is one step on the key chart, and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer.",
+      "body": "To change song key, each semitone is one step on the [semitone key chart](/semitone-key-chart/), and the speed never moves with it. Pick the step that fits the voice you are singing with, not the one that fits the original singer.",
       "items": [
         {
           "title": "Whole songs",
