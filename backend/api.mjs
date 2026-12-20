@@ -139,8 +139,19 @@ async function insertEvent(env, name, path, props, sid, prefix = "evt_", idIn = 
   // anything else gets a fresh server id, so a forged id cannot collide.
   const shaped = typeof idIn === "string" && /^(evt_|evs_)[0-9a-f]{16}$/.test(idIn) ? idIn : null;
   // A retried POST replays its ids: one row per event, so a re-sent
-  // page_view or visit never doubles the count.
-[replaced 501 chars, read_output("t8.29.args")]
+  // page_view or visit never doubles the count. A client id that already has
+  // a row hits the primary key, and that replay stores nothing new.
+  const id = shaped ?? eventId(prefix);
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(id, name, path || null, JSON.stringify(props ?? {}), new Date().toISOString(), sid || null).run();
+    return { id, inserted: true };
+  } catch (error) {
+    if (/UNIQUE constraint failed/i.test(String(error?.message ?? error))) return { id, inserted: false };
+    throw error;
+  }
+}
 
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -209,6 +220,8 @@ async function storeEvent(request, env) {
     const { id, inserted } = await insertEvent(env, item.name, path, props, sidOf(item, props), "evt_", item.id);
     ids.push(id);
     if (inserted) stored += 1;
+  }
+  return json({ ok: true, id: ids[0], stored });
 }
 
 async function storeContact(request, env) {
