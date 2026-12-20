@@ -41,6 +41,7 @@ const primary = {
   fileTooLarge: "This file is over {limit}. Trim it or pick a shorter song.",
   badFile: "That file could not be read as audio. Try an MP3 or WAV.",
   shiftFailed: "The pitch shift stopped before it finished. Try again, or a shorter file.",
+  mp3ExportFailed: "MP3 export failed — the encoder could not load. Once you are back online, press Download MP3 here again; your shifted audio and settings are still saved.",
   localNote: "Processed on this device. The song is not uploaded.",
   waitCompare: "Free takes longer on this device. Pro finishes the same song sooner.",
   freeLabel: "Free, on this device",

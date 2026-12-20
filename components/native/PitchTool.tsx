@@ -100,6 +100,8 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [targetKey, setTargetKey] = useState("");
   const [format, setFormat] = useState<"mp3" | "wav">("wav");
   const [error, setError] = useState("");
+  const [mp3Note, setMp3Note] = useState("");
+  const [mp3Busy, setMp3Busy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [over, setOver] = useState(false);
   const [keyLabel, setKeyLabel] = useState("");
@@ -173,6 +175,8 @@ export function PitchTool({ ui }: PitchToolProps) {
     takingRef.current = mark;
     setError("");
     setLimitHit(false);
+    setMp3Note("");
+    setMp3Busy(false);
     if (file.size > MAX_BYTES) {
       setPhase("error");
       setError(formatMessage(ui.fileTooLarge, { limit: "40 MB" }));
@@ -286,16 +290,26 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   async function downloadMp3() {
     const s = shiftedRef.current;
-    if (!s) return;
-    const blob = await encodeMp3(s.left, s.right, s.rate);
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.mp3`;
-    a.setAttribute("data-tool-download", "mp3");
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    jobNext("download");
+    if (!s || mp3Busy) return;
+    setMp3Busy(true);
+    try {
+      const blob = await encodeMp3(s.left, s.right, s.rate);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName.replace(/\.[^.]+$/, "") + `-pitch${semitones}.mp3`;
+      a.setAttribute("data-tool-download", "mp3");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setMp3Note("");
+      jobNext("download");
+    } catch {
+      // Keep the shifted audio and every setting; only the encoder failed.
+      setMp3Note(ui.mp3ExportFailed);
+      recordEvent("task_error", { tool: "pitch-shift", attempt_id: currentAttempt() ?? "", reason: "mp3_export_failed" });
+    } finally {
+      setMp3Busy(false);
+    }
   }
 
   function downloadWav() {
@@ -527,6 +541,7 @@ export function PitchTool({ ui }: PitchToolProps) {
                 type="button"
                 className="btn"
                 data-tool-download={format}
+                disabled={mp3Busy}
                 onClick={() => {
                   recordEvent("export", { format, tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
                   if (format === "wav") downloadWav();
@@ -535,6 +550,9 @@ export function PitchTool({ ui }: PitchToolProps) {
               >
                 {format === "wav" ? ui.downloadWav : ui.downloadMp3}
               </button>
+              {mp3Note ? (
+                <p className="tool-error" role="alert">{mp3Note}</p>
+              ) : null}
             </div>
             <p className="local-note">{ui.localNote}</p>
             {limitHit ? (
