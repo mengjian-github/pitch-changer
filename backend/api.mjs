@@ -87,6 +87,34 @@ function eventId(prefix = "evt_") {
   return prefix + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// A browser version claim is only ever validated against this shape; the
+// server writers never trust one and stamp SHIPSITE_EVENT_VERSION instead.
+const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+
+function eventVersion(env) {
+  const version = env?.SHIPSITE_EVENT_VERSION;
+  return typeof version === "string" && EVENT_VERSION_RE.test(version) ? version : null;
+}
+
+/** Keeps only validated first-party props on a browser event: a
+ * site_version_id must match the kit's shape, entrance is a boolean. */
+function sanitizeBrowserProps(props) {
+  if (props.site_version_id !== undefined && !(typeof props.site_version_id === "string" && EVENT_VERSION_RE.test(props.site_version_id))) {
+    delete props.site_version_id;
+  }
+  if (props.entrance !== undefined) props.entrance = props.entrance === true;
+  return props;
+}
+
+/** Server writers (checkout_started, purchase, refund, first_paid_use) ignore
+ * any browser version claim and stamp only the validated env version, or none. */
+function stampServerVersion(env, props) {
+  delete props.site_version_id;
+  const version = eventVersion(env);
+  if (version) props.site_version_id = version;
+  return props;
+}
+
 function visitOf(request) {
   const header = request.headers.get("x-shipsite-qa-visit");
   if (header && /^[A-Za-z0-9_-]{1,64}$/.test(header)) return header;
@@ -106,13 +134,13 @@ function sidOf(item, props) {
   return /^[0-9a-f]{16}$/.test(raw) ? raw : null;
 }
 
-async function insertEvent(env, name, path, props, sid, prefix = "evt_") {
-  const id = eventId(prefix);
-  await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
-  ).bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid).run();
-  return id;
-}
+async function insertEvent(env, name, path, props, sid, prefix = "evt_", idIn = null) {
+  // A client-chosen id is trusted only for the shape of an evt_/evs_ id;
+  // anything else gets a fresh server id, so a forged id cannot collide.
+  const shaped = typeof idIn === "string" && /^(evt_|evs_)[0-9a-f]{16}$/.test(idIn) ? idIn : null;
+  // A retried POST replays its ids: one row per event, so a re-sent
+  // page_view or visit never doubles the count.
+[replaced 501 chars, read_output("t8.29.args")]
 
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -125,6 +153,8 @@ async function sha256Hex(text) {
  * 24h, that row is updated instead of a duplicate insert.
  */
 async function recordCheckoutStarted(env, props, sid) {
+  // checkout_started is a server writer: it never trusts a browser version claim.
+  stampServerVersion(env, props);
   const orderKey = String(props.order_key || "");
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   let existing = null;
@@ -168,13 +198,17 @@ async function storeEvent(request, env) {
   ).bind(windowStart, `%"visit":"${visit}"%`).first();
   if (Number(recent?.n ?? 0) + items.length > MAX_EVENTS_PER_VISIT) return json({ error: "rate_limited" }, 429);
   const ids = [];
+  let stored = 0;
   for (const item of items) {
     const path = typeof item.path === "string" && item.path.length <= 200 ? item.path : "";
     const props = item.props && typeof item.props === "object" && !Array.isArray(item.props) ? { ...item.props } : {};
+    sanitizeBrowserProps(props);
     props.visit = visit;
-    ids.push(await insertEvent(env, item.name, path, props, sidOf(item, props)));
-  }
-  return json({ ok: true, id: ids[0], stored: ids.length });
+    // A replayed POST (same event id) must not double a count: insertEvent
+    // ignores an id that already exists, so only a new row counts as stored.
+    const { id, inserted } = await insertEvent(env, item.name, path, props, sidOf(item, props), "evt_", item.id);
+    ids.push(id);
+    if (inserted) stored += 1;
 }
 
 async function storeContact(request, env) {
@@ -509,6 +543,7 @@ async function recordPurchase(env, obj, fallbackTier) {
   const purchaseProps = { plan: tierId, amount_usd: amount };
   if (obj.metadata?.offer) purchaseProps.offer = String(obj.metadata.offer);
   if (!isLiveKey(env) || obj.livemode === false) purchaseProps.test = true;
+  stampServerVersion(env, purchaseProps);
   const orderId = String(obj.id || "");
   const already = orderId
     ? await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'purchase' AND props LIKE ?").bind(`%"order":"${orderId}"%`).first()
@@ -529,7 +564,9 @@ async function recordPurchase(env, obj, fallbackTier) {
     .first()
     .catch(() => null);
   if (!paidBefore) {
-    await insertEvent(env, "first_paid_use", "/pricing/", { plan: tierId, account: resolvedAccountId }, obj.metadata?.shipsite_sid || null, "evs_").catch(() => undefined);
+    const firstProps = { plan: tierId, account: resolvedAccountId };
+    stampServerVersion(env, firstProps);
+    await insertEvent(env, "first_paid_use", "/pricing/", firstProps, obj.metadata?.shipsite_sid || null, "evs_").catch(() => undefined);
   }
   await ensureCustomerColumn(env);
   if (tierId === "pack-3" || tierId === "pack-10") {
@@ -595,6 +632,7 @@ async function webhook(request, env) {
         refund: refundId,
       };
       if (!isLiveKey(env) || obj.livemode === false) refundProps.test = true;
+      stampServerVersion(env, refundProps);
       await insertEvent(env, "refund", "/pricing/", refundProps, obj.metadata?.shipsite_sid || null, "evs_");
     }
     await env.DB.prepare("UPDATE export_pack_grants SET exports = 0 WHERE order_id = ?").bind(refundId).run();

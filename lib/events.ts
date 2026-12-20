@@ -1,122 +1,23 @@
 "use client";
 
-import siteConfig from "@/lib/site-config.json";
+import { track } from "@/lib/shipsite-events";
 
 type EventProps = Record<string, string | number | boolean>;
 
 type ShipsiteWindow = Window & {
-  dataLayer?: unknown[];
-  gtag?: (...args: unknown[]) => void;
-  plausible?: (name: string, opts?: { props: EventProps }) => void;
-  clarity?: (...args: unknown[]) => void;
-  __shipsiteEvents?: unknown[];
   __shipsiteFunnel?: unknown;
 };
 
-const PRODUCTION = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
-const SESSION_MODE = siteConfig.runtimePrivacy?.analytics === "session";
-
-const queue: { name: string; props: EventProps }[] = [];
-let flushTimer: number | undefined;
-const pageViews = new Map<string, number>();
-
-function sessionId(): string | null {
-  if (!SESSION_MODE) return null;
-  try {
-    const existing = window.sessionStorage.getItem("shipsite_sid");
-    if (existing && /^[0-9a-f]{16}$/.test(existing)) return existing;
-    const bytes = new Uint8Array(8);
-    crypto.getRandomValues(bytes);
-    const id = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-    window.sessionStorage.setItem("shipsite_sid", id);
-    return id;
-  } catch {
-    return null;
-  }
-}
-
-function mirror(name: string, props: EventProps) {
-  if (!PRODUCTION || typeof window === "undefined") return;
-  const w = window as ShipsiteWindow;
-  if (typeof w.gtag === "function") {
-    w.gtag("event", name, props);
-  } else if (Array.isArray(w.dataLayer)) {
-    w.dataLayer.push({ event: name, ...props });
-  }
-  if (typeof w.plausible === "function") w.plausible(name, { props });
-  if (typeof w.clarity === "function") w.clarity("event", name);
-}
-
-function flush() {
-  flushTimer = undefined;
-  if (!queue.length || typeof navigator === "undefined") return;
-  const batch = queue.splice(0, queue.length);
-  const sid = sessionId();
-  const body = JSON.stringify({
-    events: batch.map((item) => ({
-      name: item.name,
-      path: window.location.pathname,
-      props: item.props,
-      ...(sid ? { sid } : {}),
-    })),
-  });
-  const url = "/api/_site/events";
-  // A failed store (rate_limited, 5xx, offline) is retried after a pause with the same events, never dropped
-  // silently: a lost visit/export/checkout is invisible on both sides.
-  const send = (retriesLeft: number) => {
-    if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "application/json" }))) return;
-    void fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true })
-      .then((response) => {
-        if (!response.ok && retriesLeft > 0 && !flushTimer) {
-          queue.unshift(...batch);
-          flushTimer = window.setTimeout(flush, Math.min(30_000, 5_000 * (4 - retriesLeft)));
-        }
-      })
-      .catch(() => {
-        if (retriesLeft > 0 && !flushTimer) {
-          queue.unshift(...batch);
-          flushTimer = window.setTimeout(flush, Math.min(30_000, 5_000 * (4 - retriesLeft)));
-        }
-      });
-  };
-  send(3);
-}
-
-/** Report one event at the moment it happens. Never call this from a page load. */
+/**
+ * First-party measurement goes through the platform's SiteEvents kit: it owns
+ * consent gating (GPC/DNT), the probe tag, vendor mirroring and the one POST
+ * to /api/_site/events. This helper keeps the site's own event vocabulary
+ * (tool jobs, the selling funnel) but adds no queue, page_view, beacon or
+ * fetch of its own — the legacy countPageView/page_view path is retired.
+ */
 export function recordEvent(name: string, props: EventProps = {}) {
   if (typeof window === "undefined") return;
-  const w = window as ShipsiteWindow;
-  const entry = { name, path: window.location.pathname, props, at: new Date().toISOString() };
-  w.__shipsiteEvents = w.__shipsiteEvents || [];
-  w.__shipsiteEvents.push(entry);
-  mirror(name, props);
-  queue.push({ name, props });
-  if (name === "export") {
-    if (flushTimer !== undefined) window.clearTimeout(flushTimer);
-    flush();
-    return;
-  }
-  if (flushTimer === undefined) flushTimer = window.setTimeout(flush, 0);
-}
-
-export function recordPageView() {
-  if (typeof window === "undefined") return;
-  const path = window.location.pathname;
-  const now = Date.now();
-  if (pageViews.has(path) && now - (pageViews.get(path) ?? 0) < 30_000) return;
-  pageViews.set(path, now);
-  let referrer = "";
-  if (document.referrer) {
-    try { referrer = new URL(document.referrer).host; } catch { referrer = ""; }
-  }
-  const source = new URLSearchParams(window.location.search).get("utm_source") ?? "";
-  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-  const entrance = (!document.referrer || referrer !== window.location.host) && nav?.type !== "reload";
-  recordEvent("page_view", {
-    entrance,
-    referrer,
-    ...(source ? { utm_source: source } : {}),
-  });
+  track(name, props);
 }
 
 type JobState = {
@@ -278,5 +179,3 @@ export function installShipsiteFunnel(track: (name: string, props: EventProps) =
   scan();
   return state;
 }
-
-void siteConfig;
