@@ -96,6 +96,7 @@ body:has([data-shipsite-plan]) .page-head p,
 body:has([data-shipsite-plan]) .packs p,
 body:has([data-shipsite-plan]) .faq p { max-width: 60ch; }
 .prose-block p { margin: 0 0 12px; }
+.section-anchor { display: block; height: 0; scroll-margin-top: 96px; }
 .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0; padding: 0; list-style: none; }
 .steps li, .who { background: var(--surface); border-radius: 12px; padding: 16px 18px; }
 .who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

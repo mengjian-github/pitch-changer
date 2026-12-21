@@ -4,6 +4,16 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageTable } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
+// Older links and table-of-contents entries point at these section ids; each one
+// lands on the current section that carries the same answer.
+const SECTION_ANCHORS: Record<string, string[]> = {
+  "vocal-range": ["common-shifts"],
+  "target-key": ["how"],
+  "tempo-unchanged": ["no-chipmunk"],
+  "formats-export": ["export"],
+  faq: ["harmony"],
+};
+
 export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Array<{
@@ -34,6 +44,9 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
       ) : null}
       {sections.map((section) => (
           <section key={section.id} id={section.id} className="prose-block">
+            {(SECTION_ANCHORS[section.id] ?? []).map((anchor) => (
+              <span key={anchor} id={anchor} className="section-anchor" aria-hidden="true" />
+            ))}
             <h2>{section.title}</h2>
             {section.items ? (
               <ul className="plain-list">
@@ -81,6 +94,9 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
         ))}
         {content.faq && content.faq.length > 0 ? (
           <section id="faq" className="prose-block">
+            {(SECTION_ANCHORS.faq ?? []).map((anchor) => (
+              <span key={anchor} id={anchor} className="section-anchor" aria-hidden="true" />
+            ))}
             <h2>{content.faqTitle ?? "Questions"}</h2>
             {content.faq.map((item) => (
               <div key={item.question} className="faq-list">
