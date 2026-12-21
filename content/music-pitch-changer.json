@@ -19,149 +19,56 @@
   ],
   "sections": [
     {
-      "id": "when-to-change-key",
-      "title": "Common situations where a song needs its key changed",
-      "body": "A song almost always arrives in the key the original singer or arranger chose, not the key you need. The [music pitch changer](/) on this site's home page takes the whole track and moves it without touching the speed, so the same file serves every one of these jobs:",
+      "id": "tool-upload",
+      "title": "The tool: upload a song and set the semitones",
+      "body": "Open the [music pitch changer](/) on the home page, upload your song file, move it up or down by semitones or cents, and export — the tool changes pitch without changing tempo, so the song keeps its original speed and length, and the file never leaves your device."
+    },
+    {
+      "id": "find-original-key",
+      "title": "How many semitones to move this song: find the original key first",
+      "body": "Work out the key the song already sits in, then count from that root to the key you want on the [semitone key chart](/semitone-key-chart/). Every root-to-root count is a whole number of semitones, and that number is what you dial into the tool. If you only need the feel, shift by ear and A/B the preview instead."
+    },
+    {
+      "id": "worked-example-g-to-f",
+      "title": "Worked example: moving from G to F",
+      "body": "G sits two semitones above F (G → F♯ → F), so a song in G major that has to land in F major takes **−2 semitones** on the slider. Set −2, play the preview against the original, and export when it sits right — the tempo and the length do not move with it."
+    },
+    {
+      "id": "same-tonic-major-minor",
+      "title": "Same tonic major and minor: the same notes, not a transposition",
+      "body": "C major and C minor share the root C, but three notes differ (E, A and B flatten to E♭, A♭ and B♭). Turning one into the other means changing individual notes, not moving the whole track — a music key changer shifts every note equally, so it moves a song between keys but cannot turn a major key into its parallel minor."
+    },
+    {
+      "id": "parts-that-move",
+      "title": "Which parts move when a whole song is transposed",
+      "body": "Melody, bass, chords and backing vocals all move together by the same amount, so the song stays in tune with itself. What changes is register: a line pushed up five semitones may sit higher than the instrument or voice was built for, and a lead vocal moves into a different part of its range — one listen on the A/B preview before you export settles it."
+    },
+    {
+      "id": "band-and-backing",
+      "title": "Common questions when transposing for a band or backing track",
       "items": [
         {
-          "title": "Sing-along and rehearsal tracks",
-          "body": "move a backing track up or down until the melody sits inside your own range, then rehearse in the key you will actually perform in."
+          "title": "Backing track for a singer",
+          "body": "shift the track down one or two semitones until the melody sits inside their range."
         },
         {
-          "title": "Karaoke nights",
-          "body": "one key never fits every voice in the room — shift each song a couple of semitones so the whole group can join."
+          "title": "Band rehearsal in a new key",
+          "body": "every part follows the same shift, so the ensemble stays together and no one relearns a line."
         },
         {
-          "title": "Dance and fitness classes",
-          "body": "a track that drags at its original key can be lifted a step to read brighter without re-cutting the tempo."
+          "title": "Mashup or medley",
+          "body": "move the second song to the first song's key with whole semitones, then trim with cents until the harmonies lock."
         },
         {
-          "title": "Mashups and medleys",
-          "body": "nudge two songs into the same key with semitones (the [semitone key chart](/semitone-key-chart/) lists every root-to-root count), then fine-tune with cents until the harmonies line up."
-        },
-        {
-          "title": "Transposing practice",
-          "body": "players learning a tune by ear can hear it in the key their instrument is written in."
+          "title": "Transposed parts sound out of range",
+          "body": "come back toward the original key; ±1 to ±3 keeps voices and instruments comfortable."
         }
       ]
     },
     {
-      "id": "three-ways-to-set-the-shift",
-      "title": "Semitones, cents and the target key: three ways to set the shift",
-      "body": "The tool gives you three ways to arrive at the same result, and which one you reach for depends on what you know about the song:",
-      "items": [
-        {
-          "title": "By semitones",
-          "body": "slide from −12 to +12 in whole steps; each step is one key on the [semitone and key chart](/semitone-key-chart/). Use it when you know the count — \"two up from D minor\" — or when you are exploring by ear."
-        },
-        {
-          "title": "By cents",
-          "body": "after the semitones, trim in hundredths of a semitone. Use it when the song was recorded slightly sharp or flat, or when two tracks must sit exactly in tune with each other."
-        },
-        {
-          "title": "By target key",
-          "body": "pick the key you want to land in and the tool works out the shift itself. Use it when you already know the destination — the song must be in E for the singer, whatever it started in."
-        }
-      ]
-    },
-    {
-      "id": "pitch-without-tempo",
-      "title": "How the pitch moves while the tempo stays put",
-      "body": "Resampling audio to a new pitch normally drags the speed with it: shift up and the song runs faster, shift down and it drags. A music pitch changer that keeps the two separate resamples the audio and re-pitch-shifts each frame so the sample count — and therefore the length — never changes.",
-      "items": [
-        {
-          "title": "Same length to the second",
-          "body": "A +3 semitone export here has the same length to the second as the file you dropped in."
-        },
-        {
-          "title": "Groove untouched",
-          "body": "The drums still land where they landed, the words keep their phrasing, and the groove is untouched."
-        },
-        {
-          "title": "No chipmunk effect",
-          "body": "It is the difference between a usable shifted track and the chipmunk effect cheaper pitch shifters leave behind."
-        }
-      ],
-      "table": {
-        "columns": ["Property", "Original", "After pitch shift"],
-        "rows": [
-          { "cells": ["Key", "Detected key", "Detected key plus the chosen semitone shift"] },
-          { "cells": ["Tempo", "Original BPM", "Same BPM"] },
-          { "cells": ["Length", "Original duration", "Same duration"] }
-        ]
-      }
-    },
-    {
-      "id": "harmony-and-tone",
-      "title": "What shifting a whole song does to harmony and sound",
-      "body": "Every note in the mix moves together, so the song stays in tune with itself — the chord relationships, the melody against the bass, none of it changes shape. What does change is the colour. A song lifted several semitones reads brighter and slightly thinner; one taken down reads darker and fuller. Two practical consequences:",
-      "items": [
-        {
-          "title": "Keep the shift modest and the voice stays natural",
-          "body": "small shifts leave the timbre almost untouched; extreme shifts are where any resampling artefact would show, so the tool's ±12 semitone range is there for the rare edge case, not for everyday use."
-        },
-        {
-          "title": "Instrument ranges move with the song",
-          "body": "a track pushed up five semitones may put a guitar line into a register it was never played in — worth one listen on the A/B preview before you export."
-        }
-      ]
-    },
-    {
-      "id": "safe-shift-range",
-      "title": "How many semitones is sensible: the safe range",
-      "body": "The tool allows ±12 semitones, a full octave either way, but the shifts people actually keep are much smaller. Work from the voice, not from a formula (a vocal-only take has its own page, the [vocal pitch changer](/vocal-pitch-changer/), where the shift is tuned for voice):",
-      "items": [
-        {
-          "title": "+1 to +3",
-          "body": "lifts a song that sits slightly low for your voice — the most common shift, and effectively inaudible as a change of tone."
-        },
-        {
-          "title": "−1 to −3",
-          "body": "brings a high original down into a comfortable range for most singers."
-        },
-        {
-          "title": "+4 to +7",
-          "body": "moves the song into a genuinely different key — audible colour change, still fine for backing tracks and karaoke."
-        },
-        {
-          "title": "Beyond ±7",
-          "body": "reserve for instrumentals or special effects; on a lead vocal you will hear it."
-        }
-      ]
-    },
-    {
-      "id": "ab-and-export",
-      "title": "A/B listening and getting the export right",
-      "body": "Deciding by ear beats deciding by number. The tool plays the changed version against the original so you can compare them directly before anything is saved:",
-      "items": [
-        {
-          "title": "A/B the shift",
-          "body": "play the original, then the shifted version, on the same waveform — if the top note strains, come down a semitone and listen again."
-        },
-        {
-          "title": "Commit only when it sits",
-          "body": "the preview is the whole track, not a clip, so what you approve is what you export."
-        },
-        {
-          "title": "Export WAV for further editing",
-          "body": "pick WAV when the file heads into another editor; MP3 when it goes straight to a player or a set list."
-        }
-      ]
-    },
-    {
-      "id": "formats-and-limits",
-      "title": "File formats, limits and the questions that come up",
-      "body": "Everything on this page runs in your browser: load a whole MP3 or WAV, shift it between −12 and +12 semitones with cent fine-tuning or straight to a target key, A/B it against the original and export — the file never leaves your device, there is no account and no upload step, and the tempo and length come out exactly as they went in. Free exports keep the whole track, up to 10 minutes or 40 MB, as WAV or MP3. The shorter answers below cover the details people ask next; the full list sits in the FAQ under this section.",
-      "items": [
-        {
-          "title": "Formats",
-          "body": "MP3, WAV, FLAC, OGG, M4A, AAC and WEBM load as input; export picks WAV or MP3."
-        },
-        {
-          "title": "Where the work happens",
-          "body": "decoded and re-encoded on your own device — nothing uploaded."
-        }
-      ]
+      "id": "semitone-reference",
+      "title": "Semitone reference",
+      "body": "Whole keys, whole numbers: +7 is a perfect fifth up, +5 a perfect fourth up, −3 a minor third down, −2 a whole step down. The [semitone key chart](/semitone-key-chart/) lists every root-to-root count with its interval name, so you can check the move before you touch the slider."
     },
     {
       "id": "faq",
@@ -169,8 +76,8 @@
     },
     {
       "id": "back-to-tool",
-      "title": "Back to the tool and try it once",
-      "body": "Reading about it is the slow way to know. [Open the online pitch changer](/), drop one song in, move the slider a semitone or two and play it back — you will hear the new key at the original speed in seconds, and know straight away whether it is the right move for the voice you are working with."
+      "title": "Back to the tool",
+      "body": "[Open the music pitch changer](/), drop one song in, move the slider a semitone or two and play it back — you will hear the new key at the original speed in seconds."
     }
   ],
   "faqTitle": "FAQ: does pitch shifting slow the song down, which formats, how does it sound",
