@@ -199,7 +199,29 @@ async function handleLogout(request, env) {
   return response;
 }
 
+/**
+ * Production signs in on the site's own domain only: the Google client is
+ * registered for https://<domain>/api/auth/google/callback, so a start or a
+ * callback that arrives on another host (www, the workers.dev address) is
+ * moved to that domain first. The state cookie and the callback then share
+ * one host and redirect_uri is always the registered one. Preview and dev
+ * are untouched.
+ */
+function canonicalAuthRedirect(env, url) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const configured = String(env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  if (!configured) return null;
+  let site;
+  try { site = new URL(configured); } catch { return null; }
+  const host = site.hostname;
+  if (site.protocol !== "https:" || host === url.hostname) return null;
+  if (!host.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(host)) return null;
+  return `${site.origin}${url.pathname}${url.search}`;
+}
+
 async function handleStart(request, env, url) {
+  const canonical = canonicalAuthRedirect(env, url);
+  if (canonical) return redirectTo(canonical);
   if (!env.DB) {
     return json({ error: "database_not_provisioned", detail: "This deploy has no D1 binding; sign-in is unavailable." }, 501);
   }
@@ -377,6 +399,8 @@ async function startSession(env, returnTo, clearOauth, sub, email) {
 }
 
 async function handleCallback(request, env, url) {
+  const canonical = canonicalAuthRedirect(env, url);
+  if (canonical) return redirectTo(canonical);
   const [state = "", nonce = "", encodedReturn = ""] = cookieValue(request, OAUTH_COOKIE).split(".");
   let returnTo = "/";
   try { returnTo = safeReturnPath(fromBase64Url(encodedReturn)); } catch { returnTo = "/"; }
