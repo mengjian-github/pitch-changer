@@ -1,4 +1,5 @@
 import { currentUser, grantBuyerSession } from "./auth.mjs";
+import { fulfillStripeEvent } from "./fulfill.mjs";
 import {
   planOf,
   productIds,
@@ -611,50 +612,10 @@ async function webhook(request, env) {
   let event;
   try { event = JSON.parse(payload); } catch { return json({ error: "invalid_body" }, 400); }
   const type = event.type || "";
-  const obj = event.data?.object || {};
-  if ((type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") && (obj.payment_status === "paid" || obj.status === "complete")) {
-    await recordPurchase(env, obj);
-  }
-  if (type === "invoice.paid" && obj.billing_reason && obj.billing_reason !== "subscription_create") {
-    const subId = String(obj.subscription || "");
-    let tierId = String(obj.metadata?.shipsite_tier_id || obj.subscription_details?.metadata?.shipsite_tier_id || "");
-    if (!tierId && subId) {
-      try {
-        const sub = await stripeGet(key, `/subscriptions/${encodeURIComponent(subId)}`);
-        tierId = String(sub.metadata?.shipsite_tier_id || "");
-        obj.metadata = { ...(obj.metadata || {}), ...sub.metadata };
-      } catch { /* renewal still recorded below if the tier is known */ }
-    }
-    if (tierId) await recordPurchase(env, { ...obj, metadata: { ...(obj.metadata || {}), shipsite_tier_id: tierId } }, tierId);
-  }
-  if (type === "customer.subscription.deleted" || (type === "customer.subscription.updated" && obj.status === "canceled")) {
-    const accountId = await resolveEntitlementAccount(env, obj);
-    if (accountId) {
-      await env.DB.prepare(
-        "UPDATE export_subscriptions SET status = 'canceled', updated_at = ? WHERE account_id = ?",
-      ).bind(new Date().toISOString(), accountId).run();
-    }
-  }
-  if (type === "charge.refunded" && obj.id) {
-    const refundId = String(obj.id);
-    const refunded = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'refund' AND props LIKE ?").bind(`%"refund":"${refundId}"%`).first();
-    if (!refunded) {
-      const refundProps = {
-        plan: String(obj.metadata?.shipsite_tier_id || ""),
-        amount_usd: Number(obj.amount_refunded ?? obj.amount ?? 0) / 100,
-        refund: refundId,
-      };
-      if (!isLiveKey(env) || obj.livemode === false) refundProps.test = true;
-      stampServerVersion(env, refundProps);
-      await insertEvent(env, "refund", "/pricing/", refundProps, obj.metadata?.shipsite_sid || null, "evs_");
-    }
-    await env.DB.prepare("UPDATE export_pack_grants SET exports = 0 WHERE order_id = ?").bind(refundId).run();
-    const accountId = await resolveEntitlementAccount(env, obj);
-    if (accountId && obj.refunded) {
-      await env.DB.prepare(
-        "UPDATE export_subscriptions SET status = 'refunded', updated_at = ? WHERE account_id = ?",
-      ).bind(new Date().toISOString(), accountId).run();
-    }
-  }
+  if (!STRIPE_WEBHOOK_EVENTS.includes(String(type))) return json({ received: true });
+  // Fulfillment (validation, entitlement grants, refunds, dedupe) is shared
+  // with the platform relay mount; both entry points call the same handler on
+  // an already-verified event, so the two paths cannot drift apart.
+  await fulfillStripeEvent(event, env);
   return json({ received: true });
 }

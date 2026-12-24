@@ -226,6 +226,7 @@ export async function createCheckoutSession(key, project, planId, { origin, acco
   };
   if (email) body.customer_email = email;
   if (plan.interval) body.subscription_data = { metadata };
+  else body.payment_intent_data = { metadata };
   if (entry.promoId && !(await priorPaid(key, email))) {
     body.discounts = [{ promotion_code: entry.promoId }];
   }
