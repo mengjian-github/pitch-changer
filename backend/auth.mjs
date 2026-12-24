@@ -117,10 +117,10 @@ function withQuery(path, key, value) {
   return `${base}${base.includes("?") ? "&" : "?"}${key}=${encodeURIComponent(value)}${hash ? `#${hash}` : ""}`;
 }
 
-function redirectTo(location, cookies = []) {
+function redirectTo(location, cookies = [], status = 302) {
   const headers = new Headers({ Location: location, "cache-control": "no-store" });
   for (const item of cookies) headers.append("set-cookie", item);
-  return new Response(null, { status: 302, headers });
+  return new Response(null, { status, headers });
 }
 
 function cookie(name, value, maxAge) {
@@ -192,7 +192,7 @@ async function handleLogout(request, env) {
   const wantsHtml = (request.headers.get("accept") || "").includes("text/html")
     && request.headers.get("x-requested-with") !== "fetch";
   if (wantsHtml) {
-    return redirectTo("/", cleared);
+    return redirectTo("/", cleared, 303);
   }
   const response = json({ ok: true });
   for (const value of cleared) response.headers.append("set-cookie", value);
