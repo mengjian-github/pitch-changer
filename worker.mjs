@@ -28,6 +28,10 @@
 // here — it is read from the site config (analyticsTags.plausible.src) by the
 // postbuild manifest and merged from manifest.hosts below, so a later origin
 // change needs no code here.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/api.mjs";
+
 const MEASUREMENT_HOSTS = Object.freeze([
   "https://*.google-analytics.com",
   "https://*.analytics.google.com",
@@ -184,6 +188,15 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    // Platform mounts (lib/shipsite-*.mjs, rewritten each build) run first: the
+    // tenant auth broker owns sign-in/session routes and the relay owns
+    // /api/pay/relay. They return null for every other path, so the site's own
+    // handleApi below keeps /api/auth/me, /api/auth/logout, /api/auth/google/*,
+    // /api/pay/webhook and everything else exactly as it had them.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (url.pathname.startsWith("/api/")) {
       const { handleApi } = await import("./backend/api.mjs");
       const api = await handleApi(request, env);

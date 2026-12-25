@@ -610,8 +610,42 @@ async function webhook(request, env) {
   }
   let event;
   try { event = JSON.parse(payload); } catch { return json({ error: "invalid_body" }, 400); }
-  const type = event.type || "";
-  const obj = event.data?.object || {};
+  let outcome;
+  try {
+    outcome = await fulfillStripeEvent(event, env);
+  } catch (error) {
+    console.error("webhook_fulfillment_failed", error?.message || error);
+    return json({ error: "fulfillment_failed" }, 500);
+  }
+  if (outcome === false) return json({ error: "fulfillment_failed" }, 500);
+  return json({ received: true });
+}
+
+// Shared fulfillment for an ALREADY VERIFIED Stripe event. Both the site's own
+// /api/pay/webhook (after STRIPE_WEBHOOK_SECRET verification) and the platform
+// relay mount /api/pay/relay (after OWNER_RELAY_SECRET verification in
+// lib/shipsite-relay.mjs) call it. It owns only business effect — order,
+// buyer, plan, price, currency, amount, livemode, refund, subscription and
+// entitlement writes — plus dedupe: by Stripe event id in the shared
+// shipsite_relay_events ledger (also written by the relay module, so one
+// event id is fulfilled at most once across both paths) and by order/business
+// effect inside each branch (idempotent upserts, refund-id lookup below).
+// Returns { received: true } only after the DB writes commit; throws or
+// returns false on failure so the caller retries.
+export async function fulfillStripeEvent(event, env) {
+  if (!env.DB) throw new Error("fulfillment_db_missing");
+  if (event?.type === "shipsite.relay.probe") return { received: true };
+  await ensureCustomerColumn(env);
+  const eventId = String(event?.id || "");
+  if (eventId) {
+    const claim = await env.DB.prepare(
+      "INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)",
+    ).bind(eventId, String(event.type || "").slice(0, 120), Date.now()).run();
+    if (!claim.meta?.changes) return { received: true, duplicate: true };
+  }
+  try {
+    const type = event.type || "";
+    const obj = event.data?.object || {};
   if ((type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") && (obj.payment_status === "paid" || obj.status === "complete")) {
     await recordPurchase(env, obj);
   }
@@ -656,5 +690,13 @@ async function webhook(request, env) {
       ).bind(new Date().toISOString(), accountId).run();
     }
   }
-  return json({ received: true });
+    return { received: true };
+  } catch (error) {
+    // Roll the claim back so a retry (webhook or relay) can fulfil this event.
+    if (eventId) {
+      await env.DB.prepare("DELETE FROM shipsite_relay_events WHERE event_id = ?")
+        .bind(eventId).run().catch(() => undefined);
+    }
+    throw error;
+  }
 }
