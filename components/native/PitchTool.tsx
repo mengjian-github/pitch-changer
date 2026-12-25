@@ -116,6 +116,7 @@ export function PitchTool({ ui }: PitchToolProps) {
   const [badAudio, setBadAudio] = useState(false);
   const [checkoutNote, setCheckoutNote] = useState("");
   const [decoding, setDecoding] = useState(false);
+  const [sampleMark, setSampleMark] = useState("");
   const sourceRef = useRef<AudioBuffer | null>(null);
   const decodeRef = useRef<Promise<AudioBuffer | null> | null>(null);
   const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
@@ -183,11 +184,13 @@ export function PitchTool({ ui }: PitchToolProps) {
       setLimitHit(true);
       return;
     }
+    const sample = /^(sample|example|demo)[-_ .]/i.test(file.name);
+    setSampleMark(sample ? file.name : "");
     setFileName(file.name);
     setDecoding(true);
     setBadAudio(false);
     sourceRef.current = null;
-    recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool" });
+    recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool", ...(sample ? { sample: 1, is_test: 1 } : {}) });
     // The visitor starts the tool here: task_start is owed from this moment, not from the tune press.
     if (!currentAttempt()) beginAttempt("pitch-shift", { fmt: format });
     const pending = (async (): Promise<AudioBuffer | null> => {
@@ -245,7 +248,8 @@ export function PitchTool({ ui }: PitchToolProps) {
     setPhase("working");
     setProgress(2);
     setError("");
-    const attempt = currentAttempt() ?? beginAttempt("pitch-shift", { fmt: format });
+    const sample = Boolean(sampleMark);
+    const attempt = currentAttempt() ?? beginAttempt("pitch-shift", { fmt: format, ...(sample ? { sample: 1 } : {}) });
     const rate = source.sampleRate;
     const leftIn = source.getChannelData(0);
     const rightIn = source.numberOfChannels > 1 ? source.getChannelData(1) : leftIn;
@@ -265,12 +269,12 @@ export function PitchTool({ ui }: PitchToolProps) {
       setLimitHit(false);
       setPhase("done");
       setProgress(100);
-      recordEvent("task_complete", { tool: "pitch-shift", attempt_id: attempt });
+      recordEvent("task_complete", { tool: "pitch-shift", attempt_id: attempt, ...(sample ? { sample: 1, is_test: 1 } : {}) });
     } catch {
       if (!cancelRef.current) {
         setPhase("error");
         setError(ui.shiftFailed);
-        recordEvent("task_error", { tool: "pitch-shift", attempt_id: attempt, reason: "shift_failed" });
+        recordEvent("task_error", { tool: "pitch-shift", attempt_id: attempt, reason: "shift_failed", ...(sample ? { sample: 1, is_test: 1 } : {}) });
       }
     }
   }
@@ -306,7 +310,7 @@ export function PitchTool({ ui }: PitchToolProps) {
     } catch {
       // Keep the shifted audio and every setting; only the encoder failed.
       setMp3Note(ui.mp3ExportFailed);
-      recordEvent("task_error", { tool: "pitch-shift", attempt_id: currentAttempt() ?? "", reason: "mp3_export_failed" });
+      recordEvent("task_error", { tool: "pitch-shift", attempt_id: currentAttempt() ?? "", reason: "mp3_export_failed", ...(sampleMark ? { sample: 1, is_test: 1 } : {}) });
     } finally {
       setMp3Busy(false);
     }
@@ -332,7 +336,7 @@ export function PitchTool({ ui }: PitchToolProps) {
 
   return (
     <>
-      <div className="tool" id="pitch-tool" data-capability="pitch-shift" data-operation="pitch-shift" data-tool="pitch-shift" data-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"} data-tool-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"}>
+      <div className="tool" id="pitch-tool" data-capability="pitch-shift" data-operation="pitch-shift" data-tool="pitch-shift" data-shipsite-sample={sampleMark || undefined} data-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"} data-tool-state={phase === "done" ? "success" : phase === "error" ? "error" : phase === "working" ? "working" : "idle"}>
         <div
           className={over ? "drop is-over" : "drop"}
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
@@ -543,7 +547,7 @@ export function PitchTool({ ui }: PitchToolProps) {
                 data-tool-download={format}
                 disabled={mp3Busy}
                 onClick={() => {
-                  recordEvent("export", { format, tool: "pitch-shift", attempt_id: currentAttempt() ?? "" });
+                  recordEvent("export", { format, tool: "pitch-shift", attempt_id: currentAttempt() ?? "", ...(sampleMark ? { sample: 1, is_test: 1 } : {}) });
                   if (format === "wav") downloadWav();
                   else void downloadMp3();
                 }}

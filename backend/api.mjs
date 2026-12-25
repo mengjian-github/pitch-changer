@@ -319,6 +319,13 @@ async function planSession(request, env, url) {
   if (!key || !sessionId) return json({ error: "return_missing" }, 400);
   try {
     const session = await retrieveCheckoutSession(key, sessionId);
+    // Buyer identity and the private grant behind a checkout are revealed only
+    // to a verified session whose account email matches the checkout itself.
+    const me = await account(request, env);
+    if (!me?.id || me.kind !== "account") return json({ error: "sign_in_required" }, 401);
+    const custEmail = String(session.customer_details?.email || session.customer_email || "").toLowerCase();
+    const myEmail = String(me.email || "").toLowerCase();
+    if (!custEmail || !myEmail || custEmail !== myEmail) return json({ error: "not_allowed" }, 403);
     const tierId = String(session.metadata?.shipsite_tier_id || "");
     const planRow = planOf(tierId);
     const paid = session.payment_status === "paid" || session.status === "complete";
@@ -337,9 +344,6 @@ async function planSession(request, env, url) {
 }
 
 async function plan(request, env) {
-  const owner = await account(request, env);
-  const tier = await tierFor(env, owner);
-  const used = await monthlyUsed(env, owner, monthNow());
   const planLimits = {
     free: { limits: { exports_per_month: LIMITS.free.exports, max_file_minutes: LIMITS.free.max_minutes, max_file_mb: LIMITS.free.max_bytes === null ? null : Math.round(LIMITS.free.max_bytes / 1048576), export_quality: `MP3 ${LIMITS.free.mp3_kbps}kbps`, batch_files: LIMITS.free.batch_max, key_bpm_detection: true } },
     pro: { limits: { exports_per_month: LIMITS.pro.exports, max_file_minutes: LIMITS.pro.max_minutes, max_file_mb: Math.round(LIMITS.pro.max_bytes / 1048576), export_quality: "MP3 320kbps + lossless WAV", batch_files: LIMITS.pro.batch_max, key_bpm_detection: true } },
@@ -347,6 +351,23 @@ async function plan(request, env) {
     "pack-3": { limits: { exports: 3, subscription: false } },
     "pack-10": { limits: { exports: 10, subscription: false } },
   };
+  // A cookie-free visitor is nobody yet: they see only the free plan and the
+  // public limits — no per-visitor remaining counts, no buyer identity, no
+  // private grants. Nothing is written and no cookie is set for this read.
+  if (!request.headers.get("Cookie")) {
+    return json({
+      tier: "free",
+      signed_in: false,
+      monthly_allowance: LIMITS.free.exports,
+      remaining_monthly: LIMITS.free.exports,
+      remaining_pack: 0,
+      limits: limitsOf("free"),
+      plans: planLimits,
+    });
+  }
+  const owner = await account(request, env);
+  const tier = await tierFor(env, owner);
+  const used = await monthlyUsed(env, owner, monthNow());
   return json({
     tier,
     signed_in: owner.kind === "account",

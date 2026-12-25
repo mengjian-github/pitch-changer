@@ -49,7 +49,7 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
             ))}
             <h2>{section.title}</h2>
             {section.items ? (
-              <ul className="plain-list">
+              <ul className="plain-list scan-3">
                 {section.items.map((item) => (
                   <li key={item.title}>
                     <strong>{item.title}</strong>

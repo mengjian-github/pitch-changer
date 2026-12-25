@@ -122,7 +122,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
               {section.body && section.items ? (
                 <>
                   <BodyParas text={section.body} />
-                  <ul className="plain-list split-list">
+                  <ul className="plain-list split-list scan-3">
                     {section.items.map((item, index) => (
                       <li key={item.title ?? item.q ?? index}>
                         {item.title ? <strong>{item.title}</strong> : null}
