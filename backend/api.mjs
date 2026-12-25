@@ -1,4 +1,5 @@
 import { currentUser, grantBuyerSession } from "./auth.mjs";
+import { settleTrialTask } from "./trial-task.mjs";
 import {
   planOf,
   productIds,
@@ -74,7 +75,7 @@ export async function handleApi(request, env) {
   return null;
 }
 
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use"]);
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use", "trial_task"]);
 const EVENT_NAME = /^[a-z][a-z0-9_]{0,63}$/;
 // 120: a full visitor journey is ~15 events, but QA and the platform's re-checks browse from one shared
 // runner IP, and a cap it can cross in one run silently drops the visit, export and checkout events of a
@@ -414,6 +415,10 @@ async function claim(request, env) {
       "INSERT INTO export_claims (claim_id, owner_kind, owner_id, utc_month, source, format, tier, created_at, response_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).bind(claimId, owner.kind, owner.id, month, source, format, tier, new Date().toISOString(), JSON.stringify(response)).run();
   }
+  // Server-only production measurement: one trial_task row per logical job,
+  // keyed on the stable server job id (claim_id), INSERT OR IGNORE (a replayed
+  // claim settles once). Never trust a browser report for this.
+  await settleTrialTask(env, { jobId: claimId, allowed, source, tier, used, freeExports: LIMITS.free.exports });
   return json(response, 200, setCookie ? { "set-cookie": setCookie } : {});
 }
 
