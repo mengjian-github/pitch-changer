@@ -19,8 +19,8 @@ h3 { font-size: 18px; margin: 0 0 4px; }
 p, li { text-wrap: pretty; }
 a { color: var(--secondary); }
 a:hover { color: var(--text); }
-.skip { position: absolute; left: 24px; top: 8px; transform: translateY(-160%); }
-.skip:focus { transform: none; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 9; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 20; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: 8px; text-decoration: none; }
 main[tabindex="-1"]:focus { outline: none; }
 .stage, .band, .back-to-tool, main.page > section, main.page > form, main.page > p.cta-row {
   width: min(var(--content), 100%);

@@ -59,7 +59,7 @@
     {
       "id": "recap",
       "title": "Ready to shift",
-      "body": "The tool is at the top of this page, exactly where it was when you arrived. Drop your song in, set the semitone shift, and let your ears make the quality call — small moves stay transparent, big ones trade some texture for the key, and now you know exactly where that line sits. Preview the full track, then export as MP3 or WAV, with the tempo unchanged throughout."
+      "body": "The tool is at the top of this page, exactly where it was when you arrived. Drop your song in, set the semitone shift, and let your ears make the quality call — small moves stay transparent, big ones trade some texture for the key, and now you know exactly where that line sits. You can also hear it before you commit: drop your own song into the preview above and compare the original against the shifted result. Preview the full track, then export as MP3 or WAV, with the tempo unchanged throughout."
     }
   ],
   "faq": [
@@ -72,8 +72,8 @@
       "answer": "It is a strong starting point, but ambiguous tracks can land between two related keys. If the label looks off, set the shift directly in semitones by ear — the shift itself is exact regardless of what the key display says."
     },
     {
-      "question": "Why does a large shift sound slightly different in texture?",
-      "answer": "Beyond about ±7 semitones, pitch-shifting algorithms begin to smear transients and add a faint metallic edge even though pitch and tempo are exact. That is the honest limit of real-time shifting, not a setting you missed — keep important work in the ±1 to ±3 range where shifts are transparent."
+      "question": "Is there a shift size where the quality stops holding up?",
+      "answer": "The honest limit of real-time shifting is about ±7 semitones — the point where texture, not pitch or tempo, starts to go. Listen before you commit: audition it in the preview above, where you hear your own song in the original key and the shifted key side by side, and move the slider until the result sits where you want it."
     },
     {
       "question": "Do I need an account to export?",
