@@ -1,3 +1,5 @@
+import { ScriptLoadError } from "./load-error";
+
 /** Encode interleaved stereo Float32 (−1..1) as 16-bit WAV. */
 export function encodeWav(left: Float32Array, right: Float32Array, sampleRate: number): Blob {
   const n = left.length;
@@ -42,7 +44,13 @@ function copyBytes(part: ArrayLike<number>): ArrayBuffer {
 }
 
 export async function encodeMp3(left: Float32Array, right: Float32Array, sampleRate: number, kbps = 192): Promise<Blob> {
-  const loaded = await import("@breezystack/lamejs");
+  let loaded: unknown;
+  try {
+    loaded = await import("@breezystack/lamejs");
+  } catch {
+    // The encoder script itself did not load: a connection problem, not an export failure.
+    throw new ScriptLoadError("the MP3 encoder");
+  }
   const Mp3Encoder = (loaded as unknown as { Mp3Encoder: new (c: number, r: number, k: number) => LameEncoder }).Mp3Encoder;
   const encoder = new Mp3Encoder(2, sampleRate, kbps);
   const block = 1152;

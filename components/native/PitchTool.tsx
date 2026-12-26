@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { shiftPitchKeepTempo } from "@/lib/pitch/engine";
+import { shiftPitchKeepTempoAsync, PitchCancelledError } from "@/lib/pitch/engine";
+import { ScriptLoadError } from "@/lib/pitch/load-error";
 import { chromagram, detectKey, transposeLabel, semitonesBetween } from "@/lib/pitch/keys";
 import { encodeMp3, encodeWav } from "@/lib/pitch/encode";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -120,8 +121,25 @@ export function PitchTool({ ui }: PitchToolProps) {
   const sourceRef = useRef<AudioBuffer | null>(null);
   const decodeRef = useRef<Promise<AudioBuffer | null> | null>(null);
   const shiftedRef = useRef<{ left: Float32Array; right: Float32Array; rate: number } | null>(null);
-  const cancelRef = useRef(false);
+  const runRef = useRef<AbortController | null>(null);
+  const fileRef = useRef<File | null>(null);
+  const loadFailedRef = useRef(false);
+  const progressMetaRef = useRef({ last: 0, at: 0 });
   const busy = decoding || phase === "working";
+
+  // A new operation supersedes a run in flight: its late callbacks become inert.
+  function supersedeRun() {
+    runRef.current?.abort();
+  }
+
+  // A finished result answers the settings it was made with. Once those change
+  // its audio and download are stale, so drop them rather than offer a file
+  // that no longer matches the controls.
+  function clearStaleResult() {
+    shiftedRef.current = null;
+    setWavUrl("");
+    if (phase === "done" || phase === "working") setPhase("ready");
+  }
   const semitoneMin = -12;
   const semitoneMax = 12;
   const pitchFill = ((semitones - semitoneMin) / (semitoneMax - semitoneMin)) * 100;
@@ -168,12 +186,18 @@ export function PitchTool({ ui }: PitchToolProps) {
 
 
 
-  async function takeFile(file: File) {
+  async function takeFile(file: File, opts?: { force?: boolean; keepRun?: boolean }) {
     // The change handler and the poll effect can both deliver the same file;
     // decode it once, or the two decodes race on the shared refs.
     const mark = `${file.name}:${file.size}:${file.lastModified}`;
-    if (takingRef.current === mark && decodeRef.current) return;
+    if (!opts?.force && takingRef.current === mark && (decodeRef.current || loadFailedRef.current)) return;
+    // A new file supersedes a run in flight; the start button's own retry
+    // (force, keepRun) must not abort the run that is asking for it.
+    if (!opts?.keepRun) supersedeRun();
     takingRef.current = mark;
+    loadFailedRef.current = false;
+    fileRef.current = file;
+    clearStaleResult();
     setError("");
     setLimitHit(false);
     setMp3Note("");
@@ -190,9 +214,11 @@ export function PitchTool({ ui }: PitchToolProps) {
     setDecoding(true);
     setBadAudio(false);
     sourceRef.current = null;
-    recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool", ...(sample ? { sample: 1, is_test: 1 } : {}) });
-    // The visitor starts the tool here: task_start is owed from this moment, not from the tune press.
-    if (!currentAttempt()) beginAttempt("pitch-shift", { fmt: format });
+    if (!opts?.force) {
+      recordEvent("tool_used", { tool: "pitch-shift", env: "production", step: "used_the_tool", ...(sample ? { sample: 1, is_test: 1 } : {}) });
+      // The visitor starts the tool here: task_start is owed from this moment, not from the tune press.
+      if (!currentAttempt()) beginAttempt("pitch-shift", { fmt: format });
+    }
     const pending = (async (): Promise<AudioBuffer | null> => {
       const bytes = await file.arrayBuffer();
       const ctx = new AudioContext();
@@ -203,6 +229,8 @@ export function PitchTool({ ui }: PitchToolProps) {
         } catch {
           buf = await decodeWithLibrary(bytes, ctx);
         }
+        // A newer file took over while this one decoded: never overwrite it.
+        if (takingRef.current !== mark) return null;
         sourceRef.current = buf;
         setDuration(buf.duration);
         const mono = analysisChannel(buf);
@@ -214,14 +242,24 @@ export function PitchTool({ ui }: PitchToolProps) {
         setOrigUrl(url);
         setPhase("ready");
         return buf;
-      } catch {
+      } catch (err) {
+        if (takingRef.current !== mark) return null;
+        if (err instanceof ScriptLoadError) {
+          // The decoder script itself did not load (a connection failure) — not
+          // the same as a file that is not audio: say what failed and let the
+          // visitor retry in place by pressing the start button again.
+          loadFailedRef.current = true;
+          setPhase("error");
+          setError(err.message);
+          return null;
+        }
         // Keep the run button pressable. The sample presses it, then reads the error.
         setBadAudio(true);
         setPhase("ready");
         return null;
       } finally {
         await ctx.close().catch(() => undefined);
-        setDecoding(false);
+        if (takingRef.current === mark) setDecoding(false);
       }
     })();
     decodeRef.current = pending;
@@ -229,38 +267,77 @@ export function PitchTool({ ui }: PitchToolProps) {
   }
 
   async function shift() {
+    // A new run supersedes any old one: its callbacks become inert at once.
+    supersedeRun();
+    const controller = new AbortController();
+    runRef.current = controller;
+    const current = () => runRef.current === controller;
+    // Progress only moves forward and is rate-limited, so the bar and the
+    // screen reader never flicker or jump backwards.
+    progressMetaRef.current = { last: 0, at: 0 };
+    const showProgress = (pct: number) => {
+      if (!current() || controller.signal.aborted) return;
+      const meta = progressMetaRef.current;
+      if (pct < meta.last) return;
+      if (pct !== 100 && performance.now() - meta.at < 120) return;
+      meta.last = pct;
+      meta.at = performance.now();
+      setProgress(pct);
+    };
+
     let source = sourceRef.current;
-    if (!source && decodeRef.current) {
-      setPhase("working");
-      setProgress(1);
-      source = await decodeRef.current;
-    }
     if (!source) {
-      if (badAudio || fileName) {
-        setPhase("error");
-        setError(`${ui.badFile} — not audio`);
-      } else {
-        inputRef.current?.focus();
+      // The click gives feedback at once: stage and bar appear before any work.
+      setPhase("working");
+      showProgress(1);
+      if (decodeRef.current) {
+        try {
+          source = await decodeRef.current;
+        } catch {
+          source = null;
+        }
+        if (!current() || controller.signal.aborted) return;
       }
-      return;
+      if (!source && loadFailedRef.current && fileRef.current) {
+        // The decoder script did not load: retry the decode in place — no paid
+        // action and no new file pick needed.
+        await takeFile(fileRef.current, { force: true, keepRun: true });
+        if (!current() || controller.signal.aborted) return;
+        source = sourceRef.current;
+      }
+      if (!source) {
+        if (phase === "error" && error) return; // takeFile's own message stands
+        if (badAudio || fileName) {
+          setPhase("error");
+          setError(`${ui.badFile} — not audio`);
+        } else {
+          inputRef.current?.focus();
+        }
+        return;
+      }
     }
-    cancelRef.current = false;
     setPhase("working");
-    setProgress(2);
+    showProgress(2);
     setError("");
     const sample = Boolean(sampleMark);
     const attempt = currentAttempt() ?? beginAttempt("pitch-shift", { fmt: format, ...(sample ? { sample: 1 } : {}) });
     const rate = source.sampleRate;
     const leftIn = source.getChannelData(0);
     const rightIn = source.numberOfChannels > 1 ? source.getChannelData(1) : leftIn;
+    const runSemitones = semitones;
+    const runCents = cents;
     try {
-      const shifted = await shiftPitchKeepTempo(leftIn, rightIn, rate, semitones, (done, total) => {
-        if (!cancelRef.current) setProgress(Math.round((done / total) * 100));
-      }, cents);
-      if (cancelRef.current) {
-        setPhase("ready");
-        return;
-      }
+      const shifted = await shiftPitchKeepTempoAsync(
+        leftIn,
+        rightIn,
+        rate,
+        runSemitones,
+        (done, total) => showProgress(Math.round((done / total) * 100)),
+        runCents,
+        controller.signal,
+      );
+      if (!current() || controller.signal.aborted) return;
+      // Results are replaced only on success — and only by the run that owns them.
       shiftedRef.current = { ...shifted, rate };
       const wav = encodeWav(shifted.left, shifted.right, rate);
       if (wavUrl) URL.revokeObjectURL(wavUrl);
@@ -268,14 +345,16 @@ export function PitchTool({ ui }: PitchToolProps) {
       setHear("shifted");
       setLimitHit(false);
       setPhase("done");
-      setProgress(100);
+      showProgress(100);
       recordEvent("task_complete", { tool: "pitch-shift", attempt_id: attempt, ...(sample ? { sample: 1, is_test: 1 } : {}) });
-    } catch {
-      if (!cancelRef.current) {
-        setPhase("error");
-        setError(ui.shiftFailed);
-        recordEvent("task_error", { tool: "pitch-shift", attempt_id: attempt, reason: "shift_failed", ...(sample ? { sample: 1, is_test: 1 } : {}) });
+    } catch (err) {
+      if (runRef.current !== controller) return; // a newer task owns the screen
+      if (controller.signal.aborted || err instanceof PitchCancelledError) {
+        return; // cancelled in place: the canceller already set the phase
       }
+      setPhase("error");
+      setError(ui.shiftFailed);
+      recordEvent("task_error", { tool: "pitch-shift", attempt_id: attempt, reason: "shift_failed", ...(sample ? { sample: 1, is_test: 1 } : {}) });
     }
   }
 
