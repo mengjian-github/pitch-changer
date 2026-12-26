@@ -68,7 +68,7 @@
     {
       "id": "semitone-reference",
       "title": "Semitone reference",
-      "body": "Whole keys, whole numbers: +7 is a perfect fifth up, +5 a perfect fourth up, −3 a minor third down, −2 a whole step down. The [semitone key chart](/semitone-key-chart/) lists every root-to-root count with its interval name, so you can check the move before you touch the slider."
+      "body": "Whole keys, whole numbers: +7 is a perfect fifth up, +5 a perfect fourth up, −3 a minor third down, −2 a whole step down. The [semitone key chart](/semitone-key-chart/) lists every root-to-root count with its interval name, so you can check the move before you touch the slider. If export quality is what you are weighing first, the [high-quality pitch change guide](/change-pitch-online-high-quality/) shows what the tool keeps at ±12 semitones and how to export it."
     },
     {
       "id": "faq",

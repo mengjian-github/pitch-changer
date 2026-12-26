@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import { ChartPage } from "./ChartPage";
 import { MusicPitchChangerPage } from "./MusicPitchChangerPage";
 import { VocalPitchChangerPage } from "./VocalPitchChangerPage";
+import { ChangePitchHighQualityPage } from "./ChangePitchHighQualityPage";
 import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/semitone-key-chart/": ChartPage,
   "/music-pitch-changer/": MusicPitchChangerPage,
   "/vocal-pitch-changer/": VocalPitchChangerPage,
+  "/change-pitch-online-high-quality/": ChangePitchHighQualityPage,
   "/terms/": TermsPage,
 };
 

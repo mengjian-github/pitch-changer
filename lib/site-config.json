@@ -279,6 +279,17 @@
       "navLabel": "Vocal Pitch Changer",
       "lastModified": "2026-12-13",
       "canonical": "/vocal-pitch-changer/"
+    },
+    {
+      "path": "/change-pitch-online-high-quality/",
+      "contentKey": "change-pitch-online-high-quality",
+      "role": "landing_variant",
+      "title": "Change Pitch Online in High Quality: ±12 Semitones",
+      "description": "Shift a song up to 12 semitones online with tempo unchanged, no upload and MP3 or WAV export. Learn what high-quality pitch shifting really means.",
+      "index": true,
+      "navLabel": "High-Quality Pitch Change",
+      "lastModified": "2026-12-26",
+      "canonical": "/change-pitch-online-high-quality/"
     }
   ],
   "nav": [
@@ -289,6 +300,10 @@
     {
       "label": "Vocal pitch changer",
       "href": "/vocal-pitch-changer/"
+    },
+    {
+      "label": "High-Quality Pitch Change",
+      "href": "/change-pitch-online-high-quality/"
     },
     {
       "label": "Pricing",

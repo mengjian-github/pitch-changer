@@ -1,0 +1,83 @@
+{
+  "title": "Change Pitch Online in High Quality: ±12 Semitones",
+  "description": "Shift a song up to 12 semitones online with tempo unchanged, no upload and MP3 or WAV export. Learn what high-quality pitch shifting really means.",
+  "h1": "Change pitch online in high quality",
+  "heroText": "The tool is right here, not behind a link. Drop in a song, move the pitch up or down by up to 12 semitones, preview the whole track, and export it as MP3 or WAV. The tempo and duration stay exactly as they were, and the file never leaves your device — the shift happens in your browser, so there is no upload, no account and no waiting room.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Shift the pitch now",
+      "body": "This is the same pitch changer that opens on the homepage, running on this page with all four of its states intact — empty, loading, error and success. Drop an audio file into it (MP3, WAV, FLAC, OGG, M4A, AAC or WEBM) and it decodes the audio locally, detects the key automatically, and shows the original key and your target key as you move the slider. Shift up to ±12 semitones, fine-tune in cents if the slider's whole steps are not precise enough, listen to the full-length preview, and export as MP3 or WAV. Nothing is uploaded at any point: the browser audio processing happens on your device, and the export is produced there too. Everything below on this page explains how to judge the result — but the proof is the tool itself, so start by using it.",
+      "items": [
+        {
+          "title": "A worked example you can edit",
+          "body": "Say you drop in a 3-minute-42-second backing track and the tool reports it in E major. You are a singer whose comfortable top note sits a step below where the chorus climbs, so you move the slider to −2 semitones. The mapping updates on the spot: original key E major, target key D major, tempo unchanged. Press preview and listen to the whole song — it still runs 3:42, at the same speed, in the lower key. If it sits right, export it as MP3 for a practice copy or WAV if you want the lossless file. That is the full loop, and it is editable because the tool is live: change the input to another song, set +3 semitones instead, and the key mapping recalculates. Every number in this example came from a real shift, not a demo recording — and yours will come from your own file."
+        },
+        {
+          "title": "Checking the result",
+          "body": "Two checks, both by ear, after any shift. First, duration: a shifted track should last exactly as long as the original — if your 3:42 file still runs 3:42, the tempo was preserved. Second, character: voices and instruments should sound like themselves, just higher or lower. If the singer suddenly sounds sped up or cartoonish, that is the chipmunk effect — the sign of a tool that changed speed along with pitch, which this one does not do. Preview before you export and you will hear both of these immediately; the preview is full-length precisely so you can check the chorus, not just the intro."
+        },
+        {
+          "title": "If something goes wrong",
+          "body": "If the tool shows an error when you drop a file, the browser usually cannot decode the format — re-export the file as MP3 or WAV from wherever it came from and drop it again. If the detected key looks wrong to your ear, trust your ears over the label: set the shift in semitones to match how far you actually want to move, rather than by the displayed key name; the shift itself is still exact. If the preview stutters on a very long file, that is your device's memory rather than the shift — close other tabs and try again. None of these cases involve sending us anything; there is nothing to send."
+        }
+      ]
+    },
+    {
+      "id": "what-quality-means",
+      "title": "What high quality actually means for a pitch shift",
+      "body": "Any pitch shifter can move a note. Quality is about what the shift costs you in sound, and honesty about that matters more than a promise. Here is the plain version, in terms you can test with your own ears in the preview above. Small shifts — roughly ±1 to ±3 semitones — are transparent: a listener who does not know the original will not hear that anything was done, and even someone who knows the song well will mostly notice the key, not the processing. As the shift grows, artifacts creep in. Beyond about ±7 semitones, most algorithms begin to smear transients and add a metallic edge to sustained sounds; the tempo is still perfect, but the texture changes. This page will not tell you a +12 shift is studio-grade, because at that distance it is not — no real-time algorithm gets there cleanly, and claiming otherwise would be the kind of promise that breaks the first time you listen. The honest framing: the tool gives you the full ±12 range and tells you where along it the sound starts to change, so you can decide with your own preview rather than a marketing claim.",
+      "items": [
+        {
+          "title": "What you hear at each distance",
+          "body": "At ±1 to ±3 semitones, expect transparency: the use case most people actually have — dropping a song into their range, or nudging a track to match their instrument — lives here, and here the result is clean. Around ±4 to ±7, the shift is still musical and usable; dense, fast material like cymbals or consonants may show slight softness if you listen critically on headphones. Beyond ±7, the artifacts become audible to anyone: sustained notes can take on a slightly metallic or phasey edge, and percussive hits lose some of their snap. The pitch is still exactly where you put it, and the tempo still untouched — what changes is texture. If your project genuinely needs an eleven-semitone move with pristine texture, that is studio offline-processing territory; for practice tracks, karaoke sets and rehearsal files, the shifts in the transparent zone do the job."
+        }
+      ]
+    },
+    {
+      "id": "tempo-unchanged",
+      "title": "Quality means the tempo survives, not just the pitch",
+      "body": "Part of what people mean by a high-quality result is that the song still sounds like itself, and the single biggest tell is speed. Many quick tools do a tape-style shift: move the pitch and the song speeds up or slows down with it, the duration changes, the singer starts to sound rushed or dragging. That is a cheap operation and it fails the actual job — a karaoke backing track that runs ten percent fast is unusable no matter how clean the pitch is. Here the pitch shift and the speed are handled separately: tempo and duration are unchanged by construction, and the result depends on two things only — the size of the shift, as described above, and the quality of the source file. A clean original gives a clean result; a heavily compressed or noisy source will carry its own artifacts through the shift, whatever tool processes it. That is also why the preview-before-export loop matters more than any specification: hear it, judge it, and only then export.",
+      "items": [
+        {
+          "title": "Deciding your shift size",
+          "body": "Use this to choose how far to move before you touch the slider. If the goal is your vocal range, pick the smallest shift that puts the highest chorus note inside your comfort zone — most singers find −2 or +2 is enough, which is squarely in the transparent zone. If the goal is your guitar or another instrument, count the semitones between the song's key and your target key using the [semitone key chart](/semitone-key-chart/), and check the result stays inside the clean range. If you are torn between two sizes, try the smaller one first in the preview: a shift you barely hear is always better than one you can. And if the shift you need lands beyond ±7, listen critically for the texture change and decide whether the key advantage outweighs it — for a rehearsal track it almost always does; for a released recording, reconsider the arrangement or source instead."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Export: MP3 or WAV",
+      "body": "When the preview sounds right, export the result. The two export formats are MP3 and WAV: MP3 for a compact file that plays everywhere, WAV when you want the audio untouched by further compression. The tool produces the export on your device, from the audio it already processed locally — the file you dropped in never made a trip to a server, and neither does the file you take out. Details that depend on your plan, such as file length and size allowances and export quality tiers, live on the [pricing](/pricing/) page rather than being repeated here; the free use on this page is not blocked by any of them, and no bitrate promise is made on this page."
+    },
+    {
+      "id": "use-cases",
+      "title": "Where this fits",
+      "body": "The page you are on covers the general shift, and the same engine powers purpose-built versions for the two jobs visitors name most. If you are working with full songs — a whole backing track for practice or a set — the [music pitch changer](/music-pitch-changer/) is the same tool framed for that. If you are working with vocal tracks on their own, the [vocal pitch changer](/vocal-pitch-changer/) handles that case. Everything on those pages runs locally and keeps tempo, exactly as it does here."
+    },
+    {
+      "id": "recap",
+      "title": "Ready to shift",
+      "body": "The tool is at the top of this page, exactly where it was when you arrived. Drop your song in, set the semitone shift, and let your ears make the quality call — small moves stay transparent, big ones trade some texture for the key, and now you know exactly where that line sits. Preview the full track, then export as MP3 or WAV, with the tempo unchanged throughout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the shifted file match the original exactly in length?",
+      "answer": "Yes. Tempo and duration are unchanged by how the shift is done here — the pitch is moved without a tape-style speed change, so a three-minute file stays three minutes. If your file's length differs after export, something went wrong on playback; drop the original in again and re-export."
+    },
+    {
+      "question": "Is the key detection always right?",
+      "answer": "It is a strong starting point, but ambiguous tracks can land between two related keys. If the label looks off, set the shift directly in semitones by ear — the shift itself is exact regardless of what the key display says."
+    },
+    {
+      "question": "Why does a large shift sound slightly different in texture?",
+      "answer": "Beyond about ±7 semitones, pitch-shifting algorithms begin to smear transients and add a faint metallic edge even though pitch and tempo are exact. That is the honest limit of real-time shifting, not a setting you missed — keep important work in the ±1 to ±3 range where shifts are transparent."
+    },
+    {
+      "question": "Do I need an account to export?",
+      "answer": "No. There is no sign-up anywhere in this flow: the processing and the MP3/WAV export both happen in your browser, and plan details that do exist live on the pricing page."
+    }
+  ]
+}
