@@ -113,13 +113,25 @@ function wrapPhase(x: number): number {
  * overlap-add time-stretch by ratio (restores the original duration, pitch
  * untouched). Resampling first — not the other order — is what makes both the
  * preview and the exported WAV land on f * 2^(n/12). */
-export function shiftChannel(input: Float32Array, ratio: number, onProgress?: ProgressFn): Float32Array {
+/** Every N samples of the resample loop the cooperative path yields back to
+ * the event loop. */
+const YIELD_EVERY_SAMPLES = 65_536;
+// Frames of the phase vocoder (one FFT each way) between yields: short enough
+// that the page keeps painting, long enough that yielding stays cheap.
+const YIELD_EVERY_FRAMES = 16;
+
+export function* shiftChannelGen(
+  input: Float32Array,
+  ratio: number,
+  onProgress?: ProgressFn,
+): Generator<void, Float32Array, void> {
   if (Math.abs(ratio - 1) < 0.0005) return input.slice();
   const n = input.length;
 
   // Step 1 — resample: play the source back at rate `ratio`. A sample at
   // output index i comes from input index i * ratio, so pitch scales by
-  // `ratio` and length becomes n / ratio.
+  // `ratio` and length becomes n / ratio. Batched on the time slice, still one
+  // contiguous pass over the source.
   const m = Math.max(2, Math.round(n / ratio));
   const resampled = new Float32Array(m);
   for (let i = 0; i < m; i++) {
@@ -129,6 +141,10 @@ export function shiftChannel(input: Float32Array, ratio: number, onProgress?: Pr
     const a = input[j] ?? 0;
     const b = input[j + 1] ?? a;
     resampled[i] = a + (b - a) * frac;
+    if (i > 0 && i % YIELD_EVERY_SAMPLES === 0) {
+      if (onProgress) onProgress(0.5 * (i / m), "shifting");
+      yield;
+    }
   }
   if (onProgress) onProgress(0.5, "shifting");
 
@@ -203,6 +219,11 @@ export function shiftChannel(input: Float32Array, ratio: number, onProgress?: Pr
     outPos += hopOut;
     steps++;
     if (onProgress && steps % 8 === 0) onProgress(Math.min(0.95, 0.5 + 0.5 * (steps / total)), "shifting");
+    // Hand the page back every few frames. The analysis state above lives
+    // outside the loop, so frames, phases, window, overlap and the write
+    // position continue exactly where they stopped: the audio is never cut
+    // into pieces and stitched back together.
+    if (steps % YIELD_EVERY_FRAMES === 0) yield;
   }
   for (let i = 0; i < n; i++) {
     if (norm[i] > 1e-6) out[i] /= norm[i];
@@ -215,6 +236,106 @@ export function shiftChannel(input: Float32Array, ratio: number, onProgress?: Pr
     for (let i = 0; i < n; i++) out[i] *= g;
   }
   return out;
+}
+
+/**
+ * Synchronous one-channel shift: drains the generator in a single turn, so the
+ * original export keeps its exact behaviour.
+ */
+export function shiftChannel(
+  input: Float32Array,
+  ratio: number,
+  onProgress?: ProgressFn,
+): Float32Array {
+  const gen = shiftChannelGen(input, ratio, onProgress);
+  let res = gen.next();
+  while (!res.done) res = gen.next();
+  return res.value as Float32Array;
+}
+
+/** Thrown when a cooperative shift is cancelled or superseded by its caller. */
+export class PitchCancelledError extends Error {
+  constructor() {
+    super("cancelled");
+    this.name = "PitchCancelledError";
+  }
+}
+
+/**
+ * Hand the page back between time slices. A MessageChannel message is not
+ * throttled in background tabs the way timers are, so a shift started in a
+ * background tab still finishes at full speed.
+ */
+function yieldToEventLoop(): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof MessageChannel !== "undefined") {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = () => {
+        channel.port1.close();
+        channel.port2.close();
+        resolve();
+      };
+      channel.port2.postMessage(null);
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+}
+
+/** Longest stretch of work before a cooperative shift hands the page back. */
+const SHIFT_SLICE_MS = 16;
+
+/**
+ * Cooperative shift for the UI: runs both channels' generators in short time
+ * slices, yielding to the event loop between them, so the page stays
+ * interactive and progress is work actually done. `signal` cancels between
+ * slices. Progress reports the two channels combined (done, total), so one bar
+ * covers the whole job.
+ */
+export async function shiftPitchKeepTempoAsync(
+  left: Float32Array,
+  right: Float32Array,
+  sampleRate: number,
+  semitones: number,
+  onStep?: (done: number, total: number) => void,
+  cents = 0,
+  signal?: AbortSignal,
+): Promise<ShiftedStereo> {
+  void sampleRate;
+  const ratio = ratioFromSemitones(semitones, cents);
+  const n1 = left.length;
+  const n2 = right.length;
+  const total = Math.max(1, n1 + n2);
+  let seenL = 0;
+  let seenR = 0;
+  const genL = shiftChannelGen(left, ratio, (fraction) => {
+    seenL = Math.round(fraction * n1);
+  });
+  const genR = shiftChannelGen(right, ratio, (fraction) => {
+    seenR = Math.round(fraction * n2);
+  });
+  let resL: IteratorResult<void, Float32Array> = genL.next();
+  let resR: IteratorResult<void, Float32Array> = genR.next();
+  const report = () => onStep?.(Math.min(total, seenL + seenR), total);
+  report();
+
+  for (;;) {
+    if (signal?.aborted) throw new PitchCancelledError();
+    const sliceStart = performance.now();
+    while (!resL.done || !resR.done) {
+      if (!resL.done) resL = genL.next();
+      if (!resR.done) resR = genR.next();
+      report();
+      if (performance.now() - sliceStart >= SHIFT_SLICE_MS) break;
+    }
+    if (resL.done && resR.done) break;
+    await yieldToEventLoop();
+  }
+  // Both channels are finished: report the job complete.
+  seenL = n1;
+  seenR = n2;
+  report();
+  return { left: resL.value as Float32Array, right: resR.value as Float32Array };
 }
 
 export type ShiftResult = {
@@ -232,6 +353,7 @@ export function shiftBuffer(
   onProgress?: ProgressFn,
 ): ShiftResult {
   const ratio = ratioFromSemitones(semitones, cents);
+  // Both channels drain their generator in one turn: this export stays exactly synchronous.
   const left = shiftChannel(buffer.getChannelData(0), ratio, onProgress);
   const right = buffer.numberOfChannels > 1
     ? shiftChannel(buffer.getChannelData(1), ratio, onProgress)
