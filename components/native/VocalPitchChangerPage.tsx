@@ -43,7 +43,7 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
         </p>
       ) : null}
       {sections.map((section) => (
-          <section key={section.id} id={section.id} className="prose-block">
+          <section key={section.id} id={section.id === "target-key" ? "target-key-guide" : section.id} className="prose-block">
             {(SECTION_ANCHORS[section.id] ?? []).map((anchor) => (
               <span key={anchor} id={anchor} className="section-anchor" aria-hidden="true" />
             ))}

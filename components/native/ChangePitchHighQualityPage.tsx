@@ -22,7 +22,7 @@ export function ChangePitchHighQualityPage({ config, content }: NativeRouteProps
       </section>
       {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
       {sections.map((section) => (
-        <section key={section.id} id={section.id} className="prose-block">
+        <section key={section.id} id={section.id === "tool" ? "tool-guide" : section.id} className="prose-block">
           <h2>{section.title}</h2>
           {section.items ? (
             <ul className="plain-list scan-3">
