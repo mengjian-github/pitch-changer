@@ -34,7 +34,11 @@ export function ChangePitchHighQualityPage({ config, content }: NativeRouteProps
               ))}
             </ul>
           ) : null}
-          {section.body ? <p>{renderCopy(section.body)}</p> : null}
+          {section.body ? (
+            section.body.split(/\n\n+/).map((para, paraIndex) => (
+              <p key={paraIndex}>{renderCopy(para)}</p>
+            ))
+          ) : null}
           {section.table ? (
             <div className="ss-scroll">
               <table

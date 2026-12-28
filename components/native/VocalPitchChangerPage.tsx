@@ -53,7 +53,18 @@ export function VocalPitchChangerPage({ config, content }: NativeRouteProps) {
                 {section.items.map((item) => (
                   <li key={item.title}>
                     <strong>{item.title}</strong>
-                    <p>{renderCopy(item.body ?? "")}</p>
+                    {(() => {
+                      const body = item.body ?? "";
+                      const cut = body.indexOf(". ");
+                      const lead = cut === -1 ? body : body.slice(0, cut + 1);
+                      const rest = cut === -1 ? "" : body.slice(cut + 2);
+                      return (
+                        <>
+                          <p className="fact-lead">{renderCopy(lead)}</p>
+                          {rest ? <p>{renderCopy(rest)}</p> : null}
+                        </>
+                      );
+                    })()}
                   </li>
                 ))}
               </ul>
