@@ -13,6 +13,14 @@ import {
   projectId,
 } from "./stripe.mjs";
 
+// A grant or purchase record only counts when the provider object carries this
+// site's project metadata. A mismatch means another site's checkout leaked here.
+function projectMatches(metadata, env) {
+  const mdProject = String(metadata?.shipsite_project_id || "").trim();
+  const siteProject = projectId(env);
+  return !siteProject || !mdProject || mdProject === siteProject;
+}
+
 const LIMITS = {
   free: { formats: ["mp3"], mp3_kbps: 128, wav: false, max_minutes: 10, max_bytes: null, batch_max: 1, exports: 3 },
   pro: { formats: ["mp3", "wav"], mp3_kbps: 320, wav: true, max_minutes: 60, max_bytes: 209715200, batch_max: 5, exports: 30 },
@@ -328,7 +336,8 @@ async function planSession(request, env, url) {
     if (!custEmail || !myEmail || custEmail !== myEmail) return json({ error: "not_allowed" }, 403);
     const tierId = String(session.metadata?.shipsite_tier_id || "");
     const planRow = planOf(tierId);
-    const paid = session.payment_status === "paid" || session.status === "complete";
+    // A completed session can still be unpaid (async payment): only payment_status=paid grants.
+    const paid = session.payment_status === "paid" && projectMatches(session.metadata, env);
     if (paid && env.DB) await recordPurchase(env, session);
     const amount = Number(session.amount_total ?? 0) / 100;
     return json({
@@ -520,7 +529,9 @@ async function payReturn(request, env, url) {
   if (!env.DB) return Response.redirect(new URL("/pricing/?pay=unavailable", url), 302);
   try {
     const session = await retrieveCheckoutSession(key, sessionId);
-    const paid = session.payment_status === "paid" || session.status === "complete";
+    // Only a genuinely paid session that belongs to this project grants access;
+    // status=complete alone can be an unpaid (async) session.
+    const paid = session.payment_status === "paid" && projectMatches(session.metadata, env);
     if (paid) await recordPurchase(env, session);
     const dest = new URL(safeReturnPath(session.metadata?.return_path), siteOrigin(env, url));
     dest.searchParams.set("checkout", paid ? "success" : "pending");
@@ -578,6 +589,7 @@ function wantsHtml(request) {
 async function recordPurchase(env, obj, fallbackTier) {
   const tierId = String(obj.metadata?.shipsite_tier_id || fallbackTier || "");
   if (!tierId || !planOf(tierId)) return;
+  if (!projectMatches(obj.metadata, env)) return;
   const amount = Number(obj.amount_total ?? obj.amount_paid ?? obj.amount ?? 0) / 100;
   const purchaseProps = { plan: tierId, amount_usd: amount };
   if (obj.metadata?.offer) purchaseProps.offer = String(obj.metadata.offer);
@@ -672,7 +684,7 @@ export async function fulfillStripeEvent(event, env) {
   try {
     const type = event.type || "";
     const obj = event.data?.object || {};
-  if ((type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") && (obj.payment_status === "paid" || obj.status === "complete")) {
+  if ((type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") && obj.payment_status === "paid" && projectMatches(obj.metadata, env)) {
     await recordPurchase(env, obj);
   }
   if (type === "invoice.paid" && obj.billing_reason && obj.billing_reason !== "subscription_create") {
