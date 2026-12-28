@@ -78,8 +78,9 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 @media(min-width:900px){
   .plain-list.scan-3{grid-template-columns:repeat(3,1fr);gap:16px}
   /* a lone card at the end of a 3-column list spans the row instead of dropping alone */
-  .plain-list.scan-3 li:last-child:nth-child(3n+1){grid-column:1/-1}
-  .plain-list.scan-3 li:last-child:nth-child(3n+2){grid-column:span 2}
+  .plain-list.scan-3 li:last-child:nth-child(4){grid-column:1/-1}
+  .plain-list.scan-3 li:last-child:nth-child(5){grid-column:1/-1}
+  .plain-list.scan-3 li:last-child:nth-child(2):not(:only-child){grid-column:span 2}
 }
 /* each card opens with its key fact so a row of cards scans */
 .plain-list .fact-lead{margin:4px 0 0;font-weight:600}
