@@ -179,6 +179,11 @@
       }
     },
     {
+      "id": "what-each-plan-does",
+      "title": "What you can do with each plan",
+      "body": "A semitone shift moves the whole song's key by the number of steps you pick. One semitone is one chromatic step, so a song in G dropped by two semitones plays in F: the melody, the chords and the length are all still there, only written and sounding lower. The tempo never moves, so the song keeps the exact groove it had.\n\nThat is why singers reach for it. Every voice has a range it is comfortable in, and a song written for one singer can sit too high or too low for another. Shifting the backing track a semitone at a time until the melody lands inside the singer's comfortable range is the difference between a strain and a performance — and it takes seconds, because the tool detects the song's key and you pick the target.\n\nThe plans do not change any of that. Every plan gets the same whole-song shift with the tempo kept exactly as it was, processed on this device. The only difference between plans is how many files you can export each month: Free exports in the browser with no account, up to 10 minutes per song, Pro lifts that to 30 exports a month, and Studio to 120, with the packs buying a fixed number that never expire."
+    },
+    {
       "id": "trust",
       "title": "Checkout",
       "body": "Secure checkout through Stripe. Cancel anytime — the refund terms are in the FAQ below."
@@ -204,6 +209,22 @@
     {
       "question": "Monthly or yearly?",
       "answer": "If you will use the tool more than two months a year, yearly costs less per month. If you need it for one project, a pack is the smallest commitment: a few exports, paid once."
+    },
+    {
+      "question": "Can I use Pitch Changer without paying?",
+      "answer": "Yes. Every plan above sits on top of the same free tool: open the site, drop in a song, and export the whole thing in your browser, up to 10 minutes, with no account and nothing to install. The paid plans only add a higher monthly export count and, on packs, longer file lengths."
+    },
+    {
+      "question": "Does changing pitch change the tempo?",
+      "answer": "No. The shift works in semitones and moves only the key: a song shifted up or down plays the same melody and chords in a new key at exactly the same speed and length as the original. There is no chipmunk effect either."
+    },
+    {
+      "question": "Where is my song processed?",
+      "answer": "On your own device. The processing runs in your browser, and the audio never leaves your device — that is why the free tier needs no account and works even if you never sign in."
+    },
+    {
+      "question": "Can I cancel Pro any time?",
+      "answer": "Yes. Cancelling stops the next charge, and you keep your exports and access to the end of the period you have already paid for. Pack exports stay yours either way. If a purchase did not work, the refund terms on the refund policy page cover it."
     }
   ],
   "schema": {
