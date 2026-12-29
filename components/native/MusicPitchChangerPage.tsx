@@ -1,8 +1,23 @@
-import { PageShell } from "@/components/site/SiteChrome";
-import type { PageTable } from "@/lib/content";
-import type { NativeRouteProps } from "./registry";
+"use client";
 
-export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
+import { Fragment } from "react";
+import type { NativeRouteProps } from "./registry";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { PitchTool } from "./PitchTool";
+import { KeyShiftExample } from "./KeyShiftExample";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { renderCopy } from "@/lib/render-copy";
+import type { PageTable } from "@/lib/content";
+
+// Older links and table-of-contents entries point at these section ids; each
+// one lands on the current section that carries the same answer.
+const SECTION_ANCHORS: Record<string, string[]> = {
+  "semitone-reference": ["semitone-table"],
+  "same-tonic-major-minor": ["key-change"],
+};
+
+export function MusicPitchChangerPage({ config, content, route }: NativeRouteProps) {
+  const ui = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Array<{
     id: string;
     title: string;
@@ -14,122 +29,121 @@ export function MusicPitchChangerPage({ config, content }: NativeRouteProps) {
   }>;
 
   return (
-    <PageShell config={config} path="/music-pitch-changer/">
-      <section className="page-head">
-        <h1>{content.h1}</h1>
-        {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
-        {content.ctas?.length ? (
-          <p className="cta-row">
-            {content.ctas.map((cta, index) => (
-              <span key={cta.href + cta.label}>
-                {index > 0 ? " · " : null}
-                <a href={cta.href}>{cta.label}</a>
-              </span>
-            ))}
-          </p>
-        ) : null}
-      </section>
-      {sections.map((section) => {
-        if (section.type === "faq") {
-          return content.faq && content.faq.length > 0 ? (
-            <section key={section.id} id="faq" className="prose-block">
-              <h2>{content.faqTitle ?? "Questions"}</h2>
-              {content.faq.map((item) => (
-                <div key={item.question} className="faq-list">
-                  <details className="faq-item">
+    <>
+      <SiteHeader config={config} currentPath={route?.path ?? "/music-pitch-changer/"} />
+      <main id="content" className="wine" tabIndex={-1}>
+        <section className="stage" id="tool" aria-labelledby="page-title">
+          <div className="stage-inner">
+            <h1 id="page-title">{content.h1}</h1>
+            <p className="below-tool">{renderCopy(content.toolHint ?? "")}</p>
+            <PitchTool ui={ui} keyEntry />
+          </div>
+        </section>
+        {sections.map((section) => (
+          <section key={section.id} id={section.id} className="band prose-block" aria-labelledby={`${section.id}-title`}>
+            <div className="band-inner">
+              {(SECTION_ANCHORS[section.id] ?? []).map((anchor) => (
+                <span key={anchor} id={anchor} className="anchor" aria-hidden="true" />
+              ))}
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.type === "example" ? <KeyShiftExample /> : null}
+              {section.body && !section.items ? <BodyParas text={section.body} /> : null}
+              {section.steps ? (
+                <ol className="steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}</strong>
+                      <p>{renderCopy(step.body)}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.items ? (
+                <ul className="plain-list split-list scan-3">
+                  {section.items.map((item, index) => (
+                    <li key={item.title ?? index}>
+                      {item.title ? <strong>{item.title}</strong> : null}
+                      <p>{renderCopy(item.body ?? "")}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {section.table ? (
+                <div className="ss-scroll">
+                  <table className="compare key-chart" aria-label={section.table.caption ?? `${section.title} reference`}>
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>
+                        {section.table.columns.map((column) => (
+                          <th key={column} scope="col">{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, rowIndex) => (
+                        <tr key={`${section.id}-${rowIndex}`}>
+                          {row.cells.map((cell, cellIndex) =>
+                            cellIndex === 0 ? (
+                              <th key={cellIndex} scope="row">{renderCopy(cell)}</th>
+                            ) : (
+                              <td key={cellIndex}>{renderCopy(cell)}</td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ))}
+        {content.faq && content.faq.length > 0 ? (
+          <section id="faq" className="band prose-block" aria-labelledby="faq-title">
+            <div className="band-inner">
+              <span id="harmony" className="anchor" aria-hidden="true" />
+              <h2 id="faq-title">{content.faqTitle ?? "Questions"}</h2>
+              <div className="faq-list">
+                {content.faq.map((item) => (
+                  <details key={item.question} className="faq-item">
                     <summary>{item.question}</summary>
                     <div className="faq-a">
                       <p>{renderCopy(item.answer)}</p>
                     </div>
                   </details>
-                </div>
-              ))}
-            </section>
-          ) : null;
-        }
-        return (
-        <section key={section.id} id={section.id} className="prose-block">
-          <h2>{section.title}</h2>
-          {section.steps ? (
-            <div className="ss-scroll">
-              <table className="compare key-chart" aria-label={`${section.title} steps`}>
-                <thead>
-                  <tr>
-                    <th scope="col">Step</th>
-                    <th scope="col">What to do</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.steps.map((step, index) => (
-                    <tr key={step.title}>
-                      <th scope="row">{index + 1}. {step.title}</th>
-                      <td>{renderCopy(step.body)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                ))}
+              </div>
             </div>
-          ) : null}
-          {section.items ? (
-            <div className="ss-scroll">
-              <table className="compare key-chart" aria-label={`${section.title} reference`}>
-                <thead>
-                  <tr>
-                    <th scope="col">Point</th>
-                    <th scope="col">What to know</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.items.map((item) => (
-                    <tr key={item.title}>
-                      <th scope="row">{item.title}</th>
-                      <td>{renderCopy(item.body ?? "")}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
-          {section.body ? <p>{renderCopy(section.body)}</p> : null}
-          {section.table ? (
-            <div className="ss-scroll">
-              <table className="compare key-chart" aria-label={`${section.title} comparison`}>
-                <thead>
-                  <tr>
-                    {section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.table.rows.map((row, rowIndex) => (
-                    <tr key={`${section.id}-${rowIndex}`}>
-                      {row.cells.map((cell, cellIndex) => cellIndex === 0 ? (
-                        <th key={cellIndex} scope="row">{renderCopy(cell)}</th>
-                      ) : (
-                        <td key={cellIndex}>{renderCopy(cell)}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
-        </section>
-        );
-      })}
-    </PageShell>
+          </section>
+        ) : null}
+        <div className="band-inner">
+          <p className="updated">
+            Last updated <time dateTime="2026-12-29">29 December 2026</time>
+          </p>
+        </div>
+        <div className="back-to-tool">
+          <p>
+            {(content.ctas ?? []).map((cta, index) => (
+              <Fragment key={cta.href + cta.label}>
+                {index > 0 ? <span className="cta-sep"> · </span> : null}
+                <a href={cta.href === "/" ? "#tool" : cta.href}>{cta.label}</a>
+              </Fragment>
+            ))}
+          </p>
+        </div>
+      </main>
+      <SiteFooter config={config} />
+    </>
   );
 }
 
-function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
+function BodyParas({ text }: { text: string }) {
+  const paras = String(text ?? "").split(/\n\n+/).filter(Boolean);
+  return (
+    <>
+      {paras.map((p, index) => (
+        <p key={index}>{renderCopy(p)}</p>
+      ))}
+    </>
+  );
 }

@@ -79,6 +79,8 @@ export type PageContent = {
   /** Verifiable worked example shown directly under the tool. */
   workedExample?: string;
   toolHandoff?: string;
+  /** One short hint line shown under the H1, above the tool. */
+  toolHint?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -196,6 +198,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     limitsNote: page.limitsNote ? sanitizeProse(page.limitsNote) : page.limitsNote,
     toolDefinition: page.toolDefinition ? sanitizeProse(page.toolDefinition) : page.toolDefinition,
     workedExample: page.workedExample ? sanitizeProse(page.workedExample) : page.workedExample,
+    toolHint: page.toolHint ? sanitizeProse(page.toolHint) : page.toolHint,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
