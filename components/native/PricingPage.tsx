@@ -48,7 +48,7 @@ function SectionBlock({ section }: { section: PageContent["sections"] extends (i
           </table>
         </div>
       ) : null}
-      {section.body ? <p>{renderCopy(section.body)}</p> : null}
+      {(section.body ?? "").split("\n\n").map((paragraph, index) => <p key={index}>{renderCopy(paragraph)}</p>)}
       {section.items?.map((item) => (
         <div key={item.title} className="item">
           <h3>{item.title}</h3>
@@ -91,7 +91,7 @@ export function PricingPage({ config }: NativeRouteProps) {
           </article>
         ))}
       </section>
-      {(page.sections ?? []).filter((section) => section.id === "compare").map((section) => (
+      {(page.sections ?? []).filter((section) => section.id === "compare" || section.id === "what-each-plan-does").map((section) => (
         <SectionBlock key={section.id} section={section} />
       ))}
       <section className="packs">
