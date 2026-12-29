@@ -215,7 +215,7 @@ function canonicalAuthRedirect(env, url) {
   try { site = new URL(configured); } catch { return null; }
   const host = site.hostname;
   if (site.protocol !== "https:" || host === url.hostname) return null;
-  if (!host.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(host)) return null;
+  if (!host.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost|shipsite-preview\.dev)$/.test(host)) return null;
   return `${site.origin}${url.pathname}${url.search}`;
 }
 

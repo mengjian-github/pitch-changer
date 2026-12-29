@@ -101,4 +101,18 @@ export const recipeStyles: string = `:root{--background:#6B1C38;--surface:#4A122
 /* breathing room around the page top */
 main.page{padding-top:32px;padding-bottom:24px}
 .stage{padding-top:16px;padding-bottom:32px}
-@media(max-width:900px){.plans.band-edge{grid-template-columns:1fr}.listen-compare{grid-template-columns:1fr}.site-footer .inner{gap:16px 40px}}`;
+@media(max-width:900px){.plans.band-edge{grid-template-columns:1fr}.listen-compare{grid-template-columns:1fr}.site-footer .inner{gap:16px 40px}}
+/* key-entry selectors on the pitch tool */
+.key-entry{display:grid;gap:8px;margin:16px 0 4px;padding:14px 16px;background:#3A0E20;border-radius:10px}
+.key-entry-row{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:8px 12px;align-items:center}
+.key-entry-row .semitone-label{font-weight:600}
+.key-entry-row select{min-height:44px;min-width:0;max-width:100%}
+.key-entry-hint{margin:0;color:var(--secondary);font-size:15px;max-width:60ch}
+@media(max-width:640px){.key-entry-row{grid-template-columns:1fr}}
+/* editable worked key-shift example */
+.key-example{display:grid;gap:8px;margin:16px 0;padding:14px 16px;background:var(--surface);border-radius:10px}
+.key-example-row{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:8px 12px;align-items:center}
+.key-example-row label{font-weight:600}
+.key-example-row select{min-height:44px;min-width:0;max-width:100%}
+.key-example-result{margin:8px 0 0;font-family:var(--heading-font);font-size:24px;color:var(--accent)}
+@media(max-width:640px){.key-example-row{grid-template-columns:1fr}}`;
