@@ -129,7 +129,7 @@ export function PricingPage({ config }: NativeRouteProps) {
           Manage or cancel subscription
         </a>
       </section>
-      {(page.sections ?? []).filter((section) => section.id !== "compare" && section.id !== "plans").map((section) => (
+      {(page.sections ?? []).filter((section) => section.id !== "compare" && section.id !== "plans" && section.id !== "what-each-plan-does").map((section) => (
         <SectionBlock key={section.id} section={section} />
       ))}
       {page.faq && page.faq.length > 0 ? (
