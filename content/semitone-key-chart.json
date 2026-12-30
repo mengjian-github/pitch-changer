@@ -63,6 +63,37 @@
       "body": "**F minor to F major semitones: 0.** Both keys share the tonic F, so the shift-from-C value is the same (+5) and the difference is 0 semitones. Nothing is transposed: the root stays F and the third moves from minor to major. The semitone slider moves pitch only, so it cannot change a minor recording into a major one — changing mode is a rearrangement of the notes, not a shift.\n\nWhen the two keys have different roots and different modes, count the root distance only. **B major to F minor semitones: 6.** B sits at −1 from C and F at +5, so 5 − (−1) = +6 (or −6). **D major to A minor semitones: −5 or +7.** D sits at +2 and A at −3, so −3 − 2 = −5 down, the same gap as +7 up. In both mixed-mode pairs the number is the distance between the roots; it transposes the whole song and leaves each chord's mode exactly as it was."
     },
     {
+      "id": "common-key-shifts",
+      "title": "Common key-to-key shifts in semitones",
+      "body": "For a singer or band comparing two keys, subtract the original root's pitch-class number from the target root's: C=0, C#/D♭=1, D=2, D#/E♭=3, E=4, F=5, F#/G♭=6, G=7, G#/A♭=8, A=9, A#/B♭=10, B=11. Positive raises the pitch and negative lowers it; adding or subtracting 12 gives the equivalent pitch class in the other direction.\n\nA query that crosses major and minor still uses that root math, but a pitch shift does not cross modes. The tool multiplies frequencies by 2^(semitones/12), preserving the intervals between notes, so major remains major and minor remains minor. To perform a different mode, start with an arrangement in that mode. The [vocal pitch changer for shifting a voice or backing track](/vocal-pitch-changer/) and the guide to [changing pitch online in high quality](/change-pitch-online-high-quality/) explain how to test the shift without changing tempo.",
+      "items": [
+        {
+          "title": "C minor to G minor: +7 or −5 semitones",
+          "body": "C is 0 and G is 7, so 7 − 0 = +7; the equivalent downward move is 7 − 12 = −5. A singer can raise the whole minor song a perfect fifth or lower it a perfect fourth, and it remains minor. The often-searched +5 or −7 semitones is the reverse direction, G to C, not C to G. [Open the pitch changer](/) and try +7 or −5 against the melody."
+        },
+        {
+          "title": "G minor to C minor: +5 semitones",
+          "body": "G is 7 and C is 0 (or 12 in the next octave), so 12 − 7 = +5. The same pitch class is −7 down. A vocalist might choose +5 to avoid notes that are already too low, or −7 when the high notes need more room; both keep the minor mode. [Open the pitch changer](/) and set +5 for the upward move."
+        },
+        {
+          "title": "B major to F minor: −6 or +6 semitones (a tritone)",
+          "body": "B is 11 and F is 5, so 5 − 11 = −6; its octave equivalent is +6. Six semitones is a tritone, the largest shift before the upward and downward distances become unequal again. This root change crosses major/minor labels, but shifting a B major recording by −6 produces F major, not F minor. [Open the pitch changer](/) to transpose a B major performance; use an F minor arrangement if F minor is the musical target."
+        },
+        {
+          "title": "E major to D major: −2 semitones",
+          "body": "E is 4 and D is 2, so 2 − 4 = −2: one whole step down. This is a common band move when a singer needs the chorus lower but does not want a large change in the song's feel. Every chord moves down two semitones, every internal interval stays intact, and the result remains D major rather than changing mode. [Open the pitch changer](/) and choose −2."
+        },
+        {
+          "title": "A minor to C major: +3 semitones between the roots",
+          "body": "A is 9 and C is 12 in the next octave, so 12 − 9 = +3. A minor and C major are also relative keys: they keep the same notes and key signature, but hear different notes as home (A versus C). That relationship is not a reason to pitch-shift an A minor recording into C major. A +3 shift moves every note up a minor third and preserves the minor intervals, yielding C minor. [Open the pitch changer](/) for that transposition; for relative major/minor, change the tonal centre or arrangement instead."
+        },
+        {
+          "title": "C major to F minor: −7 or +5 semitones",
+          "body": "C is 0 and F is 5, so 5 − 0 = +5; the equivalent downward shift is 5 − 12 = −7. The mode-change warning matters here: either shift turns C major audio into F major audio, because uniform transposition cannot turn a major third into a minor third. F minor requires a minor-key source or rearrangement. [Open the pitch changer](/) to test +5 or −7 for the root move, not as a mode converter."
+        }
+      ]
+    },
+    {
       "id": "one-step",
       "title": "The tempo never changes: one step in the tool",
       "body": "Once the chart gives you the number, it is one step to hear it: open the [pitch changer](/), set that semitone value (add cents if the voice sits between two keys), and play the preview against the original. The shift keeps the tempo and the length exactly as they were, and the file is processed in your browser, not uploaded. Export as MP3 or WAV when the key sits right.\n\n**Setting the number in the browser tool.** Move the semitone slider anywhere from −12 to +12, or pick the target key in More options and let the tool fill the semitones from the detected key. If the singer sits between two keys, nudge the cents slider (up to ±50 cents) for fine tuning. Choose MP3 or WAV under Format, press the main button, and export when the preview sounds right.\n\nNothing about the tempo or the length changes: the song comes out the same speed and the same number of seconds, only in the new key. All of it runs in your browser, so the file is never uploaded."

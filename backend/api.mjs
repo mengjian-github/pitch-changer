@@ -528,6 +528,10 @@ async function payReturn(request, env, url) {
   if (!key || !sessionId) return Response.redirect(new URL("/pricing/?pay=return_missing", url), 302);
   if (!env.DB) return Response.redirect(new URL("/pricing/?pay=unavailable", url), 302);
   try {
+    // The account that started a signed-in checkout is the account that must
+    // receive it on return. A guest session is created only for a guest (or an
+    // existing guest buyer); it must never replace a Google account's cookie.
+    const user = await currentUser(request, env);
     const session = await retrieveCheckoutSession(key, sessionId);
     // Only a genuinely paid session that belongs to this project grants access;
     // status=complete alone can be an unpaid (async) session.
@@ -537,9 +541,16 @@ async function payReturn(request, env, url) {
     dest.searchParams.set("checkout", paid ? "success" : "pending");
     const headers = payHeaders({ Location: dest.toString() });
     if (paid) {
-      const email = session.customer_details?.email || session.customer_email || session.metadata?.email || "";
-      const setCookie = await grantBuyerSession(env, email);
-      if (setCookie) headers.append("Set-Cookie", setCookie);
+      const email = String(session.customer_details?.email || session.customer_email || session.metadata?.email || "").toLowerCase();
+      const buyerId = `buyer:${email}`;
+      if (!email) return Response.redirect(new URL("/pricing/?pay=return_failed", url), 302);
+      if (user && !user.id.startsWith("google:") && user.id !== buyerId) {
+        return Response.redirect(new URL("/pricing/?pay=return_failed", url), 302);
+      }
+      if (!user || user.id.startsWith("buyer:")) {
+        const setCookie = await grantBuyerSession(env, email);
+        if (setCookie) headers.append("Set-Cookie", setCookie);
+      }
     }
     return new Response(null, { status: 302, headers });
   } catch {
