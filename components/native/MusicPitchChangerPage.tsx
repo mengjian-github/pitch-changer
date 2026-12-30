@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Section } from "@/components/Layout";
 import { PitchTool } from "./PitchTool";
 import { KeyShiftExample } from "./KeyShiftExample";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -35,24 +36,24 @@ export function MusicPitchChangerPage({ config, content, route }: NativeRoutePro
         <section className="stage" id="tool" aria-labelledby="page-title">
           <div className="stage-inner">
             <h1 id="page-title">{content.h1}</h1>
-            <p className="below-tool">{renderCopy(content.toolHint ?? "")}</p>
+            {content.toolHint ? <p className="below-tool">{renderCopy(content.toolHint)}</p> : null}
             <PitchTool ui={ui} keyEntry />
           </div>
         </section>
-        {sections.map((section) => (
-          <section key={section.id} id={section.id} className="band prose-block" aria-labelledby={`${section.id}-title`}>
-            <div className="band-inner">
+        {sections.map((section) => {
+          const withAside = ["tool-upload", "worked-example-g-to-f", "same-tonic-major-minor"].includes(section.id);
+          const body = (
+            <>
               {(SECTION_ANCHORS[section.id] ?? []).map((anchor) => (
                 <span key={anchor} id={anchor} className="anchor" aria-hidden="true" />
               ))}
-              <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {section.type === "example" ? <KeyShiftExample /> : null}
+              {section.type === "example" && !withAside ? <KeyShiftExample /> : null}
               {section.body && !section.items ? <BodyParas text={section.body} /> : null}
               {section.steps ? (
-                <ol className="steps">
+                <ol className="steps ss-points">
                   {section.steps.map((step) => (
                     <li key={step.title}>
-                      <strong>{step.title}</strong>
+                      <h3>{step.title}</h3>
                       <p>{renderCopy(step.body)}</p>
                     </li>
                   ))}
@@ -95,9 +96,28 @@ export function MusicPitchChangerPage({ config, content, route }: NativeRoutePro
                   </table>
                 </div>
               ) : null}
-            </div>
-          </section>
-        ))}
+            </>
+          );
+
+          return withAside ? (
+            <Section
+              key={section.id}
+              id={section.id}
+              className="band prose-block"
+              title={section.title}
+              aside={<SectionAside id={section.id} />}
+            >
+              {body}
+            </Section>
+          ) : (
+            <section key={section.id} id={section.id} className="band prose-block" aria-labelledby={`${section.id}-title`}>
+              <div className="band-inner">
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                {body}
+              </div>
+            </section>
+          );
+        })}
         {content.faq && content.faq.length > 0 ? (
           <section id="faq" className="band prose-block" aria-labelledby="faq-title">
             <div className="band-inner">
@@ -135,6 +155,36 @@ export function MusicPitchChangerPage({ config, content, route }: NativeRoutePro
       <SiteFooter config={config} />
     </>
   );
+}
+
+function SectionAside({ id }: { id: string }) {
+  if (id === "tool-upload") {
+    return (
+      <table className="key-chart">
+        <caption>Local conversion, at a glance</caption>
+        <tbody>
+          <tr><th scope="row">Processing</th><td>In your browser</td></tr>
+          <tr><th scope="row">Tempo</th><td>Unchanged</td></tr>
+          <tr><th scope="row">Key detection</th><td>Starts from the filename</td></tr>
+          <tr><th scope="row">Export</th><td>MP3 or WAV</td></tr>
+        </tbody>
+      </table>
+    );
+  }
+  if (id === "worked-example-g-to-f") return <KeyShiftExample />;
+  if (id === "same-tonic-major-minor") {
+    return (
+      <table className="key-chart">
+        <caption>Relative major and minor pairs</caption>
+        <thead><tr><th scope="col">Major</th><th scope="col">Minor</th></tr></thead>
+        <tbody>
+          <tr><td>C major</td><td>A minor</td></tr>
+          <tr><td>E♭ major</td><td>C minor</td></tr>
+        </tbody>
+      </table>
+    );
+  }
+  return null;
 }
 
 function BodyParas({ text }: { text: string }) {

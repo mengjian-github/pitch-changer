@@ -512,8 +512,11 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
           </div>
         ) : null}
 
-        <div className="shift-row pitch">
-          <label className="semitone-label" htmlFor="semitones">{ui.semitones}</label>
+        <details className="pitch-options">
+          <summary>Fine tuning and export options</summary>
+          <div className="tool-settings">
+          <div className="shift-row pitch semitone-row">
+            <label className="semitone-label" htmlFor="semitones">{ui.semitones}</label>
           <div className="pitch-adjust">
             <input
               id="semitones"
@@ -535,8 +538,6 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
             {newKey !== "—" ? <span className="pitch-next">{ui.newKey}: <strong>{newKey}</strong></span> : null}
           </output>
         </div>
-        <details className="pitch-options">
-          <summary>More options</summary>
           <div className="shift-row pitch">
             <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
             <output htmlFor="cents">{cents}</output>
@@ -552,7 +553,6 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
               onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
             />
           </div>
-          <div className="tool-settings">
           <div className="shift-row">
             <span className="semitone-label" id="format-label">{ui.format}</span>
             <div role="radiogroup" aria-labelledby="format-label" data-tool-input="format">

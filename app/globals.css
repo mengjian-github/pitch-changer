@@ -334,8 +334,18 @@ main h2 { max-width: 60ch; }
   font-size: 16px;
   overflow-wrap: anywhere;
 }
-#pitch-tool > :is(.shift-row.pitch, .tool-settings, .capability-actions) {
+#pitch-tool > :is(.pitch-options, .capability-actions) {
   margin-inline: auto;
+}
+#pitch-tool > .pitch-options {
+  width: min(100%, 720px);
+  margin-top: 12px;
+}
+.pitch-options > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
 }
 #pitch-tool > .capability-actions {
   text-align: center;
@@ -365,12 +375,12 @@ main h2 { max-width: 60ch; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 20px 32px 16px;
   }
-  #pitch-tool > :not(.shift-row.pitch) {
+  #pitch-tool > :not(.shift-row.pitch):not(.pitch-options) {
     grid-column: 1 / -1;
     min-width: 0;
   }
   #pitch-tool > :is(.capability-actions, .result) { margin-top: 0; width: 100%; }
-  #pitch-tool:has(> .pitch-options) > .shift-row.pitch {
+  #pitch-tool > .pitch-options .semitone-row {
     grid-column: 1 / -1;
     margin-inline: auto;
   }
@@ -383,7 +393,8 @@ main h2 { max-width: 60ch; }
     width: 100%;
     margin: 0;
   }
-  #pitch-tool > .tool-settings > .shift-row {
+  #pitch-tool > .tool-settings > .shift-row,
+#pitch-tool > .pitch-options > .tool-settings > .shift-row {
     grid-template-columns: max-content minmax(0, 1fr);
     margin-top: 0;
   }
@@ -411,7 +422,8 @@ main h2 { max-width: 60ch; }
   .stage-inner:has(> #pitch-tool) > h1 { margin: 4px auto 18px; font-size: 29px; }
   #pitch-tool > .drop .choose-primary { min-height: 54px; font-size: 18px; }
   #pitch-tool > .tool-settings { margin-top: 8px; }
-  #pitch-tool > .tool-settings > .shift-row { margin-top: 4px; }
+  #pitch-tool > .tool-settings > .shift-row,
+#pitch-tool > .pitch-options > .tool-settings > .shift-row { margin-top: 4px; }
 }
 
 
@@ -507,18 +519,18 @@ header.ss-header .ss-header-row [data-shipsite-account][data-shipsite-account="s
 }
 #pitch-tool #semitones::-moz-range-track {background: #bd7889}
 #pitch-tool #semitones::-moz-range-progress {height: 8px; border-radius: 4px; background: var(--accent)}
-#pitch-tool > .shift-row.pitch {
+#pitch-tool .semitone-row {
   grid-template-columns: 7rem minmax(0,1fr) minmax(10rem,auto);
   column-gap: 16px;
   align-items: center;
 }
-#pitch-tool > .shift-row.pitch .pitch-reading {
+#pitch-tool .semitone-row .pitch-reading {
   white-space: normal;
   text-align: end;
   line-height: 1.28;
   font-size: 1.32rem;
 }
-#pitch-tool > .shift-row.pitch .pitch-value {
+#pitch-tool .semitone-row .pitch-value {
   display: inline-flex;
   align-items: baseline;
   gap: .28em;
@@ -528,16 +540,16 @@ header.ss-header .ss-header-row [data-shipsite-account][data-shipsite-account="s
 #pitch-tool .pitch-next {text-wrap: pretty}
 #pitch-tool {scroll-margin-block-start: 6rem}
 @media (max-width: 759px) {
-  #pitch-tool > .shift-row.pitch {
+  #pitch-tool .semitone-row {
     grid-template-columns: max-content minmax(0,1fr);
     gap: 6px 14px;
   }
-  #pitch-tool > .shift-row.pitch > .semitone-label {
+  #pitch-tool .semitone-row > .semitone-label {
     grid-area: 1 / 1;
     font-size: 1rem;
   }
-  #pitch-tool > .shift-row.pitch > .pitch-adjust {grid-area: 2 / 1 / 3 / -1}
-  #pitch-tool > .shift-row.pitch > .pitch-reading {
+  #pitch-tool .semitone-row > .pitch-adjust {grid-area: 2 / 1 / 3 / -1}
+  #pitch-tool .semitone-row > .pitch-reading {
     grid-area: 1 / 2;
     font-size: 1.18rem;
     justify-self: end;
@@ -545,8 +557,8 @@ header.ss-header .ss-header-row [data-shipsite-account][data-shipsite-account="s
   #pitch-tool .pitch-unit {font-size: .87rem}
 }
 @media (max-width: 374px) {
-  #pitch-tool > .shift-row.pitch > .semitone-label {font-size: .95rem}
-  #pitch-tool > .shift-row.pitch > .pitch-reading {font-size: 1.08rem}
+  #pitch-tool .semitone-row > .semitone-label {font-size: .95rem}
+  #pitch-tool .semitone-row > .pitch-reading {font-size: 1.08rem}
   #pitch-tool .pitch-unit {font-size: .83rem}
 }
 
