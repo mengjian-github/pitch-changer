@@ -3,7 +3,6 @@
   "title": "Music Pitch Changer — change a song's key online, free",
   "description": "Change the key of any song in your browser. Pick the original key and the key you want and the semitone shift is set for you, then export MP3 or WAV. Free, no upload to a server.",
   "primaryKeyword": "music pitch changer",
-  "toolHint": "Pick the song's original key and the key you want — the semitone slider below sets itself. Everything runs in your browser; the song never leaves your device.",
   "heroText": "A browser-based music pitch changer that shifts a whole song by exact semitones and cents while the tempo stays put. Works on MP3, WAV, M4A, FLAC and OGG, exports MP3 or WAV, and asks for nothing but the file itself.",
   "ctas": [
     { "label": "Change a song's key now", "href": "/" },
