@@ -30,6 +30,7 @@
 // change needs no code here.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { guardCheckout } from "./lib/shipsite-checkout.mjs";
 import { fulfillStripeEvent } from "./backend/api.mjs";
 
 const MEASUREMENT_HOSTS = Object.freeze([
@@ -188,6 +189,13 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    // Conversion experiment exp_checkout_guard_20261231 (step 7 checkout,
+    // lever friction): HEAD, explicit prefetch/prerender and crawler GET
+    // requests on /api/pay/checkout are answered here, before any Stripe
+    // session is created and before checkout_started is written. A real
+    // visitor's GET falls through unchanged to the existing checkout redirect.
+    const blockedCheckout = guardCheckout(request);
+    if (blockedCheckout) return blockedCheckout;
     // Platform mounts (lib/shipsite-*.mjs, rewritten each build) run first: the
     // tenant auth broker owns sign-in/session routes and the relay owns
     // /api/pay/relay. They return null for every other path, so the site's own
