@@ -578,3 +578,7 @@ header.ss-header .ss-header-row [data-shipsite-account][data-shipsite-account="s
 .key-example-result {margin: 8px 0 0; font-family: var(--heading-font); font-size: 24px; color: var(--accent)}
 @media (max-width: 640px) {.key-example-row {grid-template-columns: 1fr}}
 
+
+main .prose-block > .plain-list.scan-3 > li:only-child {
+  grid-column: 1 / -1;
+}

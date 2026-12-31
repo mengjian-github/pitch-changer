@@ -42,7 +42,7 @@
       "copyContractRef": "copy:aefb422aef4072387a19829435b185fdfde018236520715f1ab4b63bd57c4f68",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -239,7 +239,7 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/music-pitch-changer/",
@@ -267,7 +267,7 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/vocal-pitch-changer/",
@@ -277,7 +277,7 @@
       "description": "Shift vocal tracks to your key right in the browser — by semitones or target key. Tempo and length stay the same, no upload, free.",
       "index": true,
       "navLabel": "Vocal Pitch Changer",
-      "lastModified": "2026-12-13",
+      "lastModified": "2026-12-31",
       "canonical": "/vocal-pitch-changer/"
     },
     {
@@ -288,7 +288,7 @@
       "description": "Shift a song up to 12 semitones online with tempo unchanged, no upload and MP3 or WAV export. Learn what high-quality pitch shifting really means.",
       "index": true,
       "navLabel": "High-Quality Pitch Change",
-      "lastModified": "2026-12-26",
+      "lastModified": "2026-12-31",
       "canonical": "/change-pitch-online-high-quality/"
     }
   ],

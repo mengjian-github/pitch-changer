@@ -8,7 +8,7 @@
     {
       "id": "how-to-read",
       "title": "How to read the chart",
-      "body": "A semitone is one step on this chart: C to C# is +1, C to B is −1. The same distance keeps the song's tempo and length, which is what the pitch changer does when you move the slider.\n\nMajor and minor share a pitch class. C major and C minor are the same row; only the mode changes. When a key has two names (F# and Gb), both are the same pitch, so either spelling is a valid target.\n\nCount from the song's current key, not always from C. If the track is in G and the singer wants E, that is five semitones down, the same gap the table shows between those two rows."
+      "body": "A semitone is one step on this chart: C to C# is +1, C to B is −1. The same distance keeps the song's tempo and length, which is what the pitch changer does when you move the slider.\n\nMajor and minor share a pitch class. C major and C minor are the same row; only the mode changes. When a key has two names (F# and Gb), both are the same pitch, so either spelling is a valid target.\n\nStart at the current key and count one step per semitone. From G, go down through F# and F to reach E in three steps. Set the shift to −3. Going down five steps from G would take you to D."
     },
     {
       "id": "chart",

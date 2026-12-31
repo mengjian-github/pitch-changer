@@ -113,7 +113,8 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
   const [mp3Busy, setMp3Busy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [over, setOver] = useState(false);
-  const [keyLabel, setKeyLabel] = useState("");
+  const [detectedLabel, setKeyLabel] = useState("");
+  const keyLabel = (keyEntry && entryOriginal) || detectedLabel;
   const [duration, setDuration] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hear, setHear] = useState<"shifted" | "original">("shifted");
@@ -146,7 +147,14 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
   function clearStaleResult() {
     shiftedRef.current = null;
     setWavUrl("");
+    setPos(0);
+    setPlaying(false);
+    setHear("shifted");
     if (phase === "done" || phase === "working") setPhase("ready");
+  }
+  function updatePitch(next: number) {
+    if (next !== semitones) clearStaleResult();
+    setSemitones(next);
   }
   const semitoneMin = -12;
   const semitoneMax = 12;
@@ -154,8 +162,10 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
   const signedSemitones = semitones > 0 ? `+${semitones}` : String(semitones);
   useEffect(() => () => {
     if (wavUrl) URL.revokeObjectURL(wavUrl);
+  }, [wavUrl]);
+  useEffect(() => () => {
     if (origUrl) URL.revokeObjectURL(origUrl);
-  }, [wavUrl, origUrl]);
+  }, [origUrl]);
 
   // A sample harness sets input.files without firing change. Pick that file up.
   useEffect(() => {
@@ -204,6 +214,13 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
     if (!opts?.keepRun) supersedeRun();
     takingRef.current = mark;
     loadFailedRef.current = false;
+    if (!opts?.keepRun && fileRef.current && fileRef.current !== file) {
+      setEntryOriginal("");
+      setEntryTarget("");
+      setTargetKey("");
+      setKeyLabel("");
+      setOrigUrl("");
+    }
     fileRef.current = file;
     clearStaleResult();
     setError("");
@@ -246,7 +263,6 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
         const key = detectKey(chromagram(mono, buf.sampleRate));
         setKeyLabel(key.confidence > 0.15 ? key.label : "—");
         const url = URL.createObjectURL(file);
-        if (origUrl) URL.revokeObjectURL(origUrl);
         setOrigUrl(url);
         setPhase("ready");
         return buf;
@@ -348,7 +364,6 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
       // Results are replaced only on success — and only by the run that owns them.
       shiftedRef.current = { ...shifted, rate };
       const wav = encodeWav(shifted.left, shifted.right, rate);
-      if (wavUrl) URL.revokeObjectURL(wavUrl);
       setWavUrl(URL.createObjectURL(wav));
       setHear("shifted");
       setLimitHit(false);
@@ -370,8 +385,9 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
     const el = audioRef.current;
     if (!el) return;
     if (el.paused) {
-      void el.play();
-      setPlaying(true);
+      void el.play().catch(() => {
+        if (el.paused) setPlaying(false);
+      });
       jobNext("play");
     } else {
       el.pause();
@@ -467,10 +483,11 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
                 onChange={(e) => {
                   const o = e.target.value;
                   setEntryOriginal(o);
+                  if (!o) setTargetKey("");
                   if (o && entryTarget) {
                     const d = semitonesBetween(o, entryTarget);
                     if (d !== null) {
-                      setSemitones(Math.max(-12, Math.min(12, d)));
+                      updatePitch(Math.max(-12, Math.min(12, d)));
                       setTargetKey(entryTarget);
                       jobNext("adjust");
                     }
@@ -493,10 +510,11 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
                 onChange={(e) => {
                   const t = e.target.value;
                   setEntryTarget(t);
+                  if (!t) setTargetKey("");
                   if (entryOriginal && t) {
                     const d = semitonesBetween(entryOriginal, t);
                     if (d !== null) {
-                      setSemitones(Math.max(-12, Math.min(12, d)));
+                      updatePitch(Math.max(-12, Math.min(12, d)));
                       setTargetKey(t);
                       jobNext("adjust");
                     }
@@ -530,7 +548,7 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
               aria-describedby="semitone-feedback"
               style={{ "--pitch-fill": `${pitchFill}%` } as CSSProperties}
               aria-valuetext={formatMessage(ui.semitoneValue, { n: signedSemitones })}
-              onChange={(e) => { setSemitones(Number(e.target.value)); setTargetKey(""); setEntryOriginal(""); setEntryTarget(""); jobNext("adjust"); }}
+              onChange={(e) => { updatePitch(Number(e.target.value)); setTargetKey(""); setEntryOriginal(""); setEntryTarget(""); jobNext("adjust"); }}
             />
           </div>
           <output id="semitone-feedback" className="pitch-reading" htmlFor="semitones" aria-live="polite" aria-atomic="true" aria-label={formatMessage(ui.semitoneValue, { n: signedSemitones })}>
@@ -542,7 +560,7 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
             <label className="semitone-label" htmlFor="cents">{ui.cents}</label>
             <output htmlFor="cents">{cents}</output>
             <input
-              id="cents"
+              id="cents" disabled={busy}
               data-tool-input="cents"
               type="range"
               min={-50}
@@ -550,7 +568,7 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
               step={1}
               value={cents}
               aria-valuetext={`${cents} cents`}
-              onChange={(e) => { setCents(Number(e.target.value)); jobNext("adjust"); }}
+              onChange={(e) => { clearStaleResult(); setCents(Number(e.target.value)); jobNext("adjust"); }}
             />
           </div>
           <div className="shift-row">
@@ -563,22 +581,21 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
           <div className="shift-row">
             <label className="semitone-label" htmlFor="target-key">{ui.targetKey}</label>
             <select
-              id="target-key"
+              id="target-key" disabled={busy}
               data-tool-input="targetKey"
               value={targetKey}
               onChange={(e) => {
                 const next = e.target.value;
                 setTargetKey(next);
+                if (keyEntry) setEntryTarget(next);
                 if (!next || keyLabel === "—") return;
                 const delta = semitonesBetween(keyLabel, next);
-                if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
-                if (next && !entryTarget) setEntryTarget(next);
-                if (!next) setEntryTarget("");
+                if (delta !== null) updatePitch(Math.max(-12, Math.min(12, delta)));
               }}
             >
               <option value="">{ui.targetNone}</option>
-              {["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].map((note) => (
-                <option key={note} value={`${note} major`}>{note} major</option>
+              {KEY_ENTRY_OPTIONS.map((key) => (
+                <option key={key} value={key}>{key}</option>
               ))}
             </select>
           </div>
@@ -631,11 +648,12 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
                   onChange={(e) => {
                     const next = e.target.value;
                     setKeyLabel(next);
+                    if (keyEntry) setEntryOriginal(next === "—" ? "" : next);
                     // The target-key control follows the corrected key: an
                     // already-picked target is re-read against the new key.
                     if (next && next !== "—" && targetKey) {
                       const delta = semitonesBetween(next, targetKey);
-                      if (delta !== null) setSemitones(Math.max(-12, Math.min(12, delta)));
+                      if (delta !== null) updatePitch(Math.max(-12, Math.min(12, delta)));
                     }
                   }}
                 >
@@ -683,7 +701,12 @@ export function PitchTool({ ui, keyEntry = false }: PitchToolProps) {
                 }}
               />
               <div className="ab">
-                <button type="button" className="btn on" aria-pressed={hear === "original"} onClick={() => setHear(hear === "shifted" ? "original" : "shifted")}>
+                <button type="button" className="btn on" aria-pressed={hear === "original"} onClick={() => {
+                  audioRef.current?.pause();
+                  setPos(0);
+                  setPlaying(false);
+                  setHear(hear === "shifted" ? "original" : "shifted");
+                }}>
                   {hear === "original" ? ui.abOriginal : ui.abShifted}
                 </button>
               </div>

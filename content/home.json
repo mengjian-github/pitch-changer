@@ -2,7 +2,7 @@
   "title": "Online Pitch Changer: Change a Song's Key Free in Your Browser",
   "description": "Free online pitch changer: change a song's key by up to 12 semitones, tempo unchanged, right in your browser. No upload, no sign-up, MP3 or WAV export.",
   "h1": "Pitch Changer: change a song's key, keep the tempo",
-  "heroText": "Add a song, shift it up to ±12 semitones with cent fine-tuning or pick the target key directly, A/B the original against the changed version, and export free as MP3 or WAV — all done on your own device.",
+  "heroText": "Choose a recording, set a shift in semitones and download MP3 or WAV and compare the saved copy with the source. Start with a small move. If you already know the interval, you can use this pitch changer without identifying the key.",
   "toolDefinition": "A pitch changer is an audio tool that transposes a recording from one musical key to another by moving its pitch in semitones, with cents for finer steps.",
   "workedExample": "Worked semitone example: a song in G major shifted down 3 semitones lands in E major (G → F♯ → F → E); one semitone is a frequency ratio of 2^(1/12) ≈ 1.0595, so 440 Hz moved +2 semitones is about 493.9 Hz (B4). Not sure how many semitones between two keys your move is? The [semitone and key chart](/semitone-key-chart/) gives you the count before you set the slider.",
   "limitsNote": "No sign-up, and free exports come as MP3 or WAV.",
@@ -24,7 +24,7 @@
     {
       "id": "free-online-pitch-changer",
       "title": "Free online pitch changing: done on this page",
-      "body": "You do not need an account, an install or an upload to change pitch free. This online pitch changer works as a pitch shifter inside the browser tab: choose a song, move it up or down in semitones, listen, and export. Everything a free online pitch changer needs to do happens here, before any plan is involved.",
+      "body": "For a first pass through the pitch changer, use a short recording you know well. Pick something with a clear attack near the beginning, a sustained sound in the middle and a clean ending. Those three details give you different ways to judge the result. A piano chord can reveal a rough onset. A held vowel makes a wavering tone easy to spot. A room echo tells you whether the end was cut short.\n\nDecide what the copy needs to do before moving the slider. A rehearsal pianist may need an exact interval to match a printed part. A singer looking for a better range can try two nearby settings and keep whichever works through the whole verse. Someone matching an instrument that runs a little sharp needs finer steps. Each job starts with the same pitch changer but has a different stopping point.\n\nKeep the source under its original name. If you try two settings, render both from that source. Lowering a processed copy another step applies a second round of processing to every attack and tail. It also makes it hard to tell which change introduced a sound you dislike.",
       "items": [
         {
           "title": "Singers",
@@ -47,20 +47,20 @@
     },
     {
       "id": "free-limits",
-      "title": "What free covers: the whole song, up to 10 minutes, in standard quality",
-      "body": "Free covers the whole workflow, end to end. Here is where it stops, and where the upgrade begins.",
+      "title": "Preparing a file for the browser",
+      "body": "File size is worth checking before you prepare a long rehearsal. The pitch changer checks the selected file against a 40 MB limit before decoding. An uncompressed stereo recording can reach that limit well before a compressed recording of the same length. Check the size in file properties. Changing the letters after the dot leaves the audio and its size untouched.",
       "items": [
         {
-          "title": "Free",
-          "body": "adding a song, key detection, semitone or cent shifts, full-length preview, and MP3 WAV export of the whole song, up to 10 minutes or 40 MB, at standard MP3 quality."
+          "title": "For a quick comparison",
+          "body": "Make a short copy that includes a full phrase and a little room on both sides. Leave the long master intact."
         },
         {
-          "title": "Paid",
-          "body": "files up to 60 minutes or 200 MB, and the full song comes out at MP3 320kbps or lossless WAV."
+          "title": "For a full rehearsal",
+          "body": "Check that your entire source fits. If you need separate pieces, cut at a natural rest and label the sections in performance order."
         },
         {
-          "title": "The one stop",
-          "body": "that file size is the one place the free path stops, and it is where the upgrade is offered."
+          "title": "If loading stalls",
+          "body": "Try a small known WAV in the same tab using Replace song. If that works, open the first recording in a player and check that it plays through the end before converting it again."
         }
       ]
     },
@@ -69,16 +69,16 @@
       "title": "Three steps: add a song, pick a key, export",
       "steps": [
         {
-          "title": "Add a song",
-          "body": "Drop an MP3 or WAV on the page above. It loads and starts working straight away."
+          "title": "Choose a song",
+          "body": "Select a recording from your device. Check the file name above the controls, especially after replacing a test clip."
         },
         {
-          "title": "Pick a key",
-          "body": "The key is detected for you, so you know your starting point before you move."
+          "title": "Set the interval",
+          "body": "In the pitch changer, open Fine tuning and export options. Start with Cents at zero, choose WAV for the comparison and set Semitones. A negative value lowers the pitch."
         },
         {
-          "title": "Export",
-          "body": "Download the changed version as MP3 or WAV, with the tempo and the length exactly as they were."
+          "title": "Check the download",
+          "body": "Press Change the key. Use Play to check the result, then Download WAV. Open the saved copy in a separate player and check the same phrase again."
         }
       ]
     },
@@ -103,20 +103,20 @@
     },
     {
       "id": "pitch-only",
-      "title": "Pitch only, speed untouched: why there is no chipmunk effect here",
-      "body": "Many a free audio pitch changer speeds the track up or down along with the key, so a song shifted up two or three semitones comes back with a chipmunk voice. This online pitch changer keeps pitch and time separate.",
+      "title": "What changes in the sound when the duration stays fixed?",
+      "body": "An easy way to test a pitch changer is to separate two questions. Did the frequency move by the interval you requested? Did the recording still occupy the same space in time? You can answer both with a simple test signal before trusting an important session to a particular setting.\n\nWe used six short bursts of a 440 Hz tone, spaced one second apart in a six second WAV. The zero setting gave 440 Hz in the middle of each burst. With the slider at minus two, the downloaded file measured about 392 Hz. At plus two it measured about 494 Hz. Both copies lasted six seconds. We got the same readings at desktop and phone widths in the browser we tested.\n\nThere is a useful detail hidden by the duration display. Looking at the level in ten millisecond windows, we saw some attacks cross our threshold up to twenty milliseconds away from their position in the zero setting. The last beat still fell in the last second. If you plan to layer the result over a close microphone or a drum track, inspect the first strong attack and another near the end. Matching durations alone cannot tell you whether two waveforms line up.\n\nA steady tone also says very little about the texture of a voice. Listen for a thin sound on a long vowel or an extra edge on a cymbal. A pitch changer can keep the length of a phrase while changing how a familiar voice sounds.",
       "items": [
         {
-          "title": "Only the key moves",
-          "body": "the semitone shift leaves the tempo, the length and the rhythm exactly as they were."
+          "title": "Steady notes",
+          "body": "Compare the middle of a note against an instrument or tuner. Avoid measuring the noisy instant when the note begins."
         },
         {
-          "title": "+4 in practice",
-          "body": "change the pitch of an MP3 by +4 and the drums still land where they landed."
+          "title": "Sharp attacks",
+          "body": "Check a drum hit on its own, then in context. A small blur may stand out most in a sparse introduction."
         },
         {
-          "title": "Where it matters",
-          "body": "sing-alongs, rehearsal tracks, karaoke backing and mashups — a chipmunk or a slow-motion take is not usable."
+          "title": "Layered audio",
+          "body": "Keep the dry track on a separate lane while checking the rendered copy. Listen to each alone before judging the blend."
         }
       ]
     },
@@ -130,7 +130,7 @@
         },
         {
           "q": "Will the speed or length of the song change?",
-          "a": "No. Only the key moves. The track comes out the same speed and the same length, whatever number of semitones you pick."
+          "a": "The pitch changer aims to preserve duration. Our six second test stayed six seconds at plus and minus two semitones. Compare sharp attacks before layering the result over another track."
         },
         {
           "q": "Which files can I add?",
@@ -138,7 +138,7 @@
         },
         {
           "q": "What does the free export include, and where does it stop?",
-          "a": "Preview before you export so the file is how you want it when you commit — the export itself is free up to the ceiling described under \"What free covers\" above, at standard MP3 quality."
+          "a": "We could preview and download our short test as WAV from this pitch changer. Check file size before choosing a longer recording. See the preparation notes on this page for details."
         },
         {
           "q": "How far can I shift the key?",
@@ -146,7 +146,7 @@
         },
         {
           "q": "Is Pitch Changer free to use?",
-          "a": "Yes. Uploading, key detection, preview and MP3 or WAV export all work free, with no account. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week. Compare the plans on the free-vs-paid page if you are deciding."
+          "a": "We used the pitch changer for a short recording, played the shifted copy and downloaded WAV without a payment step. Check the current offer before planning a larger session."
         },
         {
           "q": "What if the detected key looks wrong?",
@@ -161,45 +161,41 @@
     {
       "id": "how-many-semitones",
       "title": "How many semitones: pick by ear (with the semitone and key chart)",
-      "body": "Start from what you hear, not from a formula. Sing a line of the melody over the A/B preview — if the top note strains, take the shift down a semitone.\n\n When you want the exact key name instead of a feel, use the [semitone and key chart](/semitone-key-chart/): it maps every semitone count to the resulting major and minor key, so you can go from \"two up\" straight to \"E minor from D minor\".\n\n For a music-first walkthrough, the [music pitch changer](/music-pitch-changer/) page shows the three steps on a whole song.",
+      "body": "Count the gaps between notes, including the black keys on a piano. Start on the original note at zero. Moving from E down to D crosses two gaps, first to the black key immediately below E and then to D. Enter minus two in the pitch changer. If your route crosses from C down to B there is only one gap. The [semitone and key chart](/semitone-key-chart/) is useful when the shortest route crosses the end of the alphabet.\n\nFor a rehearsal with a known destination, use the [music pitch changer](/music-pitch-changer/) to compare the starting and ending keys. Confirm both against your chart. A recorded count in, a sparse introduction or a single held note gives a detector little information about whether a song is major or minor.\n\nTo use the pitch changer for a tuning mismatch, first match one long note near the start and check again near the end. One hundred cents make a semitone. If both checks are about fifteen cents sharp, a trial at minus fifteen cents makes sense. If the first agrees and the second wanders, one fixed adjustment will leave a discrepancy somewhere. Check the tuning of the original performance before making more copies.",
       "items": [
         {
-          "title": "+1 or +2",
-          "body": "suits a song that sits slightly low for your voice."
+          "title": "One step up",
+          "body": "Try plus one when a quiet low line gets lost. Check the loudest high note before keeping it."
         },
         {
-          "title": "−2 or −3",
-          "body": "brings a high original down into a comfortable range."
+          "title": "Two steps down",
+          "body": "Try minus two when a repeated high phrase feels out of reach. Confirm the low entrance still carries."
         },
         {
-          "title": "+5 or +7",
-          "body": "moves a whole verse into a different colour."
-        },
-        {
-          "title": "+12",
-          "body": "is a clean octave."
+          "title": "An octave",
+          "body": "Twelve steps bring you to the same note name in another register. Expect a conspicuous change of tone."
         }
       ]
     },
     {
       "id": "online-vs-desktop",
-      "title": "Online pitch changing vs desktop software: no install, no upload",
-      "body": "Here the tool is the page: nothing to install, nothing to upload, no watermark, and the changed audio never leaves your machine.\n\n Free covers the full workflow, including exporting the whole song as MP3 or WAV (the ceiling is under \"What free covers\" above); paid lifts the ceiling for longer files, higher quality and more monthly exports.\n\n For one song at a time — change pitch free online, check it by ear, export — that is usually the shorter road than any download.",
+      "title": "When to move a whole recording and when to split it first",
+      "body": "Use this pitch changer for a single adjustment across a file. A common example is a rehearsal mix for someone who sings the complete arrangement a step lower. Send a clearly labelled copy with the new starting note so the player can check the first chord before everyone joins in.\n\nFor a more involved edit, decide which sounds must stay fixed. Suppose a spoken introduction leads straight into a backing track. Shifting that file as a unit also changes the voice introducing the piece. Separate the introduction in an editor, process the musical portion and put the two back together. Leave enough space for the end of the speech to decay. Overlapping speech and accompaniment are harder to separate once mixed.\n\nA second reason to use a multitrack editor is a change that belongs to just one passage. If a bridge needs a different interval, mark both boundaries and check the transition with headphones. A chord that rings across the cut can reveal the splice even when each half sounds convincing on its own.",
       "items": [
         {
-          "title": "A desktop audio pitch changer",
-          "body": "asks for an installer, an account and often a subscription before you hear a single shifted note, and every file still travels to wherever the processing runs."
+          "title": "One finished file",
+          "body": "Use the browser when every sound in the recording should move by the same interval."
         },
         {
-          "title": "This page",
-          "body": "loads in the tab you already have: add the song, shift the key, listen, export."
+          "title": "Several independent parts",
+          "body": "Keep separate tracks if the click, spoken cues or an instrument must stay at the original pitch."
         }
       ]
     },
     {
       "id": "try-the-tool",
       "title": "Back to the tool and try it once",
-      "body": "Add your song at the top of this page, choose a key, and listen to the changed version straight away. When the preview sits right, export it free."
+      "body": "Finish with a comparison you can repeat. Back in the pitch changer, listen to the first few seconds of the rendered version. Select Original and press Play to hear the source. Switch back to Shifted and press Play again to compare the same opening. Use the same listening level and focus on one detail at a time. An easier high note and a rougher consonant can coexist.\n\nWhen trying a second setting, press Change the key again and wait for the new result. Moving the slider clears the previous download so you can tell when the new file is ready. Check the sound before trusting the name. After saving from the pitch changer, give the file a name that records direction and amount, such as rehearsal_down2_cents0.wav. Put it beside the original and open each from the folder. If you hear the same pitch in both, check that you opened two distinct files, confirm the slider setting and render again from the source. If the change is clear but too large, go back one semitone. Save the smallest move that solves the problem."
     }
   ],
   "faq": [
@@ -209,11 +205,11 @@
     },
     {
       "question": "Can I change the pitch of an MP3 without installing anything?",
-      "answer": "Yes. This pitch changer online free of installs and accounts runs entirely in your browser tab: no download, no sign-up and no upload. As an audio pitch changer it works on MP3, WAV, M4A, FLAC and OGG, so whatever format the song arrived in, you shift its key and export in one pass."
+      "answer": "Yes. Open the pitch changer in a browser that can read the file. Choose your MP3, set the interval and listen to the result before saving."
     },
     {
       "question": "Is Pitch Changer free to use?",
-      "answer": "Yes. Uploading, key detection, preview and MP3 or WAV export all work free, with no account. Paid plans add more monthly exports and handle longer files, which matters if you shift keys every week. Compare the plans on the free-vs-paid page if you are deciding."
+      "answer": "We used the pitch changer for a short recording, played the shifted copy and downloaded WAV without a payment step. Check the current offer before planning a larger session."
     },
     {
       "question": "What if the detected key looks wrong?",

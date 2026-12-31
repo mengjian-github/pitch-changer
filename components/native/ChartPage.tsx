@@ -15,6 +15,7 @@ function shiftFromC(index: number): number {
 }
 
 export function ChartPage({ config, content }: NativeRouteProps) {
+  const reading = content.sections?.find((section) => section.id === "how-to-read");
   const extraSections = (content.sections ?? []).filter(
     (section) => section.id !== "how-to-read" && section.id !== "chart"
   );
@@ -24,12 +25,12 @@ export function ChartPage({ config, content }: NativeRouteProps) {
         <h1>{content.h1}</h1>
         {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
       </section>
-      <section id="how-to-read" className="prose-block">
-        <h2>How to read the chart</h2>
-        <p>A semitone is one step on this chart: C to C# is +1, C to B is −1. The same distance keeps the song&apos;s tempo and length, which is what the pitch changer does when you move the slider.</p>
-        <p>Major and minor share a pitch class. C major and C minor are the same row; only the mode changes. When a key has two names (F# and Gb), both are the same pitch, so either spelling is a valid target.</p>
-        <p>Count from the song&apos;s current key, not always from C. If the track is in G and the singer wants E, that is five semitones down, the same gap the table shows between those two rows.</p>
-      </section>
+      {reading?.body ? (
+        <section id="how-to-read" className="prose-block">
+          <h2>{reading.title}</h2>
+          <BodyParas text={reading.body} />
+        </section>
+      ) : null}
       <section id="chart" className="prose-block">
         <h2>The 12 keys</h2>
         <p>Shift is the signed semitone distance from C. Positive is up, negative is down, and the pitch changer accepts any integer from −12 to +12.</p>
